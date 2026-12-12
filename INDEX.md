@@ -8,7 +8,7 @@ The linked subprojects include working notes and prospective results under revie
 |---|---|
 | Calibration and evidence | [Reference interpreter](frontier/README.md), [input](sources/515.txt), [source matches](sources/evidence.json), [graph groups](frontier/graphs.csv) |
 | Accelerators | [Code, benchmarks and portable checks](speedups/README.md) |
-| Compressed prefixes | [88 complete tapes](review/strips/README.md) and [all checkpoint fields](review/strips/checked.tsv) |
+| Compressed prefixes | [112 blank starts](review/prefixes/README.md), [88 sweep results](review/strips/checked.tsv), [24 raw paths](review/prefixes/paths.tsv), [two longer runs](review/prefixes/carry96.jsonl) |
 | Counting | [Symmetries, partial tables, reachability](coverage/README.md) |
 | Record analysis | [Exact expression](champion/PROOF.md), [raw check](teams/H/RESULT.md), [nearby machines](teams/F/RESULT.md) |
 | Antihydra | [Reduction](dynamics/README.md), [parity patterns at 8](dynamics/blocks.md), [bounds across scales](dynamics/scales.md), [windows](teams/A/RESULT.md), [the initial seed](teams/E/RESULT.md) |

@@ -21,7 +21,7 @@ Numbers refer to one-based rows of the [29 November 2026 holdout list](sources/5
 
 ## Accelerated simulator
 
-An [accelerated sweep calculation](review/strips/README.md) reached $2^{60}$ transitions on each of 88 distinct holdouts. [Replay the certificates](review/strips/check.py) with Python to verify the complete compressed tapes directly from their transition tables. These are finite runs.
+[112 distinct tables](review/prefixes/README.md) reached $2^{60}$ transitions each. For lines 67 and 237 two separate replays agree on every marked cell, and the [paired-carry method](teams/S/infer/README.md) continues through $2^{96}$ transitions. [Download the verifier and evidence](certificates/BB6-112-prefixes.zip) or run `python3 -B review/prefixes/verify.py` in the repository. These are finite runs.
 
 The [cached tape simulator](tiles/README.md) reproduces all 515 ten-million-step prefixes at four block sizes. Each matched the complete final tape of a separate ordinary interpreter.
 

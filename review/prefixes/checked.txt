@@ -1,0 +1,14 @@
+Verified 24 literal-rule programs and 372441 ordered joins.
+Paired carry 67 1152921504606846976 A -2 122 -211 293 literal 101554 batches 233 returns 17550141947184279
+Paired carry 237 1152921504606846976 E -4 133 -288 213 literal 105072 batches 238 returns 16069705472151245
+Paired carry 67 79228162514264337593543950336 E -4 216 -355 467 literal 259654 batches 396 returns 1206036494088225241603815723
+Paired carry 237 79228162514264337593543950336 B -2 228 -462 357 literal 325326 batches 445 returns 1104301690980713584213717200
+Carry and path checks agreed on both full tapes at 2^60.
+Line 431 rejected six corrupt transcripts.
+Verified 88 distinct blank starts at 1152921504606846976 transitions each.
+Sum of individual clocks 101457092405402533888
+All endpoint fields and compressed final tape runs matched.
+No inference beyond the checked prefix.
+PASS. Distinct tables 112 at 1152921504606846976 transitions each.
+Sum of the individual clocks 129127208515966861312
+Checked 057f67ba9fc1ec31635cc8cb8731a3e3557be2f6b5ceca7446a091c8a893317f BB6-112-prefixes.zip 1611108 bytes
