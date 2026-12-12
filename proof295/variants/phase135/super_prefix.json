@@ -1,0 +1,64 @@
+{
+  "1048576": {
+    "J": 1048576,
+    "anchor_absolute_exponent": 1124979,
+    "anchor_bits": 1124985,
+    "anchor_index": 750001,
+    "anchor_offset": 6637,
+    "anchor_writer_level": 25,
+    "anchor_x": 242424,
+    "bound_bits": 1048592,
+    "line": 135,
+    "separation": {
+      "anchor_sha256": "4af9b73b6b0c68eebf325025544047f07c30a8f94d1f29ee05e6b20b34c47ffb",
+      "coefficient_bits": 1048613,
+      "coefficient_sha256": "a96eb65a6c40d12a9c139aaad1a886c63e98ea283a61f007debf1d9fe58b024e",
+      "distance_millionths": [
+        72774,
+        256534
+      ],
+      "error_millionths_ceil": 1,
+      "precision": 2097440,
+      "ratio_floor": 106432,
+      "residual_bits": 1048828,
+      "rounds": [
+        39,
+        39,
+        39,
+        39
+      ],
+      "scaled_log2_sha256": "e8026e282192138b85a85dae1b41829c1c60a52e4e84974bf41297fb5525fe1d"
+    }
+  },
+  "65536": {
+    "J": 65536,
+    "anchor_absolute_exponent": 74981,
+    "anchor_bits": 74987,
+    "anchor_index": 50000,
+    "anchor_offset": 828,
+    "anchor_writer_level": 20,
+    "anchor_x": 4473,
+    "bound_bits": 65552,
+    "line": 135,
+    "separation": {
+      "anchor_sha256": "5dcd16c7532c9033a2168ae52aff240a20bd41862b0d5475c88eec6fcfaa698a",
+      "coefficient_bits": 65572,
+      "coefficient_sha256": "a09781346d5e20e4ceac3c8a2ecc1ed132ad60c7955ecbb69c42d13414a51c47",
+      "distance_millionths": [
+        425142,
+        151371
+      ],
+      "error_millionths_ceil": 1,
+      "precision": 131360,
+      "ratio_floor": 1089809,
+      "residual_bits": 65786,
+      "rounds": [
+        31,
+        31,
+        31,
+        31
+      ],
+      "scaled_log2_sha256": "f990b6f5d22c3edcb93fcb0c80a8bb6ad8e719338a1311f8dda8e94758571c6f"
+    }
+  }
+}

@@ -2,7 +2,7 @@
 
 **Result.** The machine `1RB0RA_0RC0LB_1LD1RF_1LE1RA_1RD1RB_1LA---`, line 295 of the [29 November 2026 snapshot](https://wiki.bbchallenge.org/wiki/Holdouts_lists), reaches F reading 1 from the blank tape. The transition into Z is counted. This settles a single member of that snapshot. It does not determine either maximum for six states.
 
-The [integrated Lean theorem](../../proof295/Solved295.lean) proves a first halt from the blank tape. The proof below uses exact integer arithmetic after the explicit [machine-to-queue reduction](BRIDGE.md). The group independently checked the [physical transfer](../../proof295/RAW.md) in Lean and reproduced the arithmetic using [a different integer certificate](../../review/orbit295/README.md). The [formal writer](writer/Certificate.lean) and [all 6,241 compressed records](writer/ChunkEq.lean) in this directory pass the Lean 4.19 kernel. See Section 6 for the exact scope of the checks.
+The [integrated Lean theorem](../../proof295/Solved295.lean) proves a first halt from the blank tape. A [strengthened theorem](gscore/Gate.lean) proves the exact emission index and level below. A [raw score witness](gscore/Digits.lean) proves 3,048 leading bits of the final number of ones. The proof below uses exact integer arithmetic after the explicit [machine-to-queue reduction](BRIDGE.md). The group independently checked the [physical transfer](../../proof295/RAW.md) in Lean and reproduced the arithmetic using [a different integer certificate](../../review/orbit295/README.md). The [formal writer](writer/Certificate.lean) and [all 6,241 compressed records](writer/ChunkEq.lean) in this directory pass the Lean 4.19 kernel. See Section 6 for the exact scope of the checks.
 
 An [exact symbolic clock](CLOCK.md) gives the step count by quadratic queue updates and a ten-dimensional matrix power for long pair runs. A separate [size result](SIZE.md) gives the exact symbolic **bit lengths** of this machine's step count and final number of ones, together with the last 2,048 bits of the score. A [position-weighted queue estimate](AGING.md) gives the first 3,048 bits of each and agrees with the first 2,048 bits from the shorter anchor. The time calculation uses a [cost estimate](COST.md) derived from the raw paths. The halting argument is independent of the size result.
 
@@ -10,13 +10,13 @@ An [exact symbolic clock](CLOCK.md) gives the step count by quadratic queue upda
 
 ## Verification
 
-Run from `BB6-research/teams/G` with standard Python 3 and assertions enabled.
+Run from `teams/G` with standard Python 3.10 or newer and assertions enabled.
 
 ```sh
 python3 verify.py
 ```
 
-[verify.py](verify.py) uses [source.py](source.py), [bounds.py](bounds.py) and the local dated list. It generates its own certificate and checks it. The expected outcome is `PASS: the queue reaches the prehalt branch.` There is no floating-point dependency. The machine-to-queue component is a separate proof.
+[verify.py](verify.py) uses [source.py](source.py), [bounds.py](bounds.py) and the embedded machine ID. It verifies the line number if the dated list is present. It generates its own certificate and checks it. The expected outcome is `PASS: the queue reaches the prehalt branch.` There is no floating-point dependency. The machine-to-queue component is a separate proof.
 
 The decisive queue entry has **zero-based emission number**
 
@@ -196,21 +196,22 @@ These strengthen the unconditional halting result. See [CLOSED.md](CLOSED.md) an
 |---|---|
 | [Assemble.lean](gscore/Assemble.lean) | Kernel checked. `exact_gate_of` takes an exact compressed prefix replay as a hypothesis. |
 | [SumValue.lean](gscore/SumValue.lean) | Kernel checked. A gate witness gives the closed consumed sum `originalTotal` from 3,420 affine packets and two final emissions. |
-| [Aging.lean](gscore/Aging.lean), [Discount.lean](gscore/Discount.lean), [Leading.lean](gscore/Leading.lean) | Kernel checked together. All further gates from the anchor have a common leading score block of 3,048 bits, with exact length determined by the total row weight. |
-| [Replay.lean](gscore/Replay.lean), [Gate.lean](gscore/Gate.lean) | Pending re-export and integration of the group's 194 complete raw replay equations. |
-| [Digits.lean](gscore/Digits.lean), [LowScore.lean](gscore/LowScore.lean), [FullScore.lean](gscore/FullScore.lean) | Draft extensions. The formal linkage to the exact gate, the modular calculations and the combined score theorem are still under test. |
+| [Aging.lean](gscore/Aging.lean), [Discount.lean](gscore/Discount.lean), [Leading.lean](gscore/Leading.lean) | Kernel checked as separate modules. All further gates from the anchor have a common leading score block of 3,048 bits, with exact length determined by the total row weight. |
+| [Replay.lean](gscore/Replay.lean), [Gate.lean](gscore/Gate.lean) | Kernel checked. Theorems `Check295.Exact.witnessed` and `Check295.Exact.exact_gate` locate the first gate at the stated index and level, unconditionally. |
+| [Digits.lean](gscore/Digits.lean) | Kernel checked. `Check295.Exact.first_halt_digits` exhibits one raw first halt with the claimed witness and 3,048 leading score bits. |
+| [LowScore.lean](gscore/LowScore.lean), [FullScore.lean](gscore/FullScore.lean) | Draft extensions. The modular calculations and combined score theorem are still under test. |
 
 ### Attempts to falsify the conclusion
 
 An exploratory 400-output approximation was discarded. It had no uniform margin argument for the whole exponent range. A second risk was an unverified pending-test count after a synchronization. The verifier always evaluates the extra pair required in Section 4. A third risk was treating arrival at $x=1$ as an ordinary down pair or silently deciding an omitted boundary value. The direct test simulator was corrected to perform the pending test at that arrival. The literal and accelerated updates now agree on all tested equalities and neighbours.
 
-[The separate arithmetic audit](../../review/orbit295/README.md) uses the 3,072-output anchor, binary logarithm bounds by squaring, a rational approximation for separation and a 20-pair interval proof. Its [transcript](../../review/orbit295/audit.json) agrees on $I$, the level and the first halting branch. It was an independent implementation with knowledge of the prediction.
+[The separate arithmetic audit](../../review/orbit295/README.md) uses the 3,072-output anchor, binary logarithm bounds by squaring, a rational approximation for separation and a 20-pair interval proof. The run agrees on $I$, the level and the first halting branch. It was an independent implementation with knowledge of the prediction.
 
-[raw_check.cpp](raw_check.cpp) parses the table at line 295 and compares the entire nonblank support to predicted raw checkpoints. The seed is reached after 53,561 transitions. The next three rows take 130,489, 9,889,418 and 30,570,500 more transitions respectively. Tests at level 3 with $x=1$ include front 36 returning safely, 38 halting after 1,400,598 steps with 670 ones, and 39 halting after 1,477,323 steps with 686 ones. These last inputs use explicit artificial checkpoints. The checker makes no prediction at 37. It also takes second differences in a queue member away from the front to isolate the seven quadratic coefficients in [COST.md](COST.md). All 74 paths, 13 scores and seven second differences pass.
+[raw_check.cpp](raw_check.cpp) parses the printed table and checks line 295 when the optional snapshot is present. It compares the entire nonblank support to predicted raw checkpoints. The seed is reached after 53,561 transitions. The next three rows take 130,489, 9,889,418 and 30,570,500 more transitions respectively. Tests at level 3 with $x=1$ include front 36 returning safely, 38 halting after 1,400,598 steps with 670 ones, and 39 halting after 1,477,323 steps with 686 ones. These last inputs use explicit artificial checkpoints. The checker makes no prediction at 37. It also takes second differences in a queue member away from the front to isolate the seven quadratic coefficients in [COST.md](COST.md). All 74 paths, 13 scores and seven second differences pass.
 
 ### Reproduction
 
-From `BB6-research/teams/G`, using Python 3 with assertions enabled, C++17, and Lean 4.19 with Std for the formal modules, run
+From `teams/G`, using Python 3.10 or newer with assertions enabled, C++17, and Lean 4.19 with Std for the formal modules, run
 
 ```sh
 python3 verify.py
@@ -226,9 +227,16 @@ python3 clock_check.py scratch/paths
 ./build-lean.sh gscore/Weights gscore/Final
 ```
 
-The optional `prior.py` reports which historical archives are present. The first command alone checks the main integer certificate in a few seconds under normal load. The tests compare 4,096 post-anchor entries with an uncompressed writer and actual Fibonacci numbers, check signed floor sums against direct summation, test cut endpoints including the synchronization boundary, and rederive the sparse sum modulo two unrelated moduli using repeated doubling. The low score bits are also recovered from the last 700 pairs starting from two arbitrary sums. Optional `python3 extent.py --terms` prints the exact signed numerator for $A$.
+The optional `prior.py` reports which historical archives are present. The first command alone checks the main integer certificate in a few seconds under normal load. The tests compare 4,096 post-anchor entries with an uncompressed writer and actual Fibonacci numbers, check signed floor sums against direct summation, test cut endpoints including the synchronization boundary, and rederive the sparse sum modulo two unrelated moduli using repeated doubling. The low score bits are also recovered from the last 700 pairs starting from two arbitrary sums. [test_artifacts.py](test_artifacts.py) compares the two different anchors modulo $2^{3072}$ and checks that the Python generators reproduce the five published Lean data files byte for byte in memory. Optional `python3 extent.py --terms` prints the exact signed numerator for $A$.
 
 The main writer build uses [Queue295](../../proof295/reader/Queue295.lean), creating a local temporary build if needed. The optional score modules additionally require the group's [raw build](../../proof295/check_raw.sh) through `Transfer295.olean`. [build-lean.sh](build-lean.sh) defaults to the shared one-job wrapper and accepts `LEAN` as an override. The checked modules use no native decision procedure, admitted result or custom axiom.
+
+For a build from source without using the adjacent `.olean` files, [check_lean.py](check_lean.py) reads the imports in `proof295`, `review/orbit295` and `teams/G`. It writes all intermediate files under `scratch/kernel` and runs one Lean job at a time. The following commands list the dependencies and rebuild the integrated first-halt proof. Replace `halt` with `writer` to check only the producer and its literal records. Use `gate` for the exact endpoint and `digits` to include the high score bits. Targets `score` and `all` also include the draft extensions listed above.
+
+```sh
+python3 check_lean.py --plan halt
+python3 check_lean.py halt
+```
 
 ## 7. Scope of the prior-work check
 

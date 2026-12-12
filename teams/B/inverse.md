@@ -131,3 +131,23 @@ $$
  D_d(t) > 4.15\log_3 t + 13,264,131.
 $$
 The integer comparison does not require rounding a logarithm. This last consequence uses the replayed finite prefix, whereas the exponent $83/20$ alone needs only small kernel-reducible checkpoints.
+
+## 6. A kernel-checked quadratic depth bound
+
+Write $S=x+y$ for a pair in the unguarded inverse search, with $x\ge0$ and $y\ge1$. If $2S<3^L$, then any inverse path has length **strictly less** than
+$$
+                            B(L)=3L(L+1)/2.
+$$
+Here is the argument of [Digits.lean](Digits.lean). A pure $L$-step block would require $3^L\mid y$ on $A$ or $3^L\mid(2x+1)$ on $B$. Both positive quantities are below $3^L$. A mixed block has an adjacent switch and lowers $S$ to at most $2S/3$ since the single moves do not increase $S$ and the mixed two-step inverse has maximum column sum $2/3$ with nonpositive translation. The formal proof packages these three alternatives in **Anc.block**. Thus after three full blocks of length $L$, the new $2S$ is below $(2/3)^3 3^L<3^{L-1}$. Induct using $B(L)=3L+B(L-1)$. At $L=0$ the premise is impossible.
+
+At the terminal $(t,t+d)$ with $0<t<3^a$ and $d\le1$, taking $L=a+2$ gives
+$$
+                         2D_d(t)<3(a+2)(a+3).                        \tag{8}
+$$
+The lower-residue lemma **Anc.down** formalizes that subtracting nonnegative multiples of $3^j$ from either coordinate, while keeping both coordinates nonnegative, preserves existence of $j$ unguarded predecessors. Indeed the same inverse letters can be used and the subtracted multiples transform by the nonnegative scaled inverse matrices as the precision drops. At $s=t\bmod3^j>0$ any $j\le D_d(t)$ therefore satisfies $j\le D_d(s)$. Applying (8) to $s<3^a$ gives the internal zero-trit restriction. The inequality still leaves a quadratic versus linear gap to the sufficient hypothesis of **TeamB.sufficient**.
+
+The same Lean file checks the first two claims in (5) by a short forward invariant. Every live pair on either path has either $m\equiv1\bmod3$ or
+$$
+       n=3^{i+1}q,\qquad 3\nmid q,\quad q\ge2,\quad m+q\equiv1\bmod3.
+$$
+Branch $B$ puts the pair in the first class. Branch $A$ either preserves that class or introduces or extends a string of trailing zeroes in the second coordinate. At a terminal with $3\mid t+d$, the first class is impossible and uniqueness of the power-of-3 decomposition gives (5)'s cofactor and congruence. The longer estimate on $r$ in (5) is a written proof. For the complementary case of long initial strings of ones see [the signed-model proof](ones.md).

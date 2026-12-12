@@ -2,7 +2,9 @@
 
 12 December 2026 UTC · [The longer window](window.md) · [The two-counter bound](rays.md) · [Reproduction](#proof-engineering-and-independent-replay)
 
-**Verdict.** I found no counterexample or missing hypothesis that invalidates either requested theorem. The precise rational version of the Subspace Theorem applies. Both versions of the modular argument work. I checked the three reductions with Lean and supplied a separate translation from a tape indexed by the integers. I also formalized the bounded-gap obstruction and its consequences for both two-counter tables. There are two genuine corrections outside the main statements and several limits on how the results can be used.
+**Review outcome.** No counterexample or missing hypothesis was found for either the [signed-difference theorem](../../dynamics/horizon.md) or the [semilinear obstruction](../../deciders/ternary/obstruction.md). The precise rational version of the Subspace Theorem applies. Both versions of the modular argument work. Lean checks the three reductions via a translation from a tape indexed by the integers. It also checks the bounded-gap obstruction and its consequences for the two counter machines. Two errors outside the main statements are discussed below.
+
+Machine names are one-based rows in [mxdys’s 515-machine snapshot of 29 November 2026](https://wiki.bbchallenge.org/w/images/0/07/BB6_holdouts_515.txt), identified in the [BusyBeaverWiki list archive](https://wiki.bbchallenge.org/wiki/Holdouts_lists). The three table strings below specify the complete inputs.
 
 | Snapshot line | Printed table | What was verified |
 |---|---|---|
@@ -10,14 +12,16 @@
 | 446 | `1RB1RC_1LC1LC_1RE0LD_1LB1RF_---1RA_0RD1RD` | Blank halt iff $(1,9)$ reaches $n-m\in\{0,1\}$. |
 | 468 | `1RB1RB_1LC0RE_---1LD_0RA1LB_1RA1LF_0LE1LE` | Blank halt iff $(4,2)$ reaches the same two diagonals. |
 
-**No new machine classification.** I have not proved either outcome at any of those three starts. No exact value or improved bound for $S(6)$ or $\Sigma(6)$ follows.
+**Open cases.** This review settles none of those three blank-tape outcomes. No exact value or improved bound for $S(6)$ or $\Sigma(6)$ follows.
 
-## Independent results for integration
+**Review status.** These are research drafts. The written extensions below await independent review. The portable replay that checks the printed strings is undergoing a full rebuild. The saved logs are for the earlier replay until this rebuild completes.
+
+## Independent results
 
 ### Lean 4.19.0
 
 * **[Arbitrarily long gaps](Gaps.lean) and [missing checkpoints](Checkpoints.lean)**. Every safe semilinear set misses arbitrarily long blocks on every positive infinite guarded orbit, even without inductivity. For each of 446 and 468, every safe pair of semilinear sections, one per flag, omits a checkpoint actually reached from blank. The latter two statements are unconditional. See the [formal proof and dependencies](#formal-proof-of-the-sampling-obstruction).
-* **[Absolute tape model](Raw.lean) and [sampling proof](Samples.lean)**. I checked both directions of all three blank-tape criteria, exact first stopping in the terminal rows, and the arithmetic sampling bound for the two-counter machines. The parser of the printed snapshot is external to Lean.
+* **[Absolute tape model](Raw.lean) and [sampling proof](Samples.lean)**. These check both directions of all three blank-tape criteria, exact first stopping in the terminal rows, and the arithmetic sampling bound for the two-counter machines. [Snapshot.lean](Snapshot.lean) additionally checks all 36 transitions against the literal identifiers.
 
 ### Written proofs
 
@@ -30,8 +34,8 @@
 ## Corrections and attempted falsification
 
 * **Odd-run formula.** A proposed acceleration using the valuation of $y+1$ fails already at 8. The orbit begins $8,12,18,27,40,60$. The proposed $v_2(27+1)=2$ predicts another odd term at 40 and a return at 62. In fact $H(v)-1=3(v-1)/2$ for odd $v$. For odd $y>1$ use $s=v_2(y-1)$ and $z=3^s((y-1)/2^s)+1$. The value $y=1$ is a fixed point of $H$. The existing [Antihydra proof](../../dynamics/Antihydra.lean), lines 379–440, already fixes this. The signed-difference theorem never uses the false acceleration.
-* **[cones/phase.md](../../cones/phase.md), line 20 in the reviewed version.** Comparing two fractional parts reduces to interval tests in every case. Split each into $[0,1/2)$ and $[1/2,1)$. Within a common half, $u<v$ iff $\{u-v\}>1/2$. Across halves their order is fixed. The coordinator has since removed the qualifier “only in special cases”. The theorem survives. [Detailed checks and extension](phase.md) include the tie at $1/2$, irrational endpoint equalities, finite Fourier truncation and the order of limits.
-* **[dynamics/horizon.md](../../dynamics/horizon.md), lines 67–76 and 84–90.** The large-size qualifier really matters. At $X=7$, $m=r=2$, the pairs $(1,1)$ and $(1,6)$ both collide since $H^2(1)=1$ and $H^2(6)=13$. The signed differences $(0,0)$ and $(1,0)$ agree on the retained last digit. Even $bK\le r-.2m$ holds with $K=1$. This refutes a version claiming injectivity at every size. It is consistent with the stated asymptotic lemma. [test_words.py](test_words.py) also tests an infinite-family counterexample to an overbroad extension of my shifted lemma, explained in [window.md](window.md) §1.
+* **[cones/phase.md](../../cones/phase.md), line 20 in the reviewed version.** Comparing two fractional parts reduces to interval tests in every case. Split each into $[0,1/2)$ and $[1/2,1)$. Within a common half, $u<v$ iff $\{u-v\}>1/2$. Across halves their order is fixed. The revised text removes the qualifier “only in special cases”. The theorem survives. [Detailed checks and extension](phase.md) include the tie at $1/2$, irrational endpoint equalities, finite Fourier truncation and the order of limits.
+* **[dynamics/horizon.md](../../dynamics/horizon.md), lines 67–76 and 84–90.** The large-size qualifier really matters. At $X=7$, $m=r=2$, the pairs $(1,1)$ and $(1,6)$ both collide since $H^2(1)=1$ and $H^2(6)=13$. The signed differences $(0,0)$ and $(1,0)$ agree on the retained last digit. Even $bK\le r-.2m$ holds with $K=1$. This refutes a version claiming injectivity at every size. It is consistent with the stated asymptotic lemma. [test_words.py](test_words.py) also tests an infinite-family counterexample to an overbroad extension of the shifted lemma, explained in [window.md](window.md) §1.
 * **[Pair.lean](../../deciders/ternary/Pair.lean), lines 8–15 and 82–112.** Preserve the domain restriction for the sentinel implementation. At $(2,1)$ the sentinel stops immediately while the guarded map takes A to $(1,3)$. Equality of their single-step behavior on all positive pairs is false. The stated equivalence assumes $m\ge1,n\ge2$, which holds for both starts and is preserved by strict guarded transitions. The obstruction itself is about the guarded system on **all** positive pairs.
 
 ## Review of the signed-difference proof
@@ -81,23 +85,21 @@ The $O_S(\sqrt N)$ count, balanced modular period, analytic window, interval cou
 
 [Raw.lean](Raw.lean) lines 11–30 define an absolute integer head, an arbitrary tape $\mathbb Z\to\{0,1\}$ and a last-direction tag that never enters the table lookup. Lines 39–174 prove the step translations for all tapes, states and scanned bits. Lines 175–225 lift them to runs from blank and transport the original equivalences. [Samples.lean](Samples.lean) lines 11–59 prove that on either nonhalting blank execution, for **every** arithmetic index $n$ an actual safe checkpoint occurs at index $n$ or $n+1$. This means a bound in arithmetic time. A single sweep can cost unboundedly many raw transitions.
 
-[rebuild.py](rebuild.py) translates the printed tables into a tiny temporary Lean module. It selects 1RZ for each unspecified halt and counts that transition. This is valid for halt times. No maximizing score statement relies on that choice. The Python snapshot parser, Lean kernel and standard library are trusted. The parser is outside the formalization. [test_raw.py](test_raw.py) compares all three strings against literal expected IDs and runs a separate tape simulator. The development reuses the original reduction proofs after proving the semantic correspondence. Independent sweep testing is finite.
+[Snapshot.lean](Snapshot.lean) supplies the three transition tables, their literal identifiers and an independent decoder in Lean. It checks the length, the separator positions and both inputs in each of six states. The convention for the sole undefined action is `1RZ`. It counts that move as one step and absorbs later moves. This convention suffices for halting and first-stop times. No maximizing score claim is based on this choice. The connection between a string and its row number in the archived source remains external. [test_raw.py](test_raw.py) compares all three strings against independently entered literals, checks the archive rows if available and runs a separate tape simulator. The proofs reuse the original sweep lemmas after verifying their semantics. Independent sweep testing in Python is finite.
 
-**Rerun from BB6-research** with Python 3.9+ and Lean 4.19.0. The driver uses the shared [lean-serial](../../lean-serial) lock when available. It accepts an absolute binary path in LEAN or LEAN_BINARY and otherwise prefers the coordinator's temporary Lean 4.19.0 binary, then Lean on PATH. All local builds are copied into a fresh temporary subdirectory here, with one Lean worker. No network is required.
+**Reproduce from the repository root** with Python 3.9+ and Lean 4.19.0. Use a Lean executable on PATH or set `LEAN`. [rebuild.py](rebuild.py) compiles fresh copies of the named modules in dependency order with one worker, using an optional shared build wrapper if present. The only Lean library dependency is the standard library. Neither a network connection nor the complete holdout list is required. See [the source inventory](README.md) for details.
 
 ~~~sh
 sh teams/A/check.sh
-# Python only
+# All finite checks, including the interval estimate
 sh teams/A/check.sh --python-only
-# Separate checks for the quantitative interval argument
-python3 -B teams/A/scale_check.py
-# Just the clean formal replay
-python3 -B teams/A/rebuild.py
-# Optional independent rerun of the author's original bound checks
+# Clean formal replay alone
+sh teams/A/check.sh --lean-only
+# Optional independent rerun of the original bound checks
 python3 -B dynamics/check_horizon.py
 ~~~
 
-The combined command exited successfully. [Lean output and input hashes](build.log), [Python output](tests.log) and the separate [interval checks](scales.log) record the runs. Lean 4.19.0 and Python 3.15.3 were used. The printed Lean dependencies are subsets of the standard propext, Classical.choice and Quot.sound. No placeholder proof or native decision oracle was used.
+[Lean output and input hashes](build.log), [Python output](tests.log) and [interval checks](scales.log) document the runs. The printed Lean dependencies are subsets of the standard propext, Classical.choice and Quot.sound. No placeholder proof or native decision oracle was used.
 
 | Independent check | Observed coverage |
 |---|---|
@@ -113,17 +115,17 @@ These are finite attempts at falsification. The proofs, including the external t
 
 ## Prior work, scope and continuation
 
-I checked the [current BusyCoq pull-request listing](https://github.com/ccz181078/busycoq/pulls), the two cached PR lists through #151, the [pinned BusyCoq source](https://github.com/ccz181078/busycoq/blob/b1156eacb98f0459a08bc48fb7f4505cd5a46afb/verify/AntiHydra.v), and the three fixed-arity sources in the [pinned DeepMind repository](https://github.com/google-deepmind/cryptids/tree/9d864aa4dff943bd9f1265c2a1aae7835745a6d8/BusyBeaver/BB6/Accelerations/FixedArityReduction). DeepMind [PR 13](https://github.com/google-deepmind/cryptids/pull/13) and [PR 16](https://github.com/google-deepmind/cryptids/pull/16) already treat the accelerated counters. In particular the two individual section maps agree with their high-level transitions after unpacking the bit for [446](https://github.com/google-deepmind/cryptids/blob/9d864aa4dff943bd9f1265c2a1aae7835745a6d8/BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB1RC_1LC1LC_1RE0LD_1LB1RF_HHH1RA_0RD1RD.lean#L1093-L1116) and reading the flag for [468](https://github.com/google-deepmind/cryptids/blob/9d864aa4dff943bd9f1265c2a1aae7835745a6d8/BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB1RB_1LC0RE_HHH1LD_0RA1LB_1RA1LF_0LE1LE.lean#L877-L897). This was a source comparison, not a rebuild of either external repository. No claim of publication priority is made.
+The source review on 12 December 2026 covered the [BusyCoq pull-request listing](https://github.com/ccz181078/busycoq/pulls) through #151, the [pinned BusyCoq source](https://github.com/ccz181078/busycoq/blob/b1156eacb98f0459a08bc48fb7f4505cd5a46afb/verify/AntiHydra.v), and the three fixed-arity sources in the [pinned DeepMind repository](https://github.com/google-deepmind/cryptids/tree/9d864aa4dff943bd9f1265c2a1aae7835745a6d8/BusyBeaver/BB6/Accelerations/FixedArityReduction). DeepMind [PR 13](https://github.com/google-deepmind/cryptids/pull/13) and [PR 16](https://github.com/google-deepmind/cryptids/pull/16) already treat the accelerated counters. In particular the two individual section maps agree with their high-level transitions after unpacking the bit for [446](https://github.com/google-deepmind/cryptids/blob/9d864aa4dff943bd9f1265c2a1aae7835745a6d8/BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB1RC_1LC1LC_1RE0LD_1LB1RF_HHH1RA_0RD1RD.lean#L1093-L1116) and reading the flag for [468](https://github.com/google-deepmind/cryptids/blob/9d864aa4dff943bd9f1265c2a1aae7835745a6d8/BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB1RB_1LC0RE_HHH1LD_0RA1LB_1RA1LF_0LE1LE.lean#L877-L897). The comparison used source files. The external repositories were not built during this review. No claim of publication priority is made.
 
 The remaining gaps are exact. For 33, show $B_t(8)\ge0$ for every $t$ or exhibit a first failure. Any singleton can persist in the exceptional set. For 446 and 468, prove or disprove a visit to either diagonal from the respective start. Existence of halters in every cone and residue class says nothing about membership of those starts. The quantitative visit bound suggests testing certificates sampled at **unbounded** arithmetic gaps and recording growth between visits. For the window, any further shift must pay for $n-m$ in the projection lemma or prove a new restriction on the first surviving term. A finite simulation will not close these gaps.
 
 ### Review anchors
 
-These SHA-256 prefixes identify the versions used for line references in the shared checkout. The full Lean hashes are in the build log.
+These SHA-256 prefixes identify the versions used for line references at review time. The full Lean hashes are in the build log.
 
 | Source | SHA-256 prefix |
 |---|---|
-| [515.txt](../../sources/515.txt) | 7f61ecb4e75fc8f5 |
+| [515-machine list](https://wiki.bbchallenge.org/w/images/0/07/BB6_holdouts_515.txt) | 7f61ecb4e75fc8f5 |
 | [horizon.md](../../dynamics/horizon.md) | 45cffb848ded6426 |
 | [obstruction.md](../../deciders/ternary/obstruction.md) | f62677c47dedff69 |
 | [phase.md](../../cones/phase.md) | bcb1bc1a7ce22a4a before correction, fe8c2140e517710d after |

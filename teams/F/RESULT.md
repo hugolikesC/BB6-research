@@ -105,3 +105,11 @@ The last row is tested separately for j = 0,1,2. These support conditions are ex
 [Line 14 derivation](LINE14.md) · [weighted evaluator](weighted14.py) · [unweighted arithmetic](map14.py) · [compressed long run](long14.stat).
 
 The machine `1RB0RE_0RC0RF_1LD1RA_1RE0LD_0LB1RC_1LE---` is a hit of the unrestricted three-rule search on the snapshot. The only unresolved condition in my return proof is an equality on its actual arithmetic orbit. Start with d = 12, x = 1,620 at time 70,717. If x = 2^(d−1), the remaining time is 84·2^(d−1) + 8d − 64 and the score is 6d+1, counting a write-one halt. Otherwise the carry map gives the next d and x in positive finite time. [The domain proof](LINE14.md#preserving-a-domain-with-one-remaining-test) excludes the other potentially unaligned exits on this orbit. A million returns on the arithmetic map do not hit the equality. This is a necessary and sufficient recurrence, with no classification claimed for the blank run.
+
+### Exact one-step precursors and a certificate obstruction
+
+[Counting theorem](CODES14.md) · [Constructive obstruction](DENSITY14.md) · [Prefix code](code14.py) · [Witness construction](density14.py).
+
+For any prescribed residue of d, any residue of x modulo **any positive integer**, any nonempty open interval for x/2^(d−1) within (0,2), and any minimum number of returns, there are arbitrarily wide admissible inputs meeting those requirements which eventually halt. Therefore **no semilinear set of the two coordinates (d,x)** can serve as a forward-closed invariant avoiding the gate and containing the blank seed. This result concerns a specific choice of coordinates. It leaves open other certificates and the actual blank trajectory. The same construction cannot be used directly as a new Busy Beaver contender since it requires a programmed tape.
+
+The one-return precursor count at gain 4k+3 is aₖ−aₖ₋₁, where a₋₁ = 0 and the ordinary generating function of a₀,a₁,… is (1+2u)/(1−9u+19u²−8u³). [The bit-length bounds](CODES14.md#restricting-a-late-halt) also restrict a possible later halt from blank. Using the million-return calculation, any such halt has time above 2^244,484,924 and score at least 1,466,909,515. These conditional lower bounds do not approach the record. Run `python3 code14.py` and `python3 density14.py` to reproduce the finite checks.

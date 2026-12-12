@@ -385,11 +385,10 @@ would have been fixed by \(y_0\equiv1\pmod{3^n}\).
 Let \(b=2^a\). By (7),
 \[
  x\equiv c/Q\pmod{2^{n+j+l}},\qquad
- Q=3^{l+j},\qquad c=zQ+2^l(2^j-3^ja_0).
+ Q=3^{l+j},\qquad c=zQ+2^l(2^j-3^j a_0).
  \tag{12}
 \]
-Here \(a_0=H^l(z)\) is
-the initial value from (7). The numerator is a unit modulo 3,
+Here \(a_0=H^l(z)\) is the initial value from (7). The numerator is a unit modulo 3,
 and \(|c|=O(Q)\). Thus the low binary digits are fixed, but
 we will show that the proportion of bad blocks of a sufficiently
 large **fixed** length is as small as desired.

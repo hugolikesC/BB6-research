@@ -12,7 +12,7 @@ namespace Check295.Exact
 open Bell295 Bell295.Writer Bell295.ExactSum
 set_option autoImplicit false
 set_option maxHeartbeats 1800000
-set_option maxRecDepth 32768
+set_option maxRecDepth 10000
 set_option exponentiation.threshold 8192
 
 private def EndsSmall (bs : List Batch) : Prop :=
@@ -64,39 +64,36 @@ private theorem compressed_limit {q m e : Nat} {xs : List Mark} {vs : List Nat}
       rw [show (⟨1,0⟩ : Mark).bits = 1 by rfl,Nat.add_sub_cancel]
       exact b
 
-def cutoff : Nat := (q+margin)*2^(hitExponent-1)
+private theorem initial_bound {a b e : Nat} {early warm : List Nat}
+    (hs : early.sum = 46) (below : warm.sum ≤ 3072*a)
+    (tight : 46+3072*a ≤ b*2^13) (big : 13 ≤ e-1) :
+    (early ++ warm).sum ≤ b*2^(e-1) := by
+  rw [raw_sum_append,hs]
+  have p : 2^13 ≤ (2:Nat)^(e-1) := Nat.pow_le_pow_right (by decide) big
+  exact Nat.le_trans (Nat.add_le_add_left below 46)
+    (Nat.le_trans tight (Nat.mul_le_mul_left _ p))
 
-private theorem initial_limit : (seed.Q ++ warmOutputs).sum ≤ cutoff := by
-  have h := warm_path.emission_bound
-  rw [warm_count,anchor_sum] at h
-  have p : 2^13 ≤ (2:Nat)^(hitExponent-1) :=
-    Nat.pow_le_pow_right (by decide) (by decide +kernel)
-  have e : 46+3072*baseSum ≤ (q+margin)*2^13 := by decide +kernel
-  rw [raw_sum_append]
-  change 46+warmOutputs.sum ≤ cutoff
-  exact Nat.le_trans (by omega : 46+warmOutputs.sum ≤ 46+3072*baseSum)
-    (Nat.le_trans e (Nat.mul_le_mul_left _ p))
-
-theorem Witness.bounded {s : Queue} {E past vs : List Nat} (w : Witness s E past vs) :
-    ∀ v ∈ past, v ≤ cutoff := by
-  have m : Matches q margin 0 (expand leadIn) vs hitExponent := w.marks
-  obtain ⟨xs,e⟩ := end_mark
-  rw [e] at m
-  rw [w.prior]
+private theorem packet_bound {a b e : Nat} {bs : List Batch}
+    {early vs : List Nat}
+    (small : EndsSmall bs) (first : early.sum ≤ (a+b)*2^(e-1))
+    (m : Matches a b 0 (expand bs) vs e) :
+    ∀ v ∈ early ++ vs, v ≤ (a+b)*2^(e-1) := by
+  obtain ⟨xs,end_eq⟩ := small
+  rw [end_eq] at m
   intro v hv
-  rcases List.mem_append.mp hv with early|late
-  · exact Nat.le_trans (le_sum early) initial_limit
+  rcases List.mem_append.mp hv with old|late
+  · exact Nat.le_trans (le_sum old) first
   · exact compressed_limit m v late
 
 private theorem prev_width (n : Nat) : fib (n+4) ≤ 3*fibB (n-1)+6 := by
-  have h : fibB (n+1)+2 = fib (n+4) := B_fib (n+1)
   rcases n with _|_|n
   · decide
   · decide
+  change fib (n+2+4) ≤ 3*fibB (n+1)+6
+  rw [show n+2+4=n+2+1+3 by omega,←B_fib]
   have a := fibB_succ_gt n
   have b : fibB (n+2) = fibB (n+1)+fibB n+2 := rfl
   have c : fibB (n+2+1) = fibB (n+2)+fibB (n+1)+2 := rfl
-  rw [show n+2-1=n+1 by omega]
   omega
 
 private theorem half_upper {q m e : Nat} (lo : 1 ≤ e)
@@ -114,18 +111,45 @@ private theorem wide {p r n : Nat} (f : 1890*r ≤ 1000*fib (n+4))
   have h := prev_width n
   omega
 
-theorem last_gap : cutoff+hitLevel+4+2*1024 ≤ fibB (hitLevel-1)+2 := by
-  apply wide Scale295.fib_bound.1
-  · exact half_upper (by decide +kernel) (by decide +kernel)
-  · have big : 1000*(hitLevel+100) ≤ q := by decide +kernel
-    have pos : 1 ≤ (2:Nat)^hitExponent := Nat.pow_pos (by decide)
-    have le := Nat.mul_le_mul_left q pos
-    rw [Nat.mul_one] at le
-    exact Nat.le_trans big le
+private theorem large_scale {a b e n : Nat}
+    (h : 1890*(a*2^e) ≤ 1000*fib (n+4))
+    (lo : 1 ≤ e) (thin : 1900*(a+b) ≤ 2000*a)
+    (big : 1000*(n+100) ≤ a) :
+    (a+b)*2^(e-1)+n+4+2*1024 ≤ fibB (n-1)+2 := by
+  have pos : 1 ≤ (2:Nat)^e := Nat.pow_pos (by decide)
+  have le := Nat.mul_le_mul_left a pos
+  rw [Nat.mul_one] at le
+  exact wide h (half_upper lo thin) (Nat.le_trans big le)
+
+private theorem close {a b e n : Nat} {s : Queue} {bs : List Batch}
+    {warm E past vs : List Nat}
+    (path : Writes seed E s) (gate : Gate s) (hist : seed.Q ++ E = past ++ s.Q)
+    (level : s.n = n) (prior : past = seed.Q ++ warm ++ vs)
+    (marks : Matches a b 0 (expand bs) vs e)
+    (end_small : EndsSmall bs) (sum : warm.sum ≤ 3072*a)
+    (tight : 46+3072*a ≤ (a+b)*2^13) (enough : 13 ≤ e-1)
+    (above : 1890*(a*2^e) ≤ 1000*fib (n+4))
+    (thin : 1900*(a+b) ≤ 2000*a) (big : 1000*(n+100) ≤ a) :
+    residueAt s 1024 := by
+  have first := initial_bound (early:=seed.Q) rfl sum tight enough
+  have all := packet_bound end_small first marks
+  have gap := large_scale above (by omega) thin big
+  rw [← prior] at all
+  rw [← level] at gap
+  exact final_residue path gate hist all gap
 
 theorem Witness.residue {s : Queue} {E past vs : List Nat} (w : Witness s E past vs) :
-    residueAt s 1024 :=
-  final_residue w.written w.gate w.history w.bounded (by rw [w.level]; exact last_gap)
+    residueAt s 1024 := by
+  have early := warm_path.emission_bound
+  rw [warm_count,anchor_sum] at early
+  have a : baseSum = q := by decide +kernel
+  have m := w.marks
+  rw [a] at m early
+  exact close (a:=q) (b:=margin) (e:=hitExponent) (n:=hitLevel)
+    (warm:=warmOutputs) (bs:=leadIn) (vs:=vs)
+    w.written w.gate w.history w.level w.prior m end_mark early
+    (by decide +kernel) (by decide +kernel) Scale295.fib_bound.1
+    (by decide +kernel) (by decide +kernel)
 
 #print axioms Witness.residue
 end Check295.Exact

@@ -27,7 +27,7 @@ for name in Machine Sweeps Pair Line446 Line468; do
     rebuild=1
   fi
 done
-if [ "$#" -eq 0 ]; then set -- Orbit.lean Depth.lean; fi
+if [ "$#" -eq 0 ]; then set -- Orbit.lean Depth.lean Digits.lean Blocks.lean; fi
 for file in "$@"; do
   "$LEAN" -j 1 -o "$tmp/${file%.lean}.olean" "$file"
 done

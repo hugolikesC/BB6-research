@@ -38,7 +38,7 @@ The 74 direct runs check startup, early queue rows, individual branch boundaries
 
 ## Lean proof components
 
-The local modules target Lean 4.19.0 and Std. `./build-lean.sh` rechecks the writer from the group's `reader/Queue295.lean`. It uses a serial wrapper if available, or `lean` on the executable search path. The `LEAN` environment variable can specify the executable. For the complete proof, follow [the group build instructions](../../proof295/RAW.md), including the matching `review/orbit295` arithmetic. Avoid mixing proof trees for different tables, since some module names coincide.
+The local modules target Lean 4.19.0 and Std. `./build-lean.sh` rechecks the writer from the group's `reader/Queue295.lean`. It uses a serial wrapper if available, or `lean` on the executable search path. The `LEAN` environment variable can specify the executable. For a complete check of the first-halt proof from source, run `python3 check_lean.py halt`. This rebuilds the matching arithmetic, raw and writer dependencies in `scratch/kernel`. Use `python3 check_lean.py --plan halt` to list the source files without compiling. The [group notes](../../proof295/RAW.md) explain the raw proof and its generator checks. Avoid mixing proof trees for different tables, since some module names coincide.
 
 * [BRIDGE.md](BRIDGE.md) explains the raw-machine reduction. [writer/](writer/) implements the proof of all 6,241 compressed records.
 * [CLOSED.md](CLOSED.md) covers the strengthened endpoint, original consumed sum, and low-bit analysis. [AGING.md](AGING.md) bounds the queue sum using each entry's position. [gscore/](gscore/) contains these extensions. See [the status by module](RESULT.md#6-what-has-been-checked) before relying on a particular theorem.

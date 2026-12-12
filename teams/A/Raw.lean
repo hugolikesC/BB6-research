@@ -3,7 +3,7 @@ import Line468
 
 /- Bridge from an absolute integer tape to both relative encodings.
    'face' records the previous move and never affects the underlying action.
-   Snapshot.lean is generated from the three printed IDs by rebuild.py. -/
+   Snapshot.lean checks all 36 actions against the three printed IDs. -/
 namespace RawReview
 open Antihydra (Q)
 

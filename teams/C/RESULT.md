@@ -1,6 +1,6 @@
 # Team C • Late halters
 
-[Original list](../../sources/515.txt)
+The one-based line numbers refer to [mxdys’s 515-machine snapshot](https://wiki.bbchallenge.org/w/images/0/07/BB6_holdouts_515.txt) of 29 November 2026, as listed in the [bbchallenge holdouts index](https://wiki.bbchallenge.org/wiki/Holdouts_lists). Its SHA-256 is `7f61ecb4e75fc8f5a9daf2047dbf10c3c5cf1b9226fecf5cec9d4f4659728dca`. The literal machine IDs below are authoritative.
 
 ## Result
 
@@ -16,18 +16,18 @@ The reports do not determine BB(6) or Σ(6), give a new record, or remove a hold
 
 ## Search checkpoint
 
-Searches in progress. Each row of [fold.log](fold.log) for 447 or [skew.log](skew.log) for 32 gives a complete checkpoint after the indicated number of **grouped returns**. A row has the tag AT or GATE, line, completed returns, a or m, b, k (dummy 0 on 447), CPU seconds in that invocation. A GATE row would require replay. The first 70 billion 32 returns were done separately by [search.cpp](search.cpp) and [skew.cpp](skew.cpp). Their [scalar](search32.log) and [batched](overlap32.log) logs agree at every 10 billion. The verified finite raw-interpreter tests are separate from the long searches. No enormous C++ loop has been evaluated inside Lean.
+The [saved checkpoints](checkpoints.tsv) give completed **grouped returns**. Each row contains the program key, tag, line, completed returns, a or m, b and k (zero on 447). A GATE row would require replay. The first 70 billion returns of 32 were done separately by [search.cpp](search.cpp) and [skew.cpp](skew.cpp). The rows labelled `search32` and `overlap32` agree every 10 billion. The long runs use exact integer arithmetic in C++. Lean verifies the return rules. The long loops themselves have not been evaluated inside Lean.
 
-| Line | Authoritative ID | Lower checkpoint already reached | Parameters in math order |
+| Line | Authoritative ID | Completed returns | Parameters in math order |
 |---|---|---:|---|
 | 447 | `1RB1RF_0LC0RF_1RD1LC_---0LE_0RC1LF_1RA0LE` | 1,200,000,000,000 | A(1724116706075,1075881970281) |
-| 32 | `1RB0LE_1LC1RA_1RA1LD_0LC0LA_0RE1RF_0RC---` | 220,000,000,000 | C(200029747882,1,239969919549) |
+| 32 | `1RB0LE_1LC1RA_1RA1LD_0LC0LA_0RE1RF_0RC---` | 1,020,000,000,000 | C(1693865854930,1,346133310115) |
 
-From these two endpoints the [raw-step lower bound](PREFIX.md) gives respectively at least **813035883843271147863111347519136** and **1806272403105158373787180110720** transitions without halting. The calculation needs no assumptions about how typical the observed sizes are. Recalculate for the latest log rows with `python3 -B prefix_bound.py`. These are bounds on executed prefixes, without any requirement that the machines eventually halt.
+From these two endpoints the [raw-step lower bound](PREFIX.md) gives respectively at least **813035883843271147863111347519136** and **172134095101168348561896267463200** transitions without halting. The calculation needs no assumptions about how typical the observed sizes are. Recalculate for the published rows with `python3 -B prefix_bound.py`. These are bounds on executed prefixes, without any requirement that the machines eventually halt.
 
 ## Raw semantics and proof boundary
 
-The symbol immediately after a state letter is scanned. Zero tails extend in both directions. A printed halt is completed by 1RZ to count the last step and specify a score. Any other immediate halting action has the same time. [Timed.lean](Timed.lean) defines both transition tables, tape halves indexed by natural numbers, and an absorbing Z. The rule proofs reduce bounded turns by definitional equality and prove all variable sweeps by induction. A live endpoint guarantees no earlier halt by absorption. Each terminal theorem proves the exact first transition into Z, including the resulting tape. [Bridge.lean](Bridge.lean) gives the two total option-valued maps, proves the exceptional cases exhaustive, and proves blank-tape halting iff a finite sequence of successful returns ends at a gate. Its forward implication uses strong induction on an alleged remaining raw halt time, and the converse composes finite runs. The two equivalences depend on propext and Quot.sound. The two gate tests and the separate congruence proof additionally use Classical.choice. See [axiom reports](bridge.out). The files have no proof holes. The integer head displacements below and in [timed.py](timed.py) are tracked separately. Lean represents positions relative to the head.
+The symbol immediately after a state letter is scanned. Zero tails extend in both directions. A printed halt is completed by 1RZ to count the last step and specify a score. Any other immediate halting action has the same time. [Timed.lean](Timed.lean) defines both transition tables, tape halves indexed by natural numbers, and an absorbing Z. The rule proofs reduce bounded turns by definitional equality and prove all variable sweeps by induction. A live endpoint guarantees no earlier halt by absorption. Each terminal theorem proves the exact first transition into Z, including the resulting tape. [Bridge.lean](Bridge.lean) gives the two total option-valued maps, proves the exceptional cases exhaustive, and proves blank-tape halting iff a finite sequence of successful returns ends at a gate. Its forward implication uses strong induction on an alleged remaining raw halt time, and the converse composes finite runs. The two equivalences depend on propext and Quot.sound. The two gate tests and the separate congruence proof additionally use Classical.choice. See the [axiom reports](CHECKS.md). The files have no proof holes. The integer head displacements below and in [timed.py](timed.py) are tracked separately. Lean represents positions relative to the head.
 
 ### 447
 
@@ -74,43 +74,43 @@ Here x=2k+2+2[m=1] and c takes the values 7,33,17 for m=0,1,2. The gate already 
 
 ## Reproduction
 
-Run in this directory on the shared checkout. Python 3, C++17 with 128-bit unsigned integers, and Lean 4.19.0 with Std suffice. Set LEAN to an alternate Lean binary if the shared temporary installation has been removed.
+Run in this directory. Dependencies are Python 3.9 or later with the standard library, Clang or GCC with C++17 and unsigned 128-bit integers, a POSIX shell and Lean 4.19.0 with Std. Set `CXX` or `LEAN` to select another executable. Run Python with assertions enabled. The snapshot comparison is automatic in the full research checkout. In a standalone copy, give `verify.py` the optional argument `--snapshot BB6_holdouts_515.txt` to require a copy of the file linked above. Without the snapshot the tests run using the two literal IDs.
 
 ```sh
-./checklean
-../../build-cxx search.cpp -o search
-../../build-cxx fold.cpp -o fold
-../../build-cxx skew.cpp -o skew
-../../build-cxx blocks_test.cpp -o blocks_test
-../../build-cxx sieve.cpp -o sieve
-../../build-cxx rays32.cpp -o rays32
+sh checklean
+sh build.sh
 python3 -B verify.py
-./blocks_test
-./sieve 447 24
-./sieve 32 12
+.build/blocks_test
+.build/sieve 447 24 | cmp - sieve447.txt
+.build/sieve 32 12 | cmp - sieve32.txt
 python3 -B inverse.py
 python3 -B bound.py
-./rays32 24
+.build/rays32 24 | cmp - rays24.txt
 python3 -B timed.py 447 1000000
 python3 -B timed.py 32 1000000
+python3 -B prefix_bound.py
 ```
 
 Raw-tape tests cover 9,684 configurations including 73 deliberately halting inputs. From blank, 190 grouped returns on 32 agree at time 1,642,986, head 116, and 220 on 447 at time 2,265,779, head −211. One million returns take respectively 166,630,464,016,601,100 and 151,549,172,519,859,749 transitions by the timed maps. C++ table tests exercise every record and all positions of a forced internal gate against the direct map. Deliberately placed gates are positive controls only.
 
-[tests.log](tests.log) also records independent forward checks of all surviving inverse edges at two representatives of each class through depths 12 and 6 and the exact finite-bound calculation. See [sieve447.txt](sieve447.txt), [sieve32.txt](sieve32.txt) and [rays24.txt](rays24.txt) for the long enumerations.
+[Check output](CHECKS.md) also records independent forward checks of all surviving inverse edges at two representatives of each class through depths 12 and 6 and the exact finite-bound calculation. See [sieve447.txt](sieve447.txt), [sieve32.txt](sieve32.txt) and [rays24.txt](rays24.txt) for the long enumerations.
 
-Long runs use one low-priority thread apiece. The searches are now being run one at a time due to contention on the shared Mac. The number after the bound is the output stride. Use smaller bounds for smoke tests. The optional final arguments give an existing checkpoint in log order.
+The preceding commands check the small runs and internal consistency of the saved checkpoints. To **recompute** all four long runs from blank, compare every published row and verify the resume point in order, use `nice -n 12 python3 -B prefix_bound.py --replay`. This can take many hours. The individual commands below give the full search targets. A target beyond the table is pending. The number after the target is the output stride. Use smaller targets and strides for quick trials. The optional final arguments give an existing checkpoint in log order. For 447 supply the number of returns, a and b. For 32 supply the number of returns, m, b and k. Only use a checkpoint verified from blank to claim a longer prefix from blank.
 
 ```sh
-nice -n 12 ./fold 32000000000000 100000000000
-nice -n 12 ./search 32 70000000000 10000000000
-nice -n 12 ./skew 70000000000 10000000000
-nice -n 12 ./skew 8000000000000 50000000000 70000000000 41448708804 98551159798 1
+nice -n 12 .build/fold 32000000000000 100000000000 > fold.log
+nice -n 12 .build/search 32 70000000000 10000000000 > search32.log
+nice -n 12 .build/skew 70000000000 10000000000 > overlap32.log
+nice -n 12 .build/skew 8000000000000 50000000000 70000000000 41448708804 98551159798 1 > skew.log
+python3 -B prefix_bound.py --collect > new-checkpoints.tsv
 ```
+
+The last command discards the non-reproducible CPU time column and checks the overlap. It does not modify the published checkpoint file.
 
 ## Prior work and distinct contributions
 
 The untimed reductions predate this investigation. See [DeepMind 447](https://github.com/google-deepmind/cryptids/blob/9d864aa4dff943bd9f1265c2a1aae7835745a6d8/BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB1RF_0LC0RF_1RD1LC_HHH0LE_0RC1LF_1RA0LE.lean), [DeepMind 32](https://github.com/google-deepmind/cryptids/blob/9d864aa4dff943bd9f1265c2a1aae7835745a6d8/BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB0LE_1LC1RA_1RA1LD_0LC0LA_0RE1RF_0RCHHH.lean), and the [wiki analysis for 447](https://wiki.bbchallenge.org/wiki/1RB1RF_0LC0RF_1RD1LC_---0LE_0RC1LF_1RA0LE). The cited Lean files are sources for the checkpoint choices and untimed transitions. Our standalone proof does not import them.
 
-The [BusyCoq BB6 snapshot](https://github.com/ccz181078/busycoq/tree/b1156eacb98f0459a08bc48fb7f4505cd5a46afb/verify) includes CubicCap.v WF17 for 32 and equivalent-machine comparisons Eqv_v2.v TM302 and Eqv_v3.v TM416. In CubicCapHalt.v the nearby halting machine tm37 has **1RE** on E0, while 32 has **0RE**. These are different tables. The checked recent BusyCoq PR metadata through 151 and DeepMind through 102 did not reveal a resolution of either target. [The tracker](../../sources/tracker.csv) mentions a 2.8×10^13 rule-step search on 447 whose unit is not identified with the present returns. No priority claim or runtime comparison follows. Our contributions here are the costed and grouped verification, the block searches and the restrictions above.
+The [BusyCoq BB6 snapshot](https://github.com/ccz181078/busycoq/tree/b1156eacb98f0459a08bc48fb7f4505cd5a46afb/verify) includes CubicCap.v WF17 for 32 and equivalent-machine comparisons Eqv_v2.v TM302 and Eqv_v3.v TM416. In CubicCapHalt.v the nearby halting machine tm37 has **1RE** on E0, while 32 has **0RE**. These are different tables. The checked recent BusyCoq PR metadata through 151 and DeepMind through 102 did not reveal a resolution of either target. [The bbchallenge tracker](https://docs.google.com/spreadsheets/d/1mMp8bAcTFT91j7azn72liX8NSTwc2E_ozKnOGTfRCfw/edit?gid=1330361301) mentions a 2.8×10^13 rule-step search on 447 whose unit is not identified with the present returns. No priority claim or runtime comparison follows. Our contributions here are the costed and grouped verification, the block searches and the restrictions above.
 
+The half-tape representation draws on the project’s Antihydra proof. The modular proof adapts the project’s `Vertical.lean` list argument. [OBSTRUCTION.md](OBSTRUCTION.md) credits the related analysis of lines 446 and 468. [RAYS32.md](RAYS32.md) gives the additional offset analysis needed on 32. The finite enumerations and the infinite arguments have separate proof obligations.

@@ -21,6 +21,8 @@ mkdir -p .tools
 python3 -B bell136/basis.py
 python3 -B bell136/tokens.py --raw 2000000 --turns 2000
 python3 -B bell136/validate.py
+./build-cxx bell136/synthetic.cpp -o .tools/synthetic136
+python3 -B bell136/synthetic.py
 python3 -B bell136/benchmark.py 20000
 for i in 136 472 481; do .tools/fast136 "$i" 1000000; done
 ~~~
@@ -34,6 +36,10 @@ A turn begins in state D, sweeps to the right, returns to the left and ends back
 | C | 484,028,151,245 | −501,801 | 395,400 |
 
 [Measured times](timing.txt) compare a literal [C++ interpreter](literal.cpp) with the accelerated path at 20,000 turns. Across the three tests the observed wall-clock ratios were about 181 to 239. Each test checked the exact tape, clock, head and state. Timings vary by machine and load. The [slower integer version](tokens.py) was checked at every turn through two million raw steps of each start using a Python set of marked positions and the original table, as recorded [here](raw.txt). Additional [complete-tape comparisons](comparison.txt) test the bulk path with and without batching. No timing measurement is used in a proof.
+
+### Adversarial cases
+
+The first release inserted a spurious token in the rare marker case 00111. After matching 00 and two tokens 0, the next token must already start with 1. The rule writes that 1 back, leaving the entire next token unchanged. The implementation now checks for that next token and preserves it. A rerun of the million turns above recorded zero uses of this branch in all three trajectories and exactly the same clocks, positions and populations. The [synthetic test](synthetic.py) specifically exercises this branch and other junctions. It confirmed [1,384 accepted turns](synthetic.txt) against literal execution across 79,839 raw transitions, and both word programs rejected the same 2,020 unsupported inputs.
 
 ## Primitive tape semantics
 
@@ -96,3 +102,9 @@ $$
 m(12S+19)+12m(m-1)
 $$
 and moves the head $-3m$. This holds for any remaining tail. The simulator checks integer limits before large arithmetic operations and aborts on an unknown pattern.
+
+## Kernel check
+
+Run `./bell136/check.sh` from the repository root with Lean 4.19.0 and Std. [Raw136.lean](Raw136.lean) derives the primitive transitions and the variable-length sweeps. [Round136.lean](Round136.lean) proves `Bell136.cancel`, `Bell136.batch` and `Bell136.no_early_halt`. The [kernel output](round.log) lists only propositional extensionality and quotient soundness. The stronger batch theorem permits arbitrary unobserved tails on both sides. It consumes exactly $3m$ available left zeros and $3m$ right ones and restores the leading left 111. The clock is expressed equivalently as $m(12m+12S+7)$.
+
+These theorems certify the local rewrites and general repeated round trip. Applying the rules at the concrete million-turn checkpoints still relies on the executable simulator. They do not assert that the required patterns occur forever.

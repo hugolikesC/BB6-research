@@ -74,7 +74,8 @@ namespace Check295.Exact
 open Bell295 Bell295.ExactSum Bell295.Writer
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
-set_option maxRecDepth 32768
+set_option maxRecDepth 120000
+set_option exponentiation.threshold 8192
 
 def addLast (d b x : Nat) :=
   3*x + (2^d - (49*(b+1))%2^d)
@@ -125,7 +126,10 @@ private theorem totalModFor_ok (d : Nat) {k : Nat} {p : Control × List Packet}
   exact combine_last mod low
 
 theorem totalMod_ok (d : Nat) : EqM (2^d) (totalMod d) (49*originalTotal) :=
-  totalModFor_ok d (p:=code) (some_getD (initial,[]) program_checked.1) program_checked.2.2
+  by
+    unfold totalMod originalTotal
+    have h : plan 3420 initial = some code := some_getD (initial,[]) program_checked.1
+    exact totalModFor_ok d (k:=3420) (p:=code) h program_checked.2.2
 
 #print axioms totalMod_ok
 end Check295.Exact

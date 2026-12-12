@@ -14,7 +14,7 @@ from `teams/G`. The remaining replay dependencies are specific to line
 `Compare295`, and `blocks.Beginning`. The latter imports `blocks.Compact`,
 which checks the 344 logical blocks in 43 bundles.
 
-The two shared files `Prefix295.lean` and `Enclose295.lean` are compiled
+The shared files `Prefix295.lean`, `Enclose295.lean` and `Decimal295.lean` are compiled
 again with the line 125 imports. All other modules in the score build
 come from this directory. The build uses Lean 4.19 and Std.
 
@@ -84,3 +84,67 @@ literal machine, its actual terminal score \(k\), the inequality
 independent numerical transcript. `python3 -B emit_gate.py` rebuilds the
 composition tree from `blocks.Compact`. The Lean files contain all the
 checks and require neither script to compile.
+
+## The leading 20,439 binary digits
+
+Let \(C\) be `hitCount`, including both unread entries. The terminal
+history split has \(K=C+20482\) consumed originals. Write \(D\) for
+their sum and \(N\) for `hitLevel`. The full producer weight \(w\),
+including production after the last accelerated read, satisfies
+
+\[
+  2w+N+4K+37+3D=3F_{N+4}.
+\]
+
+`WarmFacts125.lean` uses the 10,252 warm steps to show that the checkpoint
+queue has length 20,476 and the warm weight is 30,708. Its cancellation
+argument extracts the rest of the actual producer path from the history
+split. The checkpoint sum \(q\) comes from `writer.Anchor`.
+
+For the numerical error control, the position-weighted sum of a list is
+the result of starting at zero and updating \(a\) to \(2a+v\) for each
+value \(v\). Write \(H=2^{|Q|}\) and
+\(X=B_{n+1}+x\) at any queue state. The charge in `gscore.Aging` is
+
+\[
+  A=H(X+|Q|+100)+2a.
+\]
+
+Let \(M\) be an upper bound on the final register of the warm segment.
+The quantity \(U=8H+32(\sum Q+4M)\) grows by at most the per-row
+factor \(2^{\text{row weight}}\). Each row also satisfies
+\(A'\le 2^{\text{row weight}}(A+U)\). After \(m\) emissions and
+weight \(i\), this gives
+
+\[
+   A\le 2^i\bigl(A_0+U_0(2m-i)\bigr).
+\]
+
+Here \(2m-i\) is an upper bound on the number of rows and equals that
+count throughout the warm segment. The endpoint register is 26,559,
+the seed charge is 2,218 and the seed's \(U\) is 3,402,592. These
+integers suffice to prove the required error bound without evaluating the
+full live queue's position-weighted sum.
+
+Applying `gscore.Discount` to the remaining weight \(j=w-30708\) gives
+
+\[
+      16\cdot2^j(q-2^{10274})\le\sigma
+       \le16\cdot2^j(q+2^{10274}).
+\]
+
+Consequently the binary length of the score is exactly \(w+11\). The
+20,439 most significant digits are the binary representation of
+\(\lfloor q/2^{10276}\rfloor\). Their hexadecimal encoding is in
+[leading125.hex](leading125.hex). `Leading125.lean` checks both
+rounding boundaries and that the prefix itself has exactly 20,439 bits.
+
+## Combined certificate
+
+`./score/build.sh --all` from `proof125` includes `gscore.Discount` as
+an additional prerequisite. `Details125.lean` combines the first halt
+and tape score with the exact binary length, leading digits, second binary
+length and second decimal length. `Result125.lean` supplies the exact
+trajectory. The two second lengths appear in [scales.json](scales.json).
+See the [mixed-base checks](../../proof295/score/README.md) for the
+arithmetic certificate and independent Python verification.

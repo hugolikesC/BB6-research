@@ -45,7 +45,8 @@ class Turn:
                 assert R and R.pop()==0 and R
                 h=R.pop()
                 if h==0:
-                    t+=12; p+=4; R.append(0)
+                    assert R and R[-1]>=0
+                    t+=12; p+=4
                 else:
                     assert h==1 and R and R[-1]>=0
                     t+=14; p+=4; R[-1]+=1

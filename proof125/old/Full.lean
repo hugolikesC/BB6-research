@@ -31,7 +31,7 @@ namespace Check125.WarmTrace
 open Bell295 Bell295.Writer Bell295.WarmReader
 set_option autoImplicit false
 set_option maxHeartbeats 18000000
-set_option maxRecDepth 16384
+set_option maxRecDepth 200000
 set_option exponentiation.threshold 16384
 local infixr:61 " ⋄ " => Trace.trans
 local infixr:61 " ○ " => Tail.trans

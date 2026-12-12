@@ -521,7 +521,7 @@ discarding initial stages as needed, diagonal extraction stabilizes
 every finite-valued flag and gives limits for every bounded real
 variable. All the exact tests hold in the limit because the real
 conditions, once flags are fixed, are closed with errors tending
-to zero. We obtain precisely the data ruled out in `3–6. This
+to zero. We obtain precisely the data ruled out in Sections 3–6. This
 proves termination and Lemma E1. \(\square\)
 
 ## What the argument uses

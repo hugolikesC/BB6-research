@@ -16,6 +16,7 @@ CHECKS = [
     ("check_counter.py", "counter-output.json"),
     ("check_certificates.py", "certificate-output.json"),
     ("check_effective.py", "effective-output.json"),
+    ("check_packing.py", "packing-output.json"),
 ]
 
 

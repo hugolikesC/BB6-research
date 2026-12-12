@@ -56,6 +56,8 @@ The exact proof consists of the following linked parts. The machine model is a b
 4. [Independent verification](review/orbit295/README.md) uses a 3,072-output anchor instead of 2,048, interval squaring instead of a log series, one rational approximant instead of floor sums, and a 20-pair synchronization test instead of 32. Both runs locate the same 251-digit [zero-based emission index and reader level](review/orbit295/audit.json). The tenth multiplier-7 output, generated at level 1199, meets the gate with delay one. These large indices count queue events or levels. Neither is the number of transitions.
 5. [Local equivalence](review/twin295/Twin.lean). The two programs agree except at C1 and F0. When C reads 1 followed by 0, the first machine writes two ones then A erases both. The second writes two zeros directly. They rejoin in A after four and two transitions, respectively. When C reads 1 followed by 1 they both halt two moves later. The second leaves one fewer 1. Since F has no other predecessor, this covers every difference. If the shorter run takes $m$ steps, the first takes $m+2k$, where $k$ is the number of the four-step blocks, and $2k+2\le m$.
 
+The [full score theorem](proof295/score/Result295.lean) sharpens the lower bound to $2^{2^{10^{250}}}<\sigma_{295}\le T_{295}$ and certifies both the second binary and second decimal lengths of the final population. For example, if $d$ is the number of decimal digits of the final population, the number of digits of $d$ is the 251-digit integer in [the arithmetic receipt](proof295/score/scales.json). This stronger result was checked in the shared Lean build. It postdates the portable proof package.
+
 The [large-score theorem](proof295/Large295.lean) also certifies $644\cdot 2^{10^{250}}\le\sigma_{295}\le T_{295}$. Each row increases the sum within a two-row window by at least the amount in the [growth lemma](proof295/score/Growth295.lean). Each step can add at most one mark. The [two first halts](review/twin295/Final.lean) and the [large-score theorem](review/Large295.log) are unconditional. The [source-only archive](certificates/BB6-295-proof.zip) contains the proof, verifier, two numerical checks, literal input list and [instructions](review/readme295.md). Its [SHA-256 file](certificates/BB6-295-proof.zip.sha256) allows an independent check of the download.
 
 ### A second halting machine and two exact score identities
@@ -70,7 +72,7 @@ The [derivation and finite expression](review/twin295/magnitude.md) and the [two
 
 ### A finite prefix for line 135
 
-The [third start](proof295/variants/Link.lean) runs for more than $2^{2^{10^{251}}}$ transitions. The [proof](proof295/variants/phase135/LARGE.md) checks the 12 early multiplier-seven events and bounds the number of marks already present at a specified queue checkpoint. The [integer replay](proof295/variants/phase135/large_prefix.py) uses no information from the later high-precision test. We have no halting verdict for this start. A duration bound by itself gives no lower bound for the Busy Beaver maximum.
+The [third start](proof295/variants/Link.lean) runs for more than $2^{2^{2^{1048576}}}$ transitions. The [longer prefix proof](proof295/variants/phase135/SUPER.md) excludes all dangerous equality strips on a finite range using integer bounds for two logarithmic distances. Its [certificate](proof295/variants/phase135/super_prefix.json) builds on the earlier $2^{2^{10^{251}}}$ bound. The [proof](proof295/variants/phase135/LARGE.md) checks the 12 early multiplier-seven events and bounds the number of marks already present at a specified queue checkpoint. The [integer replay](proof295/variants/phase135/large_prefix.py) uses no information from the later high-precision test. We have no halting verdict for this start. A duration bound by itself gives no lower bound for the Busy Beaver maximum.
 
 ### Antihydra and other proofs
 
@@ -99,7 +101,9 @@ For grouping only, [a second index](frontier/graphs.csv) forgets the start state
 
 ### Whole-sweep simulation on lines 136, 472 and 481
 
-[The transition proof](bell136/README.md) gives 12 exhaustive raw rules and nine derived word rules. The [C++ accelerator](bell136/fast.cpp) transfers entire sequences of unequal blocks and charges their exact time by length and sum. On a complete round trip it can remove $3m$ unit tokens in one action of cost $m(12S+19)+12m(m-1)$. Three independent direct comparisons at 20,000 turns matched all tape cells and the head, state and transition count. A million turns per machine then yielded finite runs of 483,458,779,369 steps on 136, 479,994,402,890 on 472 and 484,028,151,245 on 481. All three remain unclassified.
+[The transition proof](bell136/README.md) gives 12 exhaustive raw rules and nine derived word rules. The [C++ accelerator](bell136/fast.cpp) transfers entire sequences of unequal blocks and charges their exact time by length and sum. On a complete round trip it can remove $3m$ unit tokens in one action of cost $m(12S+19)+12m(m-1)$. The [Lean batch proof](bell136/Round136.lean) verifies the clock for every positive label list, every batch length and arbitrary unobserved tape tails. Three direct comparisons at 20,000 turns matched all tape cells and the head, state and transition count. A million turns per machine then yielded finite runs of 483,458,779,369 steps on 136, 479,994,402,890 on 472 and 484,028,151,245 on 481. All three remain unclassified.
+
+### Enumeration and reproduction
 
 The [weighted enumeration](coverage/README.md) covers all $25^{12}$ runtime tables and $28^{12}$ literal tables through depth 12. Combined with graph reachability, the verified five-state result and the one-stop reduction it leaves 1,075,243,006,656 labelled-up-to-symmetry candidates for a possible improvement. This early filter has no proven correspondence to the public list of 515.
 
@@ -137,6 +141,7 @@ For 125 and 135 the [separate startup proof](proof295/variants/Link.lean) transf
 
 ## 8. Adversarial review
 
+* Synthetic marker cases caught a surplus token in the original 136-family code. The corrected branch requires a further token and leaves it unchanged. It was unused in all three reported million-turn runs. [Regression details](bell136/README.md) include a separate set of artificial tapes.
 * The proposed Antihydra sign failed at the first odd block. The corrected sign is proved in Lean.
 * Synchronizing only a level and a logarithmic coordinate can leave the final delay ambiguous. Team G now reserves another explicit pair. The second method directly checks the delay. I reran both versions and compared their final integers.
 * The [direct two-table simulator](review/twin295/direct.cpp) checked 115 cases including the actual blank startup and synthetic tests near the branch boundaries. It compared entire tapes after 3,086,124,634 transitions in the first table and 2,962,566,588 in the second **across those tests**. [Results](review/twin295/samples.csv) include eight synthetic halts. A 500-million-step test cap was insufficient for two large synthetic examples. A rerun with a three-billion per-test cap completed.

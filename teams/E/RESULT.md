@@ -1,8 +1,8 @@
 # E · Antihydra at seed 8
 
-[Assignment](../../INDEX.md) · [Run the checks](verify.py)
+[Original problem](https://bbchallenge.org/antihydra) · [Run the checks](verify.py)
 
-**Snapshot line 33** in [the 515 tables](../../sources/515.txt) is
+**Line 33** of the [29 November 2026 snapshot of 515 tables](https://wiki.bbchallenge.org/wiki/Holdouts_lists) is
 `1RB1RA_0LC1LE_1LD1LC_1LA0LB_1LF1RE_---0RA`.
 I obtain deterministic digit restrictions and certificate exclusions for
 the continued arithmetic orbit of 8. **The sign of the credit at every
@@ -83,6 +83,18 @@ and \(J(N)\) for the number of changes between adjacent bits.
   to follow exact multiplication by \(3/2\), which eventually violates
   divisibility. This is a statement about the digits of the states.
   It leaves open the distribution of successive parity tests.
+* **A power bound for occurrence counts.** In base \(B=2^a3^d\),
+  \(a,d\ge0,\ a+d>0\), any fixed word occurs at least
+  \(c_{B,w} N^{\log_2 3}\) times inside the unpadded expansions of
+  any \(N\) consecutive states for all sufficiently large \(N\).
+  Positions in the same row count separately. For each binary
+  three-bit word the [explicit bound (43)](packing.md) in the first
+  \(N\) rows is \(\lfloor N/48\rfloor^{\log_2 3}/6348\) whenever
+  \(\lfloor N/48\rfloor\ge 2^{24}\). The proof groups near-integer
+  multiples of a real number into triangles. Eggleston's bound on
+  the dimension of a residual set forces many cells outside those
+  triangles. The finite test above sends these cells to word
+  occurrences with bounded multiplicity.
 
 ## Excluded safety certificates
 
@@ -145,8 +157,12 @@ python3 -B verify.py
 [The runner](verify.py) executes one job at a time and compares each
 JSON report exactly. Use `python3 -B verify.py --python-only` for just
 the arithmetic. [The Lean driver](check_lean.sh) builds private copies
-in this folder via [lean-serial](../../lean-serial). Set `LEAN_BINARY`
-to a Lean 4.19.0 executable if the local toolchain is absent.
+in this folder via `../../lean-serial` if executable, or directly
+with `-j1` otherwise. It needs `../../dynamics/Antihydra.lean`.
+Set `LEAN_BINARY` to a Lean 4.19.0 executable or put that version
+of `lean` on the path. If `../../sources/515.txt` is available,
+the first script checks the snapshot length and table identity.
+Without that optional file it warns and skips only that lookup.
 
 | Checked material | Files and results |
 |---|---|
@@ -158,6 +174,7 @@ to a Lean 4.19.0 executable if the local toolchain is absent.
 | All eight closed interval certificates, 184,320 rounded steps and 10,496 actual windows | [check_counter.py](check_counter.py) and [output](counter-output.json). |
 | Bad lifts, six matrix examples, pumped identities and leading-word counts | [check_certificates.py](check_certificates.py) and [output](certificate-output.json). A second seed matching 65,536 tests fails at 98,248 by the exact lift calculation. |
 | Graph decomposition, periodic endpoints on cuts, joint heights, shift spaces and both rank cases | [check_effective.py](check_effective.py) and [output](effective-output.json). 1,861 words and 3,319 cuts. |
+| Triangle counts and geometry including threshold ties and a clipped final piece, orbit maps and trigram witnesses | [check_packing.py](check_packing.py) and [output](packing-output.json). 260,960 strip cells, 92,388 inputs with binary witnesses and 3,864 map checks in six bases. |
 
 Only the stated Lean portions are kernel-checked. The asymptotic
 arguments are written proofs. The finite scripts test identities,

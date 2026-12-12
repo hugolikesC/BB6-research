@@ -84,6 +84,39 @@ theorem score125 :
 end Check295.Scale125
 """
     (HERE / "Gate125.lean").write_text(buf)
+    low = """import score.Gate125
+import score.LowProof125
+
+/-! The already certified blocks are composed up to row 47 of the
+last block. The mass proof uses the three remaining producer rows. -/
+namespace Check295.Pieces
+open Bell295.Writer Check295.Scale125
+set_option autoImplicit false
+set_option maxRecDepth 50000
+set_option exponentiation.threshold 30000
+set_option maxHeartbeats 24000000
+local infixr:61 " ⋄ " => Piece.trans
+local infixr:61 " ◆ " => Piece.before
+
+theorem before343 : BeforePairs Block343.p0 Block343.input hitCount 1024 lastLabel :=
+  checked_before 47 (by decide +kernel)
+
+theorem beforePairs : BeforePairs first input hitCount 1024 lastLabel :=
+  """ + result.replace('ending343','before343') + """
+
+#print axioms beforePairs
+end Check295.Pieces
+
+namespace Check295.Scale125
+open Check295.Pieces
+
+theorem score_digits : ScoreDigits :=
+  digits beforePairs ⟨rfl,rfl,rfl,rfl⟩ beginning retained_length terminal_witness
+
+#print axioms score_digits
+end Check295.Scale125
+"""
+    (HERE / "Both125.lean").write_text(low)
 
 
 if __name__ == '__main__':

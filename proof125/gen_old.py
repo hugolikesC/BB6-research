@@ -67,7 +67,7 @@ early=join([name+'.ok' for name,_ in one],' ⋄\n  ')
 late=join([name+'.ok' for name,_ in two],' ○\n  ')
 middle=one[-1][0]+'.p'+str(one[-1][1])
 last=two[-1][0]+'.p'+str(two[-1][1])
-save('Full',imports+'\n'+pre+f'''
+save('Full',imports+'\n'+pre.replace('maxRecDepth 16384','maxRecDepth 200000')+f'''
 def numbers : List Nat := {parts}
 
 theorem produced : Trace initialFront {middle} 4317 numbers :=

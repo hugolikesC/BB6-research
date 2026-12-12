@@ -3,6 +3,7 @@
 from itertools import product
 from pathlib import Path
 from collections import Counter
+import re
 
 if not __debug__:
     raise SystemExit("Run without -O")
@@ -10,12 +11,24 @@ if not __debug__:
 IDS={33:'1RB1RA_0LC1LE_1LD1LC_1LA0LB_1LF1RE_---0RA',
      446:'1RB1RC_1LC1LC_1RE0LD_1LB1RF_---1RA_0RD1RD',
      468:'1RB1RB_1LC0RE_---1LD_0RA1LB_1RA1LF_0LE1LE'}
-rows=(Path(__file__).resolve().parents[2]/'sources/515.txt').read_text().splitlines()
-assert len(rows)==515 and all(rows[k-1]==v for k,v in IDS.items())
+HERE = Path(__file__).resolve().parent
+
+def verify_identifiers():
+    # Use the named tables offline. A full copy of the holdout list is optional.
+    source=(HERE/'Snapshot.lean').read_text(encoding='utf-8')
+    displayed=re.findall(r'def id([0-9]+) : String := "([A-Z0-9_-]+)"',source)
+    assert len(displayed)==3 and {int(k):v for k,v in displayed}==IDS
+    snapshot=HERE.parents[1]/'sources/515.txt'
+    if snapshot.is_file():
+        rows=snapshot.read_text(encoding='ascii').splitlines()
+        assert len(rows)==515 and all(rows[k-1]==v for k,v in IDS.items())
+        print('Three printed IDs agree with the 515-row source and Lean.')
+    else:
+        print('Three printed IDs agree with Lean. Full source list absent.')
 
 def parse(i):
     rules={}
-    for state,row in zip('ABCDEF',rows[i-1].replace('---','1RZ').split('_')):
+    for state,row in zip('ABCDEF',IDS[i].replace('---','1RZ').split('_')):
         for b in (0,1):
             w,d,q=row[3*b:3*b+3]
             rules[state,b]=int(w),1 if d=='R' else -1,q
@@ -62,6 +75,7 @@ def P(a,b,c):
     return '1'*a+'0'+'1'*b,'E','0'+'1'*c
 
 def main():
+    verify_identifiers()
     blank='','A',''
     test(446,blank,E(0,4,0,1),127)
     test(468,blank,K(3,1,2),76)

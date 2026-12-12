@@ -46,7 +46,13 @@ The [finite inverse search](inverse.md) exhausts both diagonal parameters on $2\
 
 ## Infinite families of excluded terminal values
 
-* For $t+d=3^r q$, $r>0$, $3\nmid q$, the final $r$ inverse letters must all be $A$. In particular $q\ge2$, $q\equiv1+d\bmod3$ and $r\le1+4(b+2)+6(b+2)^2$ with $b$ the trit length of $q$. This excludes a pure power of 3 in the second coordinate on either diagonal. See [the final-run calculation](inverse.md#trailing-zeros-in-the-second-coordinate).
+[Digits.lean](Digits.lean) also gives a uniform upper bound. For $0<t<3^a$ and $d\le1$,
+$$
+                    2D_d(t)<3(a+2)(a+3).
+$$
+A length-$j$ inverse history descends to the smaller representative $s=t\bmod3^j$. In particular, if $0<s<3^a$ then $2j<3(a+2)(a+3)$. This restricts internal strings of zero trits after a nonzero low residue. See [the contraction proof](inverse.md#6-a-kernel-checked-quadratic-depth-bound).
+
+* For $t+d=3^r q$, $r>0$, $3\nmid q$, the first $r$ inverse letters must all be $A$. In particular $q\ge2$, $q\equiv1+d\bmod3$ and $r\le1+4(b+2)+6(b+2)^2$ with $b$ the trit length of $q$. This excludes a pure power of 3 in the second coordinate on either diagonal. See [the final-run calculation](inverse.md#trailing-zeros-in-the-second-coordinate).
 * With $2t+1=3^r q$, $r>0$, $q\equiv1\bmod3$ and $b$ the trit length of $q$, an equal-diagonal hit would require $r<36b^2$. The [signed inverse models](ones.md) prove this by stopping at successive signed axes and retaining enough precision through a possible long $A$ run. They give an unconditional bound $D_0((3^r-1)/2)\le3r-2$ for every $r\ge1$. On the adjacent diagonal the same last bound holds if one excludes inverse histories beginning $BA$. In particular this argument leaves those $BA$ histories open.
 * The [rational test](inverse.md#2-a-decision-algorithm-for-every-rational-ternary-pattern) handles prescribed eventual periodicity read from the units trit. As an example, if the low 67 trits have period 23, only three of the $3^{23}$ blocks survive on each diagonal. The proof does not assume that the trits of a hit have this structure.
 
@@ -59,6 +65,8 @@ The [ternary argument](automatic.md) and [extension to every integer base](autom
 * With no such loops the coordinates are [sums of boundedly many powers](automatic-sparse.md) with fixed rational coefficients. In base 3, repeated transfers between families near a tie would make the lower discrepancy grow faster than the leading coefficient with its powers of 3 removed. Their residues then force the latter to shrink to zero, contradicting bounded denominators. If the base is multiplicatively independent of 3, the pure-run argument instead uses irrational logarithmic phases.
 
 The [checkpoint consequence](automatic-bases.md#4-consequences-for-lines-446-and-468) uses the one- or two-step sampling in the shared proof. It requires inductivity. This is distinct from a regular language on the raw tape and from the earlier semilinear obstruction.
+
+For an $n$-state deterministic candidate accepting some positive counter pair, [a finite product argument](witness.md) gives a local failure in fewer than $36(n+1)^2$ digit pairs. The [witness finder](digit_witness.py) returns a shortest accepted hit or closure failure, counting common padded length for the input and any output. The [test log](witness.log) includes 400 random tables checked against short integer enumeration and the first missing update in finite automata for the two 18-point prefixes. A local failure of a proposed invariant need not itself occur on either orbit.
 
 [automatic_checks.py](automatic_checks.py) tested all 261,121 strongly connected two-state ternary transition tables and all 225 binary ones. Both end states from either initial state are reachable by suffixes of genuine strict halters with high digit pair $(1,1)$. It also checked a non-synchronizing 36-state example, 8,191 products, 4,096 transfer words and 60 cancellations at moduli coprime to 3. See [automatic.log](automatic.log). A useful near miss is $u=-7/13$ in the lower transfer. The word $BB$ gives $(-11/13,15/13)$, with integer discrepancy 2, and the reset returns to $u$. Thus a projected lower cycle cannot by itself be ruled out. The leading term is essential to the proof.
 
@@ -80,6 +88,8 @@ The endpoint and word fingerprints are in [prefix26.json](prefix26.json). The in
 **Forward block proof.** A word acts by $(am-bn+e,dn-cm-f)$ with nonnegative coefficients. Appending $A$ or $B$ proves $2e\le a-1$, $2f\le c$ by induction from the identity. The predictor may truncate high-precision inputs. Its proposal is accepted only if the exact homogeneous matrix sends both $(m,n)$ and $(m+1,n)$ to strictly positive coordinates, equivalently $am-bn>0$ and $dn-cm>c$. This positivity holds at every prefix since every homogeneous inverse sends the strictly positive quadrant inside itself. Thus the affine first coordinate stays at least 1. The second stays at least 2 when $c\ge1$ by integrality and $2f\le c$. If $c=0$ the prefix is all $A$, so the claim follows from the initial $n\ge2$. Live input and output force the strict guard of the executed letter. Rejected blocks are retried at smaller length or as direct steps.
 
 **Independent acceptance check.** The replay uses the same proposal generator with a different schedule. It trusts neither its products nor the first acceptance test. In coordinates $X=2m+1,Y=2n$ a single scaled inverse sends $(X,Y)$ to $(3X+Y,Y)/3$ or $(X,X+3Y-3)/3$. The checker multiplies these maps from the other end of the word and tests both full endpoint equations. Each inverse is injective. Equality verifies that the forward integer trajectory under the proposed letters does have that exact endpoint. The verifier additionally requires $X_{\rm end}\ge3\cdot3^l$ and $Y_{\rm end}\ge4\cdot3^l$ for a block of length $l$. One inverse reduces the exponent in these inequalities by at most 1. In the second inverse $X\ge3$ ensures the second coordinate does not decrease. Every intermediate pair is therefore live and the guards are valid. The first few hundred moves are checked directly. See [replay26.log](replay26.log).
+
+[Blocks.lean](Blocks.lean) proves this criterion for the scalar inverse recurrence. The theorem `TeamB.accept_inverse` derives the strict forward segment including every intermediate guard from the two endpoint equations and margins. `TeamB.adjusted446` and `TeamB.adjusted468` give the two margins $c$ conditional on `CheckedPrefix`, which asserts a strict segment of the stated length with both endpoint coordinates below the stated power of 2. The matrix implementation, long words and large integer comparisons were evaluated outside the kernel.
 
 ## Reproduction
 
@@ -103,6 +113,7 @@ mkdir -p .tools
 ./lean.sh
 python3 check.py
 python3 automatic_checks.py
+python3 digit_witness.py --selftest
 ../../build-cxx ones_cutoff.cpp -o .tools/ones_cutoff
 .tools/ones_cutoff > .tools/cutoff.new
 cmp ones_cutoff.tsv .tools/cutoff.new
@@ -130,7 +141,7 @@ python3 orbits.py 67108864 --compare prefix26.json
 python3 replay.py 26
 ```
 
-[lean.sh](lean.sh) copies the shared raw proof sources to a private build directory and checks [Orbit.lean](Orbit.lean) followed by [Depth.lean](Depth.lean). The [kernel log](formal.log) lists the axiom dependencies. `TeamB.detailed446` and `TeamB.detailed468` check the stronger exponent, the phase, the suffix and the depth implication from raw halting. `TeamB.depth_iff` proves that the recursive maximum really characterizes all unguarded inverse lengths. `TeamB.sufficient` makes the uniform bound an explicit hypothesis of the conditional double nonhalting theorem. These use only standard Lean dependencies. `TeamB.near229` and `TeamB.near2187` are kernel reductions with no axioms. The automatic, counting, repetition and rational-pattern arguments are written mathematics with runnable tests. The large numerical runs are outside the kernel proof.
+[lean.sh](lean.sh) copies the shared raw proof sources to a private build directory and checks [Orbit.lean](Orbit.lean), [Depth.lean](Depth.lean), [Digits.lean](Digits.lean) and [Blocks.lean](Blocks.lean) in order. The [kernel log](formal.log) lists the axiom dependencies. `TeamB.detailed446` and `TeamB.detailed468` check the stronger exponent, the phase, the suffix and the depth implication from raw halting. `TeamB.depth_iff` proves that the recursive maximum really characterizes all unguarded inverse lengths. `TeamB.sufficient` makes the uniform bound an explicit hypothesis of the conditional double nonhalting theorem. `TeamB.digits446` and `TeamB.digits468` include the quadratic upper bound, the internal zero-run test and the nontrivial final cofactor. These use only standard Lean dependencies. `TeamB.near229` and `TeamB.near2187` are kernel reductions with no axioms. The automatic, counting, repetition and rational-pattern arguments are written mathematics with runnable tests. The large numerical runs are outside the kernel proof.
 
 ## Adversarial checks and remaining gap
 

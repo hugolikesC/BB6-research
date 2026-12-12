@@ -7,6 +7,7 @@ original entries removed before the gate. Their later increments are
 charged to the nondecreasing credit already used in the group ledger.
 -/
 namespace Bell295.ExactSum
+open Writer
 set_option autoImplicit false
 set_option maxHeartbeats 1600000
 
@@ -102,7 +103,7 @@ private theorem next_pair {n x P : Nat} {Q : List Nat}
       simp
     | succ k =>
       simp only [credit] at big
-      obtain ⟨y,e⟩ := a.pairs k (by change x ≤ _; omega) (by simp only [credit]; omega)
+      obtain ⟨y,e⟩ := a.pairs k (by change x ≤ fibB n + 2; omega) (by simp only [credit]; omega)
       change 49*Q.sum + fee (fibB (n-1)) (fibB n) x = 2^(3*k)*y at e
       refine ⟨y,?_⟩
       change 49*(Q++PairWord n x Q).sum + fee (fibB (n-1)) (fibB n) (x+2) = _
@@ -141,15 +142,15 @@ private theorem advance {s u : Queue} {E F : List Nat} {k P : Nat}
     exact ⟨next_pair a lo hi,earlier_mono prior (by simp only [credit]; omega)⟩
   | small n v Q hn hv =>
     simp only [List.append_assoc,List.cons_append] at prior ⊢
-    exact ⟨short_register _ _ (by decide) (by decide) (show 1≤n by omega),
+    exact ⟨short_register _ _ (by simp) (by simp) (show 1≤n by omega),
       earlier_raise prior (by simp only [credit]; omega)⟩
   | mid n v Q hn lo hi =>
     simp only [List.append_assoc,List.cons_append] at prior ⊢
-    exact ⟨short_register _ _ (by decide) (by decide) (show 1≤n by omega),
+    exact ⟨short_register _ _ (by simp) (by simp) (show 1≤n by omega),
       earlier_raise prior (by simp only [credit]; omega)⟩
   | large n v Q hn lo hi =>
     simp only [List.append_assoc,List.cons_append] at prior ⊢
-    exact ⟨short_register _ _ (by decide) (by decide) (show 1≤n by omega),
+    exact ⟨short_register _ _ (by simp) (by simp) (show 1≤n by omega),
       earlier_raise prior (by simp only [credit]; omega)⟩
 
 theorem stable_of_writes {s t : Queue} {E : List Nat} {P : Nat}

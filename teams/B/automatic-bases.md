@@ -18,9 +18,9 @@ Indeed the residue prescribing step uses only the unit $t_n$, and the box-averag
 To construct the lines, start with the real cone and address of [§1](automatic-lines.md#1-blocking-and-the-family-of-lines). If $3\mid b$, also choose the address with irrational 3-adic limit as in that proof. Let $b_0$ be the part of $b$ coprime to 3. After the $n$-th long prefix append a word so the whole affine transformation so far is the identity modulo $b_0^n$. This is possible by repeating the prefix, since the two affine maps are permutations of this finite module. If $b_0=1$ no extension is necessary. The homogeneous part is also the identity there, as seen by subtracting values at the coordinate unit vectors and at zero.
 
 Pass to a subsequence so that the images of $z_*$ at this stage agree modulo $M$. The shared modular lemma gives arbitrarily long final strings of $B$ making the output difference zero modulo $M$. By eventual periodicity on this finite module the lengths can be chosen arbitrarily large in one fixed arithmetic progression $L=L_0+jD$, $D>0$. This final string has homogeneous direction vector
-\[
+$$
  P_B^L(1,1)=(1,(3^{L+1}-1)/2).
-\]
+$$
 Consequently $t_n\equiv1\bmod b_0^n$, since the preceding inverse numerator matrix is the adjugate of a matrix congruent to the identity. Also $t_n\equiv1\bmod3$ always. These suffix choices do not disturb the real or the 3-adic address limit. A convergent subsequence for the other components exists by compactness.
 
 If $3\nmid b$, fix a prime $\ell\mid b$. We may force the second component of the displayed vector to tend to an irrational in $\mathbb Z_\ell$. Indeed the closure of the powers of $3^D$ in the $\ell$-adic units is uncountable. The orders modulo $\ell^k$ divide the next orders and are unbounded, since a fixed positive power of $3^D$ cannot equal 1 as an integer. Each residue in the cyclic group at one level has at least two continuations at the next level where the order increases, giving uncountably many compatible sequences. Every such limit can be approximated by arbitrarily late positive powers. Multiplication by $3^{L_0+1}$, subtraction of 1 and division by 2 preserve uncountability, also at $\ell=2$ by using one additional bit of precision. The earlier congruence modulo $b_0^n$ transfers the limit to the actual slopes. A subsequence then converges in $\mathbb Z_b$ with the required irrational component.
@@ -28,9 +28,9 @@ If $3\nmid b$, fix a prime $\ell\mid b$. We may force the second component of th
 The affine output equation and the final shift by integer multiples of the primitive vector now give the congruent halting rays exactly as in the base-3 argument. This proves the complete-component lemma in all bases.
 
 **Consequence without inductivity.** Even for a merely safe automatic set, a finite factor of the digit words is missing. If it has length $s$, the number of pairs up to $X$ in both coordinates is
-\[
+$$
                     O\left(X^{\log_g(g^{2s}-1)/s}\right).
-\]
+$$
 Indeed pad all words to length $\lfloor\log_g X\rfloor+1$ and partition into disjoint $s$-digit blocks leaving a bounded remainder. Each complete block has at most $g^{2s}-1$ choices. The exponent is strictly below 2.
 
 ## 2. The two-loop argument in other bases
@@ -68,3 +68,5 @@ A synchronized automaton can check any fixed affine equation on finitely many co
 Suppose a safe inductive raw invariant containing blank had automatic sets of parameter pairs on each of the two flags of its designated checkpoints. Use the maps $\phi_p$ or $\psi_p$ in [the shared proof, §§5–6](../../deciders/ternary/obstruction.md). Their union $S$ is nonempty since the blank reaches such a checkpoint. Its members are positive and safe by the raw checkpoint equivalences in [Line446.lean](../../deciders/ternary/Line446.lean) and [Line468.lean](../../deciders/ternary/Line468.lean). At each member the next checkpoint is one or two arithmetic steps away, so either $Tz\in S$ or $T^2z\in S$. Then $S\cup T(S)$ is automatic, nonempty, safe and inductive, contradicting the theorem.
 
 The same argument applies if the checkpoint invariant is given directly with a finite control tag and the corresponding one- or two-step closure. It does not apply to unbounded auxiliary certificates, distinct bases on the two counters, or an arbitrary safe set visited occasionally without closure.
+
+For a proposed invariant on the arithmetic pair itself, [a finite product construction](witness.md) bounds the length of the shortest local failure in terms of the number of automaton states. The [witness finder](digit_witness.py) locates such an error directly.

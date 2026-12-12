@@ -15,11 +15,12 @@ Use Lean 4.19.0 with Std. From this directory run the following commands. A loca
 
 ```sh
 lean -j1 -o Safe400.olean Safe400.lean
-LEAN_PATH=. lean -j1 Potential400.lean
+LEAN_PATH=. lean -j1 -o Potential400.olean Potential400.lean
+LEAN_PATH=. lean -j1 Audit400.lean
 lean -j1 Safe144.lean
 ```
 
-[check400.sh](check400.sh) performs a clean build for line 400 in a temporary subdirectory. The axiom reports for the nonhalting proof list only `propext`, `Classical.choice` and `Quot.sound`. There are no extra axioms, admissions, native-computation proofs or external certificates. The two files for 400 and the independent file for 144 use no simulation as a premise.
+[check400.sh](check400.sh) performs a clean build for line 400 in a temporary subdirectory. The axiom reports for the nonhalting proof list only `propext`, `Classical.choice` and `Quot.sound`. There are no extra axioms, admissions, native-computation proofs or external certificates. The three files for 400 and the independent file for 144 use no simulation as a premise.
 
 [checks.py](checks.py) exercises both raw machines and tests the numerical formulas on small inputs. [renewal400.py](renewal400.py) computes entire induction cycles directly on compressed counters. They use Python 3.9 or later and the standard library. Keep assertions enabled.
 
@@ -30,7 +31,7 @@ python3 renewal400.py 100
 
 ## Line 400
 
-The [mathematical proof](Classification400.md) gives the full argument in seven sections. [Safe400.lean](Safe400.lean) defines the two infinite half-tapes, proves the return rules and verifies entry from the blank tape. [Potential400.lean](Potential400.lean) proves the arithmetic estimates and the invariant. All words below are nearest symbol first and padded with zeros.
+The [mathematical proof](Classification400.md) gives the full argument in seven sections. [Safe400.lean](Safe400.lean) defines the two infinite half-tapes, proves the return rules and verifies entry from the blank tape. [Potential400.lean](Potential400.lean) proves the arithmetic estimates and the invariant. [Audit400.lean](Audit400.lean) independently defines an integer-indexed tape and a printed table, then proves a step-for-step correspondence with the two-half-tape model. All words below are nearest symbol first and padded with zeros.
 
 Write a = 01, d = 0111, e = 1111, Z = aa, and S_k = a^(2k+2) d for k ≥ 0. A normal word W consists of d, e and S_k letters followed by Z^l for some l ≥ 1. C(U) scans a blank in state C with blank tape on the left and U immediately to the right. The invariant holds at C(a^(2h) d W) for h ≥ 1. Put b = 2^(h−1) and define
 
@@ -50,6 +51,7 @@ The invariant requires **b−1 ≤ A(W) < 3b**. At zero W must be a pair word pr
 | `reserve` | 8j ≤ 7·2^ceil(m/2), so the collision fits within the available batch. The estimate also bounds the resulting word. |
 | `splitAtPower`, `foldExit`, `budgetBounds` | The binary digits of j determine the return operations. Their composition restores the invariant, including the zero-value clause. |
 | `recurrence`, `forever`, `nonhalting` | Each cycle takes a positive finite number of raw steps. There are arbitrarily late nonhalting configurations. An absorbing halt therefore never occurs. |
+| `Audit400.tableID`, `Audit400.simulate`, `Audit400.classification` | The table prints as the snapshot ID. On a tape indexed by the integers, execution from cell zero on the all-zero tape never enters the halt. |
 
 The checked conclusion is `∀ k, ¬halted (run k (Cfg.R State.A blank blank))`. The proof excludes halting even during the intervening excursions. This removes one candidate from the halting set. It gives no new numerical bound on BB(6).
 

@@ -179,3 +179,11 @@ cmp long14.stat replay14.stat
 ```
 
 [Weighted checks](weighted14.log) · [Long run](long14.log) · [Summary](long14.stat). The C++ code stores maximal one-bit intervals of the right value and left deficit. Adding or subtracting a power of two flips the corresponding carry or borrow run. At the end of a return it adds the high bit and subtracts each left-deficit interval by two endpoint operations. A million successful returns reach d = 174,632,084. This computational prefix cannot establish that the equality is avoided forever. The admissible warm start (d,x) = (12,91) reaches equality one return later. Thus the domain above cannot alone prove divergence.
+
+### Independent dense replay
+
+`python3 replay14.py` uses the timed preparation rules to recompute all one million returns with [a second bit representation](replay14.py). It agrees on all 45 published checkpoints, including the final width and the high and low 64 bits. [The replay log](replay14.log) also hashes the resulting dense array of 256-bit limbs. The first 991 returns are additionally checked by full Python integer equality.
+
+In this replay, read n low bits, append a temporary 1 at position n, and compute the gain g. Take the answer only if 4n > 3g+3. Indeed, the constant-output finishes in [the prefix proof](CODES14.md) could only occur after shifting at least n bits to reach argument zero or one. The phase 4l−3g in those rows is at most 2, ruling that out. In a regular finish m = (3g+3)/4 < n, so the added 1 lies outside the determining prefix. The full right value can then be updated by dropping m−1 low bits, subtracting W−4 and the last low bit, and adding the new leading power of two. The deficit is checked strictly below that power on every iteration. If the guard fails, the code requests more low bits before acting.
+
+[One-return precursor count](CODES14.md) · [Limits on possible invariants](DENSITY14.md)

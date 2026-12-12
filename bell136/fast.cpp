@@ -63,7 +63,7 @@ struct Item {
 };
 struct Sweep {
     std::deque<Item> L,R;
-    I p=0,n=0,batched=0;
+    I p=0,n=0,batched=0,marker2=0;
     Time t=0;
     explicit Sweep(I id){
         if(id==136){t=10;zeros(1);}
@@ -181,7 +181,7 @@ struct Sweep {
             if(k==-1){
                 need(get()==0,"marker misses zero");
                 I h=get();
-                if(h==0){advance(12,4);put(0);}
+                if(h==0){need(!R.empty() && peek()>=0,"short marker 0011");advance(12,4);++marker2;}
                 else{
                     need(h==1 && peek()>=0,"marker not followed by 1,k");
                     advance(14,4);put(get()+1);
@@ -262,6 +262,7 @@ struct Sweep {
         std::cout<<n<<' '<<dec(t)<<' '<<p<<' '<<l<<' '<<r<<'\n';
     }
 };
+#ifndef BELL136_LIBRARY
 int main(int argc,char**argv){
     try{
         need(argc>=3,"usage: fast LINE TURNS [tape|trace|unbatched|sample]");
@@ -275,7 +276,7 @@ int main(int argc,char**argv){
             s.run(n,mode!="unbatched");
             if(mode=="tape")s.emit();
             else std::cout<<id<<" turns="<<s.n<<" steps="<<dec(s.t)<<" head="<<s.p
-                <<" marks="<<dec(s.marks())<<" batched="<<s.batched<<"\n";
+                <<" marks="<<dec(s.marks())<<" marker2="<<s.marker2<<" batched="<<s.batched<<"\n";
         }
         auto end=std::chrono::steady_clock::now();
         std::cerr<<"Elapsed seconds "<<std::chrono::duration<double>(end-start).count()<<'\n';
@@ -283,3 +284,4 @@ int main(int argc,char**argv){
         std::cerr<<"INCONCLUSIVE: "<<e.what()<<'\n';return 2;
     }
 }
+#endif

@@ -6,7 +6,7 @@ This note reviews the [direction and phase theorem](../../cones/phase.md). Line 
 
 ## A correction and a simplification
 
-The earlier qualifier “only in special cases” concerning comparisons of two fractional parts was unnecessary. The coordinator has since corrected line 20, as checked against SHA-256 prefix fe8c2140e517710d. For $u=\{P\}$ and $v=\{Q\}$ split $[0,1)$ at $1/2$ into half-open halves. If the halves differ then the first-half value is smaller. Within one half $-1/2<u-v<1/2$, so $u<v$ exactly when $\{P-Q\}>1/2$. Equality is $\{P-Q\}=0$. These tests cover half-integers and all endpoint conventions.
+The earlier qualifier “only in special cases” concerning comparisons of two fractional parts was unnecessary. The correction appears at line 20 of the revision with SHA-256 prefix fe8c2140e517710d. For $u=\{P\}$ and $v=\{Q\}$ split $[0,1)$ at $1/2$ into half-open halves. If the halves differ then the first-half value is smaller. Within one half $-1/2<u-v<1/2$, so $u<v$ exactly when $\{P-Q\}>1/2$. Equality is $\{P-Q\}=0$. These tests cover half-integers and all endpoint conventions.
 
 More generally take any rational normal and clear denominators, obtaining a comparison between $a\cdot u$ and $c$ with $a\in\mathbb Z^l$, $c\in\mathbb R$, $u=\{P\}$ coordinatewise. Use a grid of half-open coordinate intervals with common length $1/q$ and $q>2\sum|a_i|$. In each box either the sign is constant or the closure meets $a\cdot u=c$. In the latter case $|a\cdot u-c|<1/2$ throughout the box, so the sign is recovered from the fractional part of the single polynomial $a\cdot P-c$. Thus the original interval-test theorem already implies the rational-normal extension. This avoids a separate continuity argument at those extra boundaries.
 
@@ -52,3 +52,5 @@ $$
  \{\alpha_i x\}=\{u_i z+v_i j/D\}.
 $$
 For $0\le z<1$, each right side is piecewise affine on a **finite** partition by rational breakpoints. Split by the exact floor value using half-open inequalities, also for negative $u_i$. After substitution every branch is a sign test using just the single slope $\beta/D$ and fixed congruences. The finite irrationality bound is preserved because $|A\beta/D+B|=|A\beta+DB|/D$. Rational slopes, if present, require only the congruence split. Thus the original hypothesis applies to the reduced list. This corollary concerns the Antihydra test language only. A polynomial mixing fractional parts from genuinely distinct classes remains outside the reduction.
+
+[Finite arithmetic checks](test_phases.py) cover wraparound, ties, half-turns, rational bounding boxes, signed rational affine transforms of an irrational slope and a nested floor. They use fractions, integer squares and exact square roots. The irrational-phase approximation and the conclusions about infinite orbits require the written proof.

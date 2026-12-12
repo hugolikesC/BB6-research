@@ -111,3 +111,12 @@ multiple algebraic phases, including phases of higher powers of the
 counter. It bounds the upper density of visits to any safe set of
 this form by \(\log(3/2)/\log 3\) and excludes bounded gaps.
 Its proof is independent of the finite prefix computation.
+
+[The universal potential obstruction](potentials.md) treats a different
+class of candidate proofs, including sums of digit scores and continuous
+functions of normalized digit statistics in several simultaneous bases.
+It rules out a universal potential inequality even for adaptively chosen
+groups of complete even and odd runs. The number of violating inputs
+up to \(X\) is \(X^{1-o(1)}\) in the stated setting. The result concerns
+a family of inputs, not specifically the seed 8. Run
+`python3 -B check_potentials.py` for [finite checks](potentials.log).

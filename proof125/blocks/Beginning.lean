@@ -11,7 +11,8 @@ set_option maxHeartbeats 30000000
 set_option exponentiation.threshold 32768
 
 theorem beginning : Represents baseSum 0 (fill first.s input) anchor.cfg.Q :=
-  representation rfl (by decide +kernel) Check125.WarmTrace.front_ok
+  representation (p:=first) (vs:=input) (orig:=Check125.WarmTrace.numbers)
+    rfl (by decide +kernel) Check125.WarmTrace.front_ok
 
 theorem first_cursor : first.r = .more start := by
   rw [start_eq_literal]

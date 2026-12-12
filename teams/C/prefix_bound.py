@@ -71,7 +71,7 @@ def validate(batches):
             else:
                 assert j<=1 and (m if j else v)%2==0
                 assert m+v+2*j<=a+b+2*k+5*(end-n)
-            if tag=='GATE': assert tick[line](m,v,j)[0] is None
+            assert (tick[line](m,v,j)[0] is None)==(tag=='GATE'), (line,end,tag)
             n,a,b,k=end,m,v,j
     assert batches['overlap32']==batches['search32']
     assert batches['overlap32'][-1]==('AT',32,*specs['skew'][3])

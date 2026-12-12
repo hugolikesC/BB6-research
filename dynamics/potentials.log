@@ -1,0 +1,8 @@
+Binary periods (cases, residues) (104, 42252)
+Ternary windows (cases, residues) (30, 12276)
+Example fields: endpoint bit lengths, available pair endings,
+max digit-frequency error in thousandths rounded down (base,x,y),
+simultaneous 1-to-3-step violations (ordinary,paired).
+256 (1560, 1741, 12, [(2, 25, 8), (3, 20, 20), (5, 31, 22), (10, 25, 25)], (112, 6))
+1024 (6164, 6823, 30, [(2, 2, 2), (3, 9, 7), (5, 11, 4), (10, 10, 9)], (329, 12))
+4096 (24591, 27104, 49, [(2, 2, 2), (3, 3, 3), (5, 2, 3), (10, 9, 9)], (1212, 29))

@@ -77,7 +77,9 @@ private theorem fib_plus (i j : Nat) :
     · have a := ih j (by omega)
       have b := ih (j+1) (by omega)
       change fib (i+j+1+2) = fib (i+1)*fib (j+1+2)+fib i*fib (j+2)
-      rw [next_fib (i+j+1),next_fib (j+1),next_fib j,Nat.mul_add,Nat.mul_add]
+      rw [←Nat.add_assoc i j 1] at b
+      rw [next_fib (i+j+1),b,a,next_fib (j+1),next_fib j]
+      simp only [Nat.mul_add]
       omega
 
 private theorem double_pair (i : Nat) :
@@ -85,7 +87,8 @@ private theorem double_pair (i : Nat) :
     fib (2*i+2) = fib (i+1)*(fib i+fib i+fib (i+1)) := by
   have h := fib_plus i i
   have k := fib_plus i (i+1)
-  rw [next_fib i] at k
+  rw [←Nat.add_assoc i i 1,next_fib i] at k
+  change fib (i+i+2) = _ at k
   rw [Nat.mul_add,Nat.mul_comm (fib i) (fib (i+1))] at k
   rw [show 2*i=i+i by omega,Nat.mul_add,Nat.mul_add]
   omega

@@ -18,6 +18,8 @@ quick_checks() {
     "$python" -B check.py
     "$python" -B automatic_checks.py > "$out/automatic.log"
     cmp automatic.log "$out/automatic.log"
+    "$python" -B digit_witness.py --selftest > "$out/witness.log"
+    cmp witness.log "$out/witness.log"
     "$python" -B ones_check.py > "$out/ones.log"
     cmp ones.log "$out/ones.log"
     echo "Python samples and digit tests passed"

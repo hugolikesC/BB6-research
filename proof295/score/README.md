@@ -125,3 +125,65 @@ second length of \(r\) places the score in the half-open interval
 The ratio theorems are implications. Supplying the exact gate index,
 level and trajectory is the separate job of the replay and queue proofs.
 None of these calculations asserts that either machine is maximal.
+
+## Decimal length of the decimal length
+
+Use `IsDecimalLength x d` for \(0<d\) and
+\(10^{d-1}\le x<10^d\). The predicate `DecimalScale x T` applies this
+definition twice. The values in [scales.json](scales.json) give the
+exact second lengths in decimal notation. In particular, the value of
+\(T\) for line 295 itself has 251 decimal digits. See the line 125
+[scale file](../../proof125/score/scales.json) for its 3,890-digit
+counterpart.
+
+The proof in `Decimal295.lean` only needs a mixed-base power comparison
+in addition to the binary estimates. Let \(r\) be the second binary
+length. For line 295 put \(b=r\), and for line 125 put \(b=r+1\).
+The numerical certificates establish
+
+\[
+             10^T\le 2^b,\qquad 2^{r+2}\le 10^{T+1}.
+\]
+
+For the lower estimate, line 295 has
+\(2^{r-1}-1\ge 4\cdot10^{T-1}\). Line 125 needs a sharper bound.
+The exact ledger and the ratios above give \(5d\ge4\cdot2^r\), where
+\(2^d\) is a lower bound on the score. In either case,
+\(10^{10^{T-1}}\le\sigma\). For the upper estimate, the second
+mixed-base inequality implies
+\(2^r-1\le3(10^T-1)\), and hence
+\(\sigma<10^{10^T-1}\). Those inequalities place the decimal length
+strictly below \(10^T\) and at least \(10^{T-1}\).
+
+The mixed-base comparison is integral. If
+\(2^l\le 10^p\le2^u\) for \(p>0\), its two checks are just
+\(uT\le bp\) and \((r+2)p\le l(T+1)\).
+`DecimalCert295.lean` uses 2,240 binary squarings. Its
+[line 125 counterpart](../../proof125/score/DecimalCert125.lean) uses
+the same power bound at 26,880 bits of precision via the binomial
+enclosure from that line's comparison proof.
+
+## Final assembly and checks
+
+`Final295.lean` supplies the exact trajectory from `gscore.Gate` to the
+ratio theorem. The unconditional theorem
+`Check295.Scale295.score295` certifies a first blank-tape halt after
+\(n\) transitions and an actual score \(k\) with
+\(2^{2^{10^{250}}}<k\le n\).
+`Check295.Scale295.full_score295` in `Result295.lean` states both exact
+second lengths for the same run. These assertions describe one machine.
+
+Run `./score/build.sh --all` from `proof295` after building the raw
+machine, comparison, writer, warm reader, jump certificates and
+`gscore.Gate` for line 295. The six basic modules can be built separately
+before compiling the dependent `gscore` modules. The shell script accepts
+module names to check individual files. Use `LEAN` to choose an executable
+when Lean 4.19 is not on the path.
+
+Run `python3 -B verify_scales.py` from this directory for a separate
+integer check of both numeral transcriptions, the two power conversions,
+and the leading digits of line 125. Its lower and upper logarithmic bounds
+are produced by repeated downward-rounded squaring of reciprocal ratios.
+The Lean proofs work independently of Python. Running
+`python3 -B emit_decimal.py` reproduces both calibration sources, scale
+files, and the line 125 hexadecimal prefix from the numerical transcripts.

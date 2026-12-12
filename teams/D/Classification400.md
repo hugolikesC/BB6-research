@@ -152,4 +152,6 @@ Since 2^k ≤ A(T) < (p+1)2^k and p ≤ B, the new value is at least b' and stri
 
 ## 7. Nonhalting
 
-Every cycle has strictly positive finite raw duration. The blank seed and (I) therefore yield arbitrarily late nonhalting configurations. Since halting is absorbing, the machine never halts. This argument is specific to line 400. It gives no value of BB(6) on its own.
+Every cycle has strictly positive finite raw duration. The blank seed and (I) therefore yield arbitrarily late nonhalting configurations. Since halting is absorbing, the machine never halts. [Audit400.lean](Audit400.lean) checks the convention separately. Its table of write, direction and destination triples renders to the line 400 identifier. Its tape is a function from the integers to bits. After each step, the head and tape determine a left or right view exactly matching the corresponding two-half-tape configuration. The proof covers both starting views and all instructions, including the absorbing halt. The theorem `Audit400.classification` combines the identifier equality with nonhalting at every finite time from the integer-indexed blank tape.
+
+This argument is specific to line 400. It gives no value of BB(6) on its own.

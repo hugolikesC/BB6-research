@@ -136,7 +136,7 @@ These references point to [Bounce295](../../proof295/Bounce295.lean), [Last295](
 
 ```sh
 mkdir -p scratch
-../../build-cxx raw_check.cpp -o scratch/paths
+c++ -std=c++17 -O3 -Wall -Wextra raw_check.cpp -o scratch/paths
 python3 clock_check.py scratch/paths
 python3 test_clock.py
 ```

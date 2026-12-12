@@ -1,0 +1,7 @@
+150 count coefficients match
+m 3 gain 3 codes 1 gate inputs 1 odd 0
+m 6 gain 7 codes 11 gate inputs 10 odd 1
+m 9 gain 11 codes 80 gate inputs 69 odd 11
+m 12 gain 15 codes 519 gate inputs 439 odd 80
+m 15 gain 19 codes 3239 gate inputs 2720 odd 519
+m 18 gain 23 codes 19930 gate inputs 16691 odd 3239

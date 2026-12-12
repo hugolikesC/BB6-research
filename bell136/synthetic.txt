@@ -1,0 +1,1 @@
+PASS 1384 complete synthetic turns with 79839 literal transitions, 2020 unsupported cases rejected.

@@ -8,9 +8,9 @@ The main case study uses a queue of integers encoded in repeating tape words. On
 
 | Machine | Main result | Where to check |
 |---|---|---|
-| [Line 295](proof295/Solved295.lean) | Halts. The Lean 4.19 theorem starts on the blank tape and counts the last move. | [Verification instructions](review/readme295.md) and [first-halt build log](review/Solved295.log) |
+| [Line 295](proof295/Solved295.lean) | Halts. Lean 4.19 verifies the first halt and [bounds the final population](proof295/score/Result295.lean). | [Verification instructions](review/readme295.md) and [first-halt build log](review/Solved295.log) |
 | [Line 125](proof295/variants/PROOF.md) | Halts by two computer-assisted arithmetic arguments. The full formal replay is in progress. | [Arithmetic cross-check](review/family/crosscheck.py) |
-| [Line 135](proof295/variants/phase135/LARGE.md) | Finite prefix longer than $2^{2^{10^{251}}}$ transitions. Ultimate behavior unknown. | [Small integer verifier](proof295/variants/phase135/large_prefix.py) |
+| [Line 135](proof295/variants/phase135/SUPER.md) | Finite prefix longer than $2^{2^{2^{1048576}}}$ transitions. Ultimate behavior unknown. | [Integer verifier](proof295/variants/phase135/super_prefix.py) |
 | [mxdys record holder](champion/PROOF.md) | Exact runtime and score, including tower bounds. | [Lean proof](champion/Champion.lean) |
 | [Antihydra](dynamics/README.md) | Exact equivalence to a parity balance condition. The sign in a proposed acceleration needed correction. | [Lean reduction](dynamics/Antihydra.lean) |
 

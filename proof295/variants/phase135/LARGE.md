@@ -6,6 +6,8 @@ The literal machine [with the D start after reflection](../Link.lean) executes *
 \]
 raw transitions on a blank tape before it could halt. The proof exhibits a physical checkpoint with more than this many 1s. It neither assumes nor proves an eventual halt.
 
+The [uniform extension](SUPER.md) strengthens the exponent by excluding all exceptional equalities through a later finite prefix.
+
 From this directory run `python3 -B large_prefix.py` with assertions enabled. [The script](large_prefix.py) checks an initial arithmetic certificate and compares its summary to [the transcript](large_prefix.json). It uses Python integer arithmetic and the earlier [line 295 checker](../../../teams/G/verify.py). The separate large AGM computation in [the phase analysis](ANALYSIS.md) has no role here.
 
 ## The finite input to the reader

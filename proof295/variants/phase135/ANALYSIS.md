@@ -2,7 +2,7 @@
 
 **This is a conditional reduction.** The literal start, finite prefix and final interval tests are separately checkable. A proof of halting by this method would also need the actual high-precision phase to pass the test. Failure at the selected item would leave the machine unresolved, since an earlier exceptional input might halt it.
 
-A separate [longer prefix bound](LARGE.md) proves more than \(2^{2^{10^{251}}}\) executed transitions unconditionally.
+A separate [uniform strip exclusion](SUPER.md) proves more than \(2^{2^{2^{1048576}}}\) executed transitions unconditionally. It builds on a [shorter independent finite prefix](LARGE.md).
 
 The table `1RB1LC_1LA1LD_1LD0LC_0LE0RD_1RA1LF_1RC---` has the [reflected start](../Mirror.lean) D of the [common literal machine](../../RAW.md). [Link.lean](../Link.lean) verifies the exact checkpoint at step 60,454 with level 1, oldest-first entries \([3,6,12,28]\) and register \(x=5\). Its conditional halting theorem uses the ordinary six-row reader. The ordinary reader omits some exceptional inputs. Section 4 gives further Lean-checked local rules and a separate paper argument for grouping those inputs.
 

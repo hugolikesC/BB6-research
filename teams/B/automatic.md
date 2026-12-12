@@ -1,10 +1,10 @@
 # An obstruction to synchronized ternary invariants
 
 The two assignments use the same strictly guarded map
-\[
+$$
  A(m,n)=(m-n,3n)\quad(m>n),\qquad
  B(m,n)=(3m+1,n-m)\quad(n>m+1).
-\]
+$$
 The remaining positive inputs hit a diagonal. Call a set **inductive and safe** if all its members are positive, off both diagonals, and their images belong to the set. Such a set cannot contain a point that eventually hits.
 
 **Theorem.** An inductive and safe set recognized by a finite automaton on paired base-3 digits is empty.
@@ -30,21 +30,21 @@ We give all ingredients of the other two arguments in the linked notes. We use t
 Write $L_A,L_B$ for the homogeneous parts and $L_w$ for their product in execution order. Recall from [the determinant argument](patterns.md) that a product containing both letters has no rational eigenvector. This also holds for left eigenvectors since rational eigenvalues would be necessary. The one-dimensional homogeneous inverse maps for $m/(m+n)$ each contract by at most $3/4$. A homogeneous path choosing exactly the same first $k$ letters has initial directions in a closed interval of length at most $(3/4)^k$.
 
 Suppose a live state has two different loops of the same length $l$. Denote their digit-pair values by $a,a+\delta\in\mathbb Z^2$, with $\delta\ne0$, and put $b=3^l$. Fix any access word of value $P$ and any accepting continuation of length $s$ and value $Q$. A run of $M$ loops with independent choices $\epsilon_j\in\{0,1\}$ gives exactly
-\[
+$$
  z_M=3^{lM}v(\tau_M)+w,\qquad
  v(\tau)=3^s\left(P+\frac{a}{b-1}+\delta\tau\right),\qquad
  w=Q-3^s\frac{a}{b-1},\qquad
  \tau_M=\sum_{j=1}^M\epsilon_j b^{-j}.
-\]
+$$
 Let $\tau$ range over the infinite series. We first show that $v(\tau)$ must be confined to one line through the origin. Otherwise its directions vary strictly monotonically on a Cantor set, with the derivative of $v_1/(v_1+v_2)$ bounded away from zero. We may work on a smaller fixed prefix of the choices to keep the vectors positive and their sizes bounded away from zero.
 
 ### A direction with many changes of branch
 
 Under the fair independent choice of loop digits, a real interval of length $b^{-j}$ has mass at most $3\cdot2^{-j}$, by looking at the first $j$ digits. Thus a direction interval of length $\eta$ has mass $O(\eta^{\log_b 2})$, with a fixed constant. The directions that ever hit a homogeneous tie form a countable set. The number of length-$k$ branch strings with at most $\varepsilon k$ switches is at most
-\[
+$$
  2\sum_{j\le\varepsilon k}\binom{k}{j}
  \le 2(1+\sqrt{\varepsilon})^k\varepsilon^{-\varepsilon k/2}.
-\]
+$$
 This follows by weighting each summand by $(\sqrt{\varepsilon})^j$. Choose $\varepsilon>0$ small enough that the product of this bound and $O((3/4)^{k\log_b2})$ tends to zero. In particular some infinite homogeneous itinerary of these directions has at least $\varepsilon k$ switches along arbitrarily long prefixes.
 
 Choose indices $k_i\to\infty$ in this itinerary at which the centered two-sided limit of the letters contains infinitely many switches in **each** direction. Here is an elementary selection. In a prefix of length $K$ containing at least $\varepsilon K$ switches, choose the center from the middle third of the list of switches. For the $j$-th next switch, the sum of the distances over eligible centers is at most $jK$ since each gap is counted at most $j$ times. The same holds backwards. Hence fewer than $2K/(Cj^2)$ centers have a distance exceeding $Cj^3$ in either direction. A sufficiently large fixed $C$ leaves a center satisfying all these bounds for $1\le j\le\lfloor\varepsilon K/4\rfloor$. Extract a subsequence fixing each finite centered word.
@@ -62,21 +62,21 @@ Let $M_j$ be the product of the first $j$ letters to the right of the center in 
 For each fixed $k$ take a sufficiently long prefix of loops on the chosen homogeneous direction so that all further choices remain strictly inside its first $k$ branch intervals. For sufficiently many remaining loops the actual integer orbits then follow the same first $k$ branches. Indeed the finitely many strict linear inequalities persist after scaling, and the affine constants divided by the scale go to zero. By inductivity all the resulting outputs are in $C$.
 
 With $M$ free loops after this fixed prefix, reduce the outputs modulo $3^{lM+s}$ and divide by $3^{lM+s}$. The fixed high prefix contributes an integer pair. As $M$ increases the resulting points on the two-dimensional torus have as limit points every value
-\[
+$$
  L_{w[0,k)}\frac{a}{b-1}+V_k \sum_{j\ge1}\epsilon_j b^{-j}\pmod1.
-\]
+$$
 A forbidden digit block would exclude an open rectangle from all these points, by taking the block as the leading digits of the fractional parts. The padding convention applies if an entire coordinate or both coordinates have fewer digits.
 
 For an integer row $f$, the absolute value of the corresponding Fourier coefficient of the fair-choice distribution on these limit points is
-\[
+$$
  \prod_{j\ge1}\left|\cos(\pi f V_k/b^j)\right|.
-\]
+$$
 If integers $N_i$ converge 3-adically to an irrational, then this product with $fV_k=N_i$ tends to zero. In the base-$b$ expansion of the limit there are infinitely many positions whose top two digits so far are neither $00$ nor $(b-1)(b-1)$, since otherwise the digits eventually stabilize at one of the two extremes. At each such position $j$, once those digits agree, the fractional part of $N_i/b^j$ is in $[b^{-2},1-b^{-2}]$. Arbitrarily many factors can therefore be bounded away from 1 by a common constant.
 
 For clarity, only finitely many Fourier coefficients are needed to force a point in any prescribed open rectangle of the torus. For a center $c$ in the rectangle use the nonnegative trigonometric polynomial
-\[
+$$
  \prod_{h=1}^2\left(\frac{1+\cos(2\pi(x_h-c_h))}{2}\right)^r.
-\]
+$$
 Its constant coefficient is $(4^{-r}\binom{2r}{r})^2\ge(2r+1)^{-2}$, whereas off the rectangle the polynomial is at most $\rho^r$ for some $\rho<1$. Choose a large fixed $r$. By the preceding section we can make all its nonconstant Fourier contributions arbitrarily small at once. The expectation then exceeds the maximum off the rectangle. This contradicts the forbidden block and proves the asserted collinearity for **every** choice of loops and access word.
 
 ## 3. Even a variable family on a single ray is impossible
@@ -88,13 +88,13 @@ There are only countably many directions in $K$, and only finitely many directio
 Now take the family of §1 on one ray, restricting the leading amplitude to a compact interval away from zero while retaining uncountably many choices. If the ray is positive and never reaches a homogeneous tie, then its successive homogeneous directions are all distinct. A repeated direction would give a rational eigenvector of a mixed product or a positive direction fixed by a pure power. Both are impossible, as the original direction is rational and the only nonnegative eigenvectors of pure powers are on axes. At every fixed step, all the limiting amplitudes on the image ray lie in $K$ by closure of $C$ under the guarded map. This gives uncountably many values on each of infinitely many directions, a contradiction.
 
 If the ray reaches a tie, at that step the sign and the guard are decided by the fixed lower term alone. A stopping guard contradicts safety. Either continuing branch gives a family along an axis, so it suffices to treat the axes. Write $N=lM$. A family along the horizontal axis has the form $(3^N a_M+c,q)$ where $q$ is a fixed positive integer and $a_M$ has uncountably many possible limits $a$ in a compact positive interval. For a sufficiently negative fixed integer $h$, the next $N+h$ steps are all $A$ for large $N$. Dividing by $3^N$ gives limits
-\[
+$$
  (a-3^h q/2,\,3^h q).
-\]
+$$
 Along the vertical axis use $(p,3^N a_M+c)$ and $N+h$ letters $B$ to get
-\[
+$$
  ((p+1/2)3^h,\,a-(p+1/2)3^h/2).
-\]
+$$
 Here the correction linear in $N$ vanishes upon division. Both formulas follow by summing geometric progressions, and taking $3^h$ small compared with the positive lower bound on $a$ ensures all guards hold. These are uncountably many different directions in $K$, again impossible.
 
 This disposes of the two-loop case. The [sparse proof](automatic-sparse.md) now completes the theorem using the [complete-component lemma](automatic-lines.md).

@@ -1,0 +1,18 @@
+{
+  "geometry": {
+    "strips": 25,
+    "cells": 260960,
+    "active": 244585,
+    "origins": 6511,
+    "retained": 127,
+    "clipped": 1,
+    "exact_threshold": 17
+  },
+  "binary_words": {
+    "verified_inputs": 92388,
+    "distinct_outputs": 17191,
+    "discarded": 80398,
+    "max_multiplicity": 34
+  },
+  "other_base_map_cells": 3864
+}

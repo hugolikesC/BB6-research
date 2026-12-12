@@ -1,0 +1,4 @@
+random complete automata versus direct short-input search 400
+finite-prefix trie 446 states 59 first missing update {'case': 'B', 'digits': 6, 'start': [160, 396], 'image': (481, 236)}
+finite-prefix trie 468 states 51 first missing update {'case': 'A', 'digits': 6, 'start': [229, 115], 'image': (114, 345)}
+OK

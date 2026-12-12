@@ -28,7 +28,7 @@ Apply the [queue table](../reader/Queue295.lean) with the newest outputs erased 
 
 To check the Lean portion with Lean 4.19 and Std, build `Transfer295` and `reader.Read295`, then run `./variants/build.sh` from the parent directory. The final axiom list is `propext`, `Classical.choice`, `Quot.sound`. The numerical cut points in the two startup files can be regenerated with [startups.py](startups.py), and every interval is checked directly by kernel reduction.
 
-The same build also checks the separate literal start of snapshot line 135. Its reflection takes the initial A to D. At step 60,454 the queue is \((1,[3,6,12,28],5)\), and the reader starts at \((4,2)\). The conditional reduction `Bell295.Variants.from135` has corresponding premises. See the [long finite prefix](phase135/LARGE.md) and [separate phase analysis](phase135/ANALYSIS.md) for that second seed.
+The same build also checks the separate literal start of snapshot line 135. Its reflection takes the initial A to D. At step 60,454 the queue is \((1,[3,6,12,28],5)\), and the reader starts at \((4,2)\). The conditional reduction `Bell295.Variants.from135` has corresponding premises. See the [long finite prefix](phase135/SUPER.md) and [separate phase analysis](phase135/ANALYSIS.md) for that second seed.
 
 ## 2. Writer and exact prefix
 
