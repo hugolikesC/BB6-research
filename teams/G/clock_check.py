@@ -190,6 +190,54 @@ def compare_output(text):
     print('PASS: startup and all 73 literal durations and resulting counts of ones.')
 
 
+def sample_module(text):
+    """Lean input fixtures from the C++ machine, independent of prices."""
+    rows = []
+    for line in text.splitlines():
+        if ' | ' not in line:
+            continue
+        data,initial = line.split(' | ')
+        n,x,*queue = map(int,initial.split())
+        duration = int(data.split(' steps')[0].split()[-1])
+        score = int(data.split()[-2])
+        halted = 'true' if 'steps into Z' in data else 'false'
+        rows.append(f'    (⟨{n},{queue},{x}⟩, {duration}, {score}, {halted})')
+    assert len(rows) == 73
+    return """import gtime.Bill
+import score.Score295
+
+/-! Literal C++ sample paths. Reconstruct with clock_check.py and raw_check.cpp.
+Each datum specifies the starting queue, raw time, final count of ones and
+whether the row entered Z. These tests are independent of the path proofs. -/
+namespace Bell295.Clock
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 16384
+
+private def examples : List (Queue × Nat × Nat × Bool) :=
+  [
+""" + ',\n'.join(rows) + """
+  ]
+
+private def visible (s : Queue) :=
+  3*(s.Q.sum+s.Q.length+s.x) + 1 + fibB (s.n+1) + s.n + s.n%2 + 2
+
+private def matchesExample : Queue × Nat × Nat × Bool → Bool
+  | (s,n,z,h) =>
+    let (cost,next) := row s
+    let score := match next with
+      | some t => visible t
+      | none => queueScore s
+    (n == cost) && (h == next.isNone) && (score == z)
+
+theorem examples_agree : examples.length = 73 ∧ examples.all matchesExample = true := by
+  decide +kernel
+
+#print axioms examples_agree
+end Bell295.Clock
+"""
+
+
 if __name__ == '__main__':
     if not __debug__:
         raise RuntimeError('Enable assertions.')
@@ -199,3 +247,6 @@ if __name__ == '__main__':
         path = Path(sys.argv[1]).resolve()
         result = subprocess.run([str(path)],check=True,capture_output=True,text=True)
         compare_output(result.stdout)
+        source = Path(__file__).resolve().parent/'gtime'/'Examples.lean'
+        assert source.read_text() == sample_module(result.stdout), source
+        print('PASS: exact regeneration of all 73 Lean fixtures from raw paths.')

@@ -1,0 +1,6 @@
+masks 242 by holes {1: 218, 2: 23, 3: 1} peak costs [6, 6, 11, 20, 21]
+reachable descriptions 8489 weight 453024
+all outcomes {'cycle': 720, 'escape': 48, 'giant': 192, 'gram': 7752, 'growing': 144, 'halt': 162552, 'invariant': 672, 'nogate': 21168, 'translate': 259776}
+giant cases {5: 24, 6: 24, 7: 24, 8: 24, 9: 24, 10: 24, 11: 24, 12: 24}
+ordinary maxima 3017970060 10594
+halt 162744 nonhalt 290280

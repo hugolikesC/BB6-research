@@ -12,10 +12,10 @@ The review covers Antihydra and two machines reducible to the same guarded map o
 | Lean 4.19.0 | A safe semilinear set misses arbitrarily late blocks of any fixed length on every infinite positive guarded path. Every pair of safe flag sections misses a reached checkpoint of the corresponding machine. | [Samples](Samples.lean), [Gaps](Gaps.lean), [Checkpoints](Checkpoints.lean) |
 | Lean 4.19.0 | Each halting criterion holds for a literal string interpreter. On either two-counter machine an invariant on absolute configurations cannot have semilinear projections at both checkpoint flags. | [Literal](Literal.lean) |
 | Written mathematics, awaiting independent review | For $m=\lfloor\log_2 X\rfloor$, the statistical Antihydra bound extends through $2.721m$. The argument also bounds the number of exceptional dyadic blocks of lengths, without locating them. | [Conditional entropy](entropy.md), [Shifted window](window.md), [Exceptional scales](scales.md) |
-| Written mathematics, awaiting independent review | A fixed safe semilinear set receives $O_S(\sqrt N)$ visits per $N$ consecutive arithmetic points. The phase obstruction also handles real linear comparisons. | [Visits and modular balance](rays.md), [Phases](phase.md) |
+| Written mathematics, awaiting independent review | A fixed safe semilinear set receives $O_S(\sqrt{N/\ln(2+N)})$ visits per $N$ consecutive arithmetic points. The phase obstruction also handles real linear comparisons. | [Return times](returns.md), [Modular balance](rays.md), [Phases](phase.md) |
 | Finite checks | Collision counts, exact bounds, modular periods, strict guards, directions, comparisons and raw transition counts. | [Test inventory](RESULT.md#proof-engineering-and-independent-replay) |
 
-All six local Lean files passed individually in dependency order. A fresh, combined replay without the optional 515-row source is in progress. The [report](RESULT.md) records the scope of the verification logs.
+The fresh [16-module replay](build.log) passed without the optional 515-row source. The [Python checks](tests.log) also passed with that source. The two Python outputs differed only in the reported source check.
 
 ## Reproduce
 
@@ -44,6 +44,7 @@ python3 -B scale_check.py
 python3 -B check_entropy.py
 python3 -B test_entropy.py
 python3 -B test_pairs.py
+python3 -B test_returns.py
 python3 -B test_phases.py
 python3 -B test_raw.py
 python3 -B rebuild.py

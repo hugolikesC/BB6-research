@@ -7,6 +7,7 @@ The linked subprojects include working notes and prospective results under revie
 | Area | Evidence |
 |---|---|
 | Calibration and evidence | [Reference interpreter](frontier/README.md), [input](sources/515.txt), [source matches](sources/evidence.json), [graph groups](frontier/graphs.csv) |
+| Accelerators | [Code, benchmarks and portable checks](speedups/README.md) |
 | Counting | [Symmetries, partial tables, reachability](coverage/README.md) |
 | Record analysis | [Exact expression](champion/PROOF.md), [raw check](teams/H/RESULT.md), [nearby machines](teams/F/RESULT.md) |
 | Antihydra | [Reduction](dynamics/README.md), [windows](teams/A/RESULT.md), [the initial seed](teams/E/RESULT.md) |

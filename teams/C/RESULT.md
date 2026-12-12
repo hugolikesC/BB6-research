@@ -4,26 +4,27 @@ The one-based line numbers refer to [mxdys’s 515-machine snapshot](https://wik
 
 ## Result
 
-**Neither blank-tape orbit has been classified.** No genuine halt found in the searches below. Two timed reductions and the two blank-tape equivalences pass Lean 4.19.0 with Std. There are also three mathematical restrictions developed in this investigation, with written proofs distinct from the Lean results.
+**Neither blank-tape orbit has been classified.** No genuine halt found in the searches below. Two timed reductions and the two blank-tape equivalences pass Lean 4.19.0 with Std. There are also four mathematical restrictions developed in this investigation, with written proofs distinct from the Lean results.
 
 1. [Sparse gate parameters](INVERSE.md). A count of backward histories shows that on **each** machine the set of possible gate parameters with even logarithmically long histories, allowing arbitrary starts in the stated domain, has upper Banach density zero. The proof uses no independence assumptions and gives an explicit O(1/log log d) bound on the survival fraction at depth d. At modulus 2^24 only 1,932,878 classes survive on 447 and 1,167,028 on 32, out of 16,777,216 each. The finite filters concern n as defined in that note.
 2. [Obstruction on 447](OBSTRUCTION.md). Halting pairs occur in every open cone in every compatible integer residue class, while an infinite orbit must have infinitely many limiting directions. No finite Boolean combination of polynomial sign tests and fixed congruences can give a safety invariant for this orbit. This adapts the coordinator's two-counter method. A parity argument rules out tracking any rational cycle of the tent map.
 3. [Obstruction on 32](PACKING.md). [RAYS32.md](RAYS32.md) reduces the analogous safety question on 32 to translated arithmetic rays. A finite count of direction and offset residues, weighted by length gains, now **excludes translated families at every period**. Consequently the same polynomial-sign and congruence obstruction holds on 32. A separate checker evaluated 62,615 thresholds in 214 denominator intervals. This is a computer-assisted mathematical proof outside Lean.
+4. [Exponential word growth](ENTROPY.md). If either run is infinite, its return sequence must contain exponentially many recurring words. The lower bounds at length n are 2^(n/4) even for the binary branch choice on 447 and 2^(n/2) for the affine labels on 32. This rules out any finite automaton computing those choices from the return index. On 447 the set of limiting tape proportions must have Hausdorff dimension at least 1/4. The argument uses the expansion of integer triangle areas and the exclusions of translated families.
 
-[Modular.lean](Modular.lean) additionally proves the universal congruence sublemmas for the two obstructions. [Block proofs](BLOCKS.md) cover both multi-return jumps, residue compression, and the exact fallback guards.
+[Modular.lean](Modular.lean) additionally proves the universal congruence sublemmas for the two obstructions. [Packing.lean](Packing.lean) verifies the final numerator-count contradiction on 447 and several steps on 32, including the inequality for arbitrary potentials. [Area.lean](Area.lean) checks the collinearity step in the word-growth proof for traces of integer affine relations. [Block proofs](BLOCKS.md) cover both multi-return jumps, residue compression, and the exact fallback guards.
 
 The reports do not determine BB(6) or Σ(6), give a new record, or remove a holdout. The exact remaining question is whether either specified orbit hits its gate even once. The sparseness of the candidates and the limits of these nonhalting proof methods leave both outcomes possible.
 
 ## Search checkpoint
 
-The [saved checkpoints](checkpoints.tsv) give completed **grouped returns**. Each row contains the program key, tag, line, completed returns, a or m, b and k (zero on 447). A GATE row would require replay. The first 70 billion returns of 32 were done separately by [search.cpp](search.cpp) and [skew.cpp](skew.cpp). The rows labelled `search32` and `overlap32` agree every 10 billion. The long runs use exact integer arithmetic in C++. Lean verifies the return rules. The long loops themselves have not been evaluated inside Lean.
+The [saved checkpoints](checkpoints.tsv) give completed **grouped returns**. Each row contains the search key, tag, line, completed returns, a or m, b and k (zero on 447). A GATE row would require replay. The first 70 billion returns of 32 were done separately by [search.cpp](search.cpp) and [skew.cpp](skew.cpp). The rows labelled `search32` and `overlap32` agree every 10 billion. The `fold` rows use [fold.cpp](fold.cpp) through 3 trillion returns and [paired.cpp](paired.cpp) thereafter. The latter composes two 12-return records for a 24-return jump. Both methods gave the same endpoint after the 100 billion returns from 2.9 to 3 trillion. The long runs use exact integer arithmetic in C++. Lean verifies the return rules. The long loops themselves have not been evaluated inside Lean.
 
 | Line | Authoritative ID | Completed returns | Parameters in math order |
 |---|---|---:|---|
-| 447 | `1RB1RF_0LC0RF_1RD1LC_---0LE_0RC1LF_1RA0LE` | 2,200,000,000,000 | A(2148467435623,2984866066518) |
+| 447 | `1RB1RF_0LC0RF_1RD1LC_---0LE_0RC1LF_1RA0LE` | 3,800,000,000,000 | A(8758803125563,107864818967) |
 | 32 | `1RB0LE_1LC1RA_1RA1LD_0LC0LA_0RE1RF_0RC---` | 1,020,000,000,000 | C(1693865854930,1,346133310115) |
 
-From these two endpoints the [raw-step lower bound](PREFIX.md) gives respectively at least **4901052550052570703095556967064688** and **172134095101168348561896267463200** transitions without halting. The calculation needs no assumptions about how typical the observed sizes are. Recalculate for the published rows with `python3 -B prefix_bound.py`. These are bounds on executed prefixes, without any requirement that the machines eventually halt.
+From these two endpoints the [raw-step lower bound](PREFIX.md) gives respectively at least **25256446775484669055226117679261246** and **172134095101168348561896267463200** transitions without halting. The calculation needs no assumptions about how typical the observed sizes are. Recalculate for the published rows with `python3 -B prefix_bound.py`. These are bounds on executed prefixes, without any requirement that the machines eventually halt.
 
 ## Raw semantics and proof boundary
 
@@ -81,6 +82,7 @@ sh checklean
 sh build.sh
 python3 -B verify.py
 .build/blocks_test
+.build/paired --test
 .build/sieve 447 24 | cmp - sieve447.txt
 .build/sieve 32 12 | cmp - sieve32.txt
 python3 -B inverse.py
@@ -89,6 +91,7 @@ python3 -B bound.py
 .build/small32
 python3 -B pack32.py
 python3 -B audit32.py
+python3 -B words.py
 python3 -B timed.py 447 1000000
 python3 -B timed.py 32 1000000
 python3 -B prefix_bound.py
@@ -98,10 +101,12 @@ Raw-tape tests cover 9,684 configurations including 73 deliberately halting inpu
 
 [Check output](CHECKS.md) also records independent forward checks of all surviving inverse edges at two representatives of each class through depths 12 and 6 and the exact finite-bound calculation. See [sieve447.txt](sieve447.txt), [sieve32.txt](sieve32.txt) and [rays24.txt](rays24.txt) for the reference tables. The other direction checks and the generated integer certificate are explained in [PACKING.md](PACKING.md#7-reproduction-and-numerical-boundary).
 
-The preceding commands check the small runs and internal consistency of the saved checkpoints. To **recompute** all four long runs from blank, compare every published row and verify the resume point in order, use `nice -n 12 python3 -B prefix_bound.py --replay`. This can take many hours. The individual commands below give the full search targets. A target beyond the table is pending. The number after the target is the output stride. Use smaller targets and strides for quick trials. The optional final arguments give an existing checkpoint in log order. For 447 supply the number of returns, a and b. For 32 supply the number of returns, m, b and k. Only use a checkpoint verified from blank to claim a longer prefix from blank.
+The preceding commands check the small runs and internal consistency of the saved checkpoints. To **recompute** all four long runs from blank, compare every published row and verify the resume point in order, use `nice -n 12 python3 -B prefix_bound.py --replay`. This can take many hours. Replay uses fold.cpp on the whole line 447 prefix so it checks later paired.cpp checkpoints with a different block size. The individual commands below give the full search targets. A target beyond the table is pending. The number after the target is the output stride. Use smaller targets and strides for quick trials. The optional final arguments give an existing checkpoint in log order. For 447 supply the number of returns, a and b. For 32 supply the number of returns, m, b and k. Only use a checkpoint verified from blank to claim a longer prefix from blank.
 
 ```sh
-nice -n 12 .build/fold 32000000000000 100000000000 > fold.log
+nice -n 12 .build/fold 3000000000000 100000000000 > fold.log
+nice -n 12 .build/paired 3000000000000 100000000000 2900000000000 6049201176067 717467679947
+nice -n 12 .build/paired 32000000000000 100000000000 3000000000000 6075151099835 924850750795 >> fold.log
 nice -n 12 .build/search 32 70000000000 10000000000 > search32.log
 nice -n 12 .build/skew 70000000000 10000000000 > overlap32.log
 nice -n 12 .build/skew 8000000000000 50000000000 70000000000 41448708804 98551159798 1 > skew.log

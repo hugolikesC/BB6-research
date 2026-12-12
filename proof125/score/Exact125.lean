@@ -9,8 +9,8 @@ out equality at the lower power-of-two boundary.
 namespace Check295.Scale125
 open Bell295 Bell295.Writer Bell295.ScanScore Bell295.Leading125
 set_option autoImplicit false
-set_option maxRecDepth 50000
-set_option maxHeartbeats 1800000
+set_option maxRecDepth 10000
+set_option maxHeartbeats 450000
 set_option exponentiation.threshold 40000
 
 def exactScore : Nat := scoreAt seed125 hitLevel
@@ -48,14 +48,21 @@ private theorem bracket {z g r : Nat}
   rw [show r+30713+1=r+30714 by omega] at h
   exact h
 
-def Recorded (n : Nat) : Prop :=
+def AtScore (n x : Nat) : Prop :=
+  let w := weightAt hitLevel (hitCount+20482) originalTotal
   Variants.First Variants.tab125 n ∧ ∃ d,
     ReachesIn (Variants.jump Variants.tab125) n blank d ∧ d.q = .Z ∧
-    HasScore d exactScore ∧ exactScore ≤ n ∧ HasTop exactScore scoreBits ∧
-    LowFacts exactScore totalPower originalTotal ∧
-    BinaryScale exactScore (hitExponent+30714) ∧ DecimalScale exactScore decimalLength ∧
-    2^(2^(10^3890)) < exactScore ∧ IsLength scoreBits (hitExponent+30714) ∧
-    2^(2^(hitExponent+30713)) ≤ exactScore ∧ exactScore < 2^(2^(hitExponent+30714))
+    HasScore d x ∧ x ≤ n ∧ HasTop x (w+11) ∧
+    LowFacts x w originalTotal ∧
+    BinaryScale x (hitExponent+30714) ∧ DecimalScale x decimalLength ∧
+    2^(2^(10^3890)) < x ∧ IsLength (w+11) (hitExponent+30714) ∧
+    2^(2^(hitExponent+30713)) ≤ x ∧ x < 2^(2^(hitExponent+30714))
+
+def Recorded (n : Nat) : Prop := AtScore n exactScore
+
+private theorem substitute {x y n : Nat} (eq : x=y)
+    (h : AtScore n y) : AtScore n x :=
+  Eq.mp (congrArg (AtScore n) eq.symm) h
 
 theorem exact_ones125 : ∃ n, Recorded n := by
   obtain ⟨n,d,s,E,past,first,raw,z,score,le,scale,dec,lower,w,gate,lvl,hist,_,_,top,low⟩ :=
@@ -63,10 +70,7 @@ theorem exact_ones125 : ∃ n, Recorded n := by
   have value := exact_value w.writes gate hist
   rw [lvl] at value
   have bounds := bracket (r:=hitExponent) top.1 scale low.2.1
-  refine ⟨n,first,d,raw,z,?_⟩
-  rw [exactScore,value]
-  unfold totalPower scoreBits
-  exact ⟨score,le,top,low,scale,dec,lower,bounds⟩
+  exact ⟨n,substitute value ⟨first,d,raw,z,score,le,top,low,scale,dec,lower,bounds⟩⟩
 
 #print axioms exact_ones125
 end Check295.Scale125

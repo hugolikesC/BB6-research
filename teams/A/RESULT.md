@@ -1,6 +1,6 @@
 # Team A · Adversarial proof review
 
-12 December 2026 UTC · [The 2.721 window](entropy.md) · [Projection proof](window.md) · [The two-counter bound](rays.md) · [Reproduction](#proof-engineering-and-independent-replay)
+12 December 2026 UTC · [The 2.721 window](entropy.md) · [Projection proof](window.md) · [The two-counter bound](returns.md) · [Reproduction](#proof-engineering-and-independent-replay)
 
 **Review outcome.** No counterexample or missing hypothesis was found for either the [signed-difference theorem](../../dynamics/horizon.md) or the [semilinear obstruction](../../deciders/ternary/obstruction.md). The precise rational version of the Subspace Theorem applies. Both versions of the modular argument work. Lean checks the three reductions via a translation from a tape indexed by the integers. It also checks the bounded-gap obstruction and its consequences for the two counter machines. Two errors outside the main statements are discussed below.
 
@@ -14,7 +14,7 @@ Machine names are one-based rows in [mxdys’s 515-machine snapshot of 29 Novemb
 
 **Open cases.** This review settles none of those three blank-tape outcomes. No exact value or improved bound for $S(6)$ or $\Sigma(6)$ follows.
 
-**Review status.** These are research drafts. The written extensions below await independent review. The 15-module replay passed with the literal identifiers, and the sixteenth module passed against that build. The saved Lean log covers the first 15 modules pending the fresh combined replay. All finite Python checks passed, including the new entropy bounds.
+**Review status.** These are research drafts. The written extensions below await independent review. The combined replay passed on a minimal export containing 16 Lean sources, the driver and the Python checks. The 35 required dependency reports passed. The Python checks also passed in the full checkout. Only the optional archive check differed.
 
 ## Independent results
 
@@ -31,6 +31,7 @@ Machine names are one-based rows in [mxdys’s 515-machine snapshot of 29 Novemb
 * **[A 2.58 window](window.md)**. With $m=\lfloor\log_2 X\rfloor$, at most $O(X^{1-10^{-7}})$ positive seeds $x\le X$ have $B_t(x)<0$ at any time $m<t\le2.58m$. This extends 2.34 in the reviewed note. Most seeds have credit at least $.5131m$ at $m+\lceil .35m\rceil$. Restart there, retaining a rotating strip of the original $m$ digits. The projection proof handles short ratios, a vanishing leading coordinate and skipped digits. The external Subspace Theorem still leaves the cutoff ineffective.
 * **[Growing prescribed prefixes](window.md#4-uniformity-for-a-growing-prescribed-prefix)**. For any prescribed $D\le(1-\delta)m$ parities with a surviving prefix and credit $u=B_D$, put $k=m-D$. At every horizon from $m$ to $m+\lfloor1.58k\rfloor+u$ the conditional survival proportion is $1-\rho^{u+1}+O_\delta(2^{-10^{-7}k})$ with $\rho=(\sqrt5-1)/2$. This is uniform over those prefixes for fixed $\delta>0$.
 * **[Counting exceptional scales](scales.md)**. With $D\le k$, the number of seeds in a surviving prefix class with negative credit after $m$ through the same horizon is at most $6\cdot2^{(1-10^{-7})k}$ outside fewer than $10^{73}$ dyadic blocks of lengths $k$. This uses [Evertse–Ferretti, Theorem 1.2 and (1.7)](https://annals.math.princeton.edu/wp-content/uploads/annals-v177-n2-p04-p.pdf#page=4). The coordinate valuations rule out every nonempty vanishing subsum. The count of exceptional blocks is explicit but their locations remain unknown.
+* **[Returns to lines](returns.md)**. Any fixed finite union of affine lines receives $O_S(\sqrt{N/\ln(2+N)})$ visits in $N$ consecutive arithmetic points. The proof compares six visits to the same small counter value. When there are too few switches the leading terms force all intervening short words to have length two, and their lower terms give a contradiction modulo a power of 3. For a positive rational direction whose homogeneous trajectory never reaches equality the bound is $O_S(N^{1/3})$. These are written estimates, with no safety requirement on the lines. The first applies in particular to the safe sets in the next item.
 * **[A quantitative obstruction](rays.md)**. Any fixed safe semilinear set contains $O_S(\sqrt N)$ visits in any block of $N$ consecutive arithmetic points, uniformly over starts and block positions. This covers finite unions of translates of arbitrary additive submonoids. The proof gives an exact balanced modular period, an independent construction of strict halting rays, and a return-time bound on rational rays. It also applies at the indicated checkpoint families.
 * **[Phase tests](phase.md)**. The direction proof passed. The obstruction extends to comparisons of the fractional tuple with arbitrary **real** linear coefficients, including fixed finite nesting of floors with polynomial inputs, addition and scalar multiplication. The related [Antihydra rotation argument](../../dynamics/rotations.md) also passes the Subspace Theorem check. Its two exceptional slopes can each stand for a class of rational affine transforms, with polynomial mixing within one class.
 
@@ -92,7 +93,7 @@ Line numbers refer to the revised [obstruction.md](../../deciders/ternary/obstru
 
 Lines 66–102 project any predicate $S$ on absolute worlds to labels by asking whether **some** world in $S$ has the checkpoint encoding. If every world in $S$ avoids halting, the one-step correspondence makes every projected label sound. For either identifier, if each flag projection is semilinear, `outside446` or `outside468` gives a raw time from blank and a reached label with no representative in $S$. Lines 105–142 derive the purely local impossibility theorems `noInvariant446` and `noInvariant468` by closing $S$ under individual steps. This excludes even predicates that depend on the absolute head position, the full tape or the previous direction, provided the two projections have the stated form. It places no restriction on a predicate whose projections lie outside that class.
 
-The $O_S(\sqrt N)$ count, balanced modular period, analytic window, interval count, phase argument and context-free language corollary are written proofs. The Lean results above do not need these strengthenings or Parikh's theorem.
+The quantitative return counts, balanced modular period, analytic window, interval count, phase argument and context-free language corollary are written proofs. The Lean results above do not need these strengthenings or Parikh's theorem.
 
 ## Proof engineering and independent replay
 
@@ -112,7 +113,7 @@ sh teams/A/check.sh --lean-only
 python3 -B dynamics/check_horizon.py
 ~~~
 
-[Lean output and input hashes](build.log), [Python output](tests.log) and [interval checks](scales.log) document the runs. The printed Lean dependencies are subsets of the standard propext, Classical.choice and Quot.sound. No placeholder proof or native decision oracle was used.
+[Lean output and input hashes](build.log), [Python output](tests.log) and [interval checks](scales.log) document the runs. The printed Lean dependencies are subsets of the standard propext, Classical.choice and Quot.sound. No placeholder proof or native decision oracle was used. As a negative control, I changed the A0 write digit from 1 to 0 in each literal identifier in a temporary copy of [Snapshot.lean](Snapshot.lean), leaving the explicit tables unchanged. Lean rejected all three matches at precisely that state and scanned bit. The replay driver also rejected sample dependency reports containing a proof placeholder or an additional axiom.
 
 | Independent check | Observed coverage |
 |---|---|
@@ -124,6 +125,7 @@ python3 -B dynamics/check_horizon.py
 | [Exposures](test_entropy.py) | 69,120 block shapes, 128 populations, 440 exposures, 425 admitted projections including 59 with both erasures and positive disagreement, 1,239 rejected projection hypotheses |
 | [Modular lifting and rays](test_pairs.py) | All first residues for moduli 1–64 over complete periods, 3,457,332 outputs, 2,080 least-period checks, 5,220 independent matrix checks, 725 strict rays including narrow cones near the axes and at the tie |
 | [Rational returns](test_pairs.py) | All 8,190 nonempty words through length 12, 52,830 live arithmetic steps, 30,730 switches and 1,234 same-ray returns |
+| [Run transfers](test_returns.py) | 8,192 inverse products, 648 drift checks, 900 synthetic separation tests, 13,156 actual runs, 19,107 adjacent transfers and 1,216 strict branches. The longest repetition at a fixed small coordinate had three starts. |
 | [Phase comparisons](test_phases.py) | 9,409 order tests, 14,406 box tests including 2,976 ties, 14,580 irrational-slope reductions and 36 nested floors |
 | [Raw tape](test_raw.py) | 799 endpoints for 33, 2,441 for 446, 1,331 for 468, totaling 2,863,398 transitions including final actions |
 

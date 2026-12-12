@@ -1,6 +1,6 @@
 # Scores from certified queues
 
-The six basic modules use only the queue and raw machine developments. From
+The seven basic modules use only the queue and raw machine developments. From
 `proof295`, build `Transfer295` and `reader.Read295` first, then run
 `./score/build.sh` with Lean 4.19 and Std. The optional numerical modules
 use the matching producer, reader and arithmetic certificates.
@@ -175,7 +175,7 @@ second lengths for the same run. These assertions describe one machine.
 
 Run `./score/build.sh --all` from `proof295` after building the raw
 machine, comparison, writer, warm reader, jump certificates and
-`gscore.Gate` for line 295. The six basic modules can be built separately
+`gscore.Gate`, `gscore.Digits` and `gscore.LowScore` for line 295. The seven basic modules can be built separately
 before compiling the dependent `gscore` modules. The shell script accepts
 module names to check individual files. Use `LEAN` to choose an executable
 when Lean 4.19 is not on the path.
@@ -187,3 +187,41 @@ are produced by repeated downward-rounded squaring of reciprocal ratios.
 The Lean proofs work independently of Python. Running
 `python3 -B emit_decimal.py` reproduces both calibration sources, scale
 files, and the line 125 hexadecimal prefix from the numerical transcripts.
+
+## An explicit integer for the score
+
+The recursion in `Value295.lean` takes a queue and a budget of steps.
+`nextQueue` computes the next queue by inspecting the level, register
+and front entry. The recursion stops when this function returns no
+successor. Its behavior on unreachable inputs is immaterial to the
+theorem. Each certified row has the indicated successor and emits at
+least one entry. A queue at the gate has no successor. The terminal
+ledger bounds the total number of emissions by \(F_{N+4}\).
+
+Consequently `scoreAt seed hitLevel` denotes the actual integer score.
+It applies the exact count above to the queue reached by this bounded
+recursion. The expression is finite but much too large for ordinary
+evaluation. Its size and endpoint digits come from separate proofs.
+
+The theorem `Check295.Scale295.exact_ones295` in `Exact295.lean`
+certifies the exact value together with the length, its two second
+lengths, the first 3,048 bits and the last 3,072 bits. The equality
+uses the very same terminal queue as the arithmetic certificates in
+[`gscore`](../../teams/G/gscore). No step of this verification needs
+the expanded integer.
+
+## Joining the exact clock
+
+After the main score build, run `python3 -B check_lean.py --timed-only clock`
+from `teams/G` to build [`gtime.Exact`](../../teams/G/gtime/Exact.lean). Then
+run `./score/build.sh Clock295` from `proof295`. The theorem
+`Check295.Scale295.timed_digits` in `Clock295.lean` uses uniqueness of
+first halt to identify the computation above with the one timed by
+`Check295.Exact.exactTime`. Its exact duration is
+
+\[
+  53561+\operatorname{elapsed}(F_{N+4}, \text{seed}).
+\]
+
+Here `elapsed` adds the exact cost of each completed queue step and the
+final gate, including the transition into state Z.

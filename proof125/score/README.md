@@ -7,7 +7,7 @@ the appropriate roots and the shared compiler lock.
 
 ## Dependencies
 
-The exact score proof uses the raw queue and six basic score modules from
+The exact score proof uses the raw queue and seven basic score modules from
 `proof295`, its `variants.Link`, and the common theorem `gscore.Trace`
 from `teams/G`. The remaining replay dependencies are specific to line
 125. These include its `writer.Anchor`, `warm.Reader295`, `jumps.AllBands295`,
@@ -230,3 +230,33 @@ and `gscore.Residues` already built in `teams/G`. The script isolates
 the two shared sources that depend on the chosen writer, recompiling
 `gscore.SumPlan` and `gscore.Tail` against line 125 in a separate
 module root.
+
+## The two exact integers
+
+The theorem `Check295.Scale125.exact_ones125` in `Exact125.lean`
+identifies the actual score with `scoreAt seed125 hitLevel` from the
+[shared recursion](../../proof295/score/Value295.lean). The number of
+emissions is at most \(F_{N+4}\), and every completed queue step produces
+at least one emission. This finite bound suffices for the recursion that
+recovers the final queue.
+
+Running `./score/build_low.sh --clock` after the main and low-bit builds
+adds a clock for the literal mirrored table. First run
+`python3 -B check_lean.py --timed-only clock` from `teams/G` to build the
+[`gtime` modules](../../teams/G/gtime) through `gtime.Charges`. The
+script recompiles `gtime.Time` against the line 125 producer and proofs.
+
+The initial three-entry queue is reached after 52,581 transitions.
+Its first advance takes 130,301 transitions. `Clock125.lean` checks this
+advance directly because the subsequent proofs use at least four queue
+entries. Thus the first halt occurs at exactly
+
+\[
+  182882+\operatorname{elapsed}(F_{N+4}, \text{seed125}).
+\]
+
+The elapsed time includes the final move into state Z. The theorem
+`Check295.Scale125.timed_digits` states the exact time, exact score,
+both ends of the score, its binary length and the two second lengths
+for this one computation. Both expressions are finite. Evaluating them
+in full would be impractical.

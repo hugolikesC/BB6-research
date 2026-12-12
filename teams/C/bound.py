@@ -1,4 +1,6 @@
 """Integer-only arithmetic in the finite-period bound of RAYS32.md."""
+if not __debug__:
+    raise RuntimeError('Run without Python optimization so assertions are active.')
 row=[1]
 best=(0,0,0)
 for n in range(1,302):

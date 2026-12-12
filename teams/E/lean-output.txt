@@ -7,3 +7,6 @@ Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
 'Antihydra.TeamE.seed_gap' depends on axioms: [propext, Quot.sound]
 'Antihydra.TeamE.residue_test' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Antihydra.TeamE.one_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Antihydra.TeamE.shifted_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Antihydra.TeamE.aligned_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Antihydra.TeamE.two_bit_delay' does not depend on any axioms

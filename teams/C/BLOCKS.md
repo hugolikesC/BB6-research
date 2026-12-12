@@ -47,3 +47,23 @@ Both programs use unsigned 64-bit coordinates and an unsigned 128-bit product fo
 For the advertised runs and valid checkpoints the bounds S≤1+4i and P≤4+10i hold after i completed returns. The implemented limits n<2^(61−W) on 447 and n<2^59/N on 32 keep all tested products below 2^63. For 447 at the start of an accepted block i≤n−W. For 32 even N(4+10n) stays below 2^63. The 447 table offsets have size at most 13N for W≤16. The 32 table uses W≤7, total width at most 16384, absolute X correction at most 30N+1 and P correction at most 42. Its signed table-builder products are bounded by 4^7·3^7 plus the correction bound. Adding a signed correction to an unsigned coordinate uses reduction modulo 2^64. The mathematically correct result is nonnegative and within the established bounds, so the bit pattern is exact. The clock field printed at the end of each row has no effect on any branch.
 
 The direct program search.cpp represents the same maps with unsigned arithmetic. Inactive branch candidates can wrap, and only the candidate selected by its exact guard is used. In particular the unsigned test b−a≤3 detects precisely the exceptional band when counts are bounded as above. The positive controls in blocks_test.cpp put a gate at each possible internal offset, starting with many repeated expanding branches. Tests also exercise every table entry, both sides of the safety margins, small states, and deterministic pseudorandom states.
+
+## 447 • two consecutive 12-return tables
+
+[paired.cpp](paired.cpp) takes 24 returns using two of the 12-return tables above. In this subsection N=2^12 and M=N². The candidate cell j is checked with a 128-bit integer remainder v=Ma−jS. The same proof as for fold.cpp with width 24 applies using the guard 32M. In particular the exact itinerary is known before either record is used.
+
+Write b=floor(j/N) and let c be j mod N for even b, or N−1−(j mod N) for odd b. Here b denotes the first cell index, not a tape count. Folding reverses order on odd cells, so c is the second cell of the frozen itinerary. Put ε_i=(−1)^i and t_i=i+(i mod 2). Inside cell i the 12-step table acts by
+
+    a' = ε_i (N a − t_i S) + x_i,    S' = S + y_i
+
+with the record indexed also by input parity. The offsets x_i,y_i are constant on a fixed itinerary with fixed parity. Thus the final answer is the frozen 24-step output (v if j is even, S−v otherwise) plus
+
+    ε_c (N x_b − t_c y_b) + x_c.
+
+The total scale gain is y_b+y_c. The code uses ε_c = ε_j ε_b and puts the first correction inside the final reflection.
+
+For the second record its scale parity is available from b before the first record is read. The binary digits of b give successive orientation bits of the frozen folds, from most significant to least. Initially the orientation bit is zero. At each split, the left half in the original coordinate takes the lower branch if the orientation is zero and the upper branch otherwise. The upper branch reverses orientation, so the new orientation is precisely the next binary digit. Thus the upper-branch flags are b XOR (b shifted right by one). An upper branch sets the new right tape count even and hence S odd. Each lower branch flips S parity. If b≠0, count the zero bits trailing the last upper flag and toggle odd parity that many times. If b=0 use the original parity advanced by 12. A high sentinel bit keeps the trailing-zero operation defined for zero.
+
+The CLI requires n≤10^17 and initial S≤4i+1. The 64-bit estimates are bounded by a, so jS and Ma fit unsigned 128-bit arithmetic. Negative remainders wrap to values above the allowed span. Small scales always take the direct rule. The intermediate signed corrections are handled modulo 2^64. The output is an actual nonnegative pair below the established scale limit. The program falls back to single returns for a final incomplete block.
+
+Run `.build/paired --test` to compare all 16,777,216 cell midpoints at both parities, 25 placements of a gate and 700,000 further boundary and randomized cases against search.cpp. These tests passed. The direct program and the two block programs have distinct arithmetic for the same recurrence.

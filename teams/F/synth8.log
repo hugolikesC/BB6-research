@@ -1,0 +1,4 @@
+patterns by free slots {1: 90, 2: 12}
+distinct labelled 678 roots 4068 reachable projections 187
+weighted outcomes {'block': 678, 'giant': 48, 'halt': 564, 'translate': 2778}
+ordinary maxima 7 5 giant modules [5, 6, 7, 8, 9, 10, 11, 12]

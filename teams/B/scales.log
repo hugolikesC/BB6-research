@@ -1,0 +1,5 @@
+polynomial samples 650 adversarial valuation jump 60 to 1
+backward support checks 3000
+integer paths 128 run and polynomial cut checks 3168
+balanced shift boxes 4
+OK

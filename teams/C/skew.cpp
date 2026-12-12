@@ -46,7 +46,29 @@ static void build(int j,int w,int depth,int path){
     offsets[j+(N*a%w)]={int32_t(x-N*a/w),int32_t(p)};
   }
 }
-void setup(){build(0,1,0,0);}
+#ifdef QUICK
+// The proposal array covers groups of four grid points. It is never used
+// without the ordinary exact interval guard. Proof of quotient in BLOCKS.md.
+struct Proposal {
+  U multiplier;
+  Interval interval;
+  unsigned shift;
+  U quotient(U u) const { return U((Wide(u+1)*multiplier)>>64)>>shift; }
+};
+alignas(64) static std::array<Proposal,N/4> plan;
+static Proposal proposal(Interval v) {
+  unsigned shift=0;
+  while ((1u<<(shift+1))<=v.w) ++shift;
+  U multiplier=U(((Wide(1)<<(64+shift))-1)/v.w);
+  return {multiplier,v,shift};
+}
+#endif
+void setup(){
+  build(0,1,0,0);
+#ifdef QUICK
+  for (int i=0;i<N/4;++i) plan[i]=proposal(intervals[4*i+2]);
+#endif
+}
 struct State {U m,b,k;};
 State decode(U x,U p){ U k=x&1; return {p/2-x/2-2*k,x/2,k}; }
 
@@ -73,10 +95,19 @@ bool run(U &x0,U &p0,U &i,U n){
   while(n-i>=W){
     U z=x*N;
     U guess=U(Wide(z)*recip>>64);
+#ifdef QUICK
+    Proposal hint=plan[(guess&(N-1))>>2];
+    Interval v=hint.interval;
+#else
     Interval v=intervals[guess&(N-1)];
+#endif
     U u=z-v.j*p, span=v.w*p;
     if(__builtin_expect(u-margin<span-2*margin && span>2*margin,1)){
+#ifdef QUICK
+      U q=hint.quotient(u);
+#else
       U q=u/v.w;
+#endif
       auto delta=offsets[v.j+(u-q*v.w)];
       x=q+delta.x;
       p+=delta.p;

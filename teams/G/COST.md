@@ -70,3 +70,36 @@ $$
 $$
 
 This proves the estimate without a statistical assumption. [cost_audit.py](cost_audit.py) additionally inventories the 22 repeated-bounce sites in the referenced Lean files. The seven leading coefficients were separately checked by second differences in an interior queue member over 21 literal paths in [raw_check.cpp](raw_check.cpp).
+
+
+## 4. Independent Lean bound with an explicit allowance
+
+A second proof starts from the [exact Lean clock](CLOCK.md#lean-verification-of-the-row-clock). It uses a larger error allowance than the paper estimate above. The terminal sum is still $X$. Put $D=F_{n+4}$ for the terminal level $n$. Choose $R\ge 2^{100}$ with $20D+100\le R$ and with the terminal front entry at most $R$. Set $H=R^4$. The theorem `Bell295.Clock.elapsed_estimate` in [Telescope.lean](gtime/Telescope.lean) proves
+
+$$
+ |3T-3200X^2|\le H^3(X+H).
+$$
+
+[Scale.lean](gtime/Scale.lean) propagates the terminal bounds backwards. The queue length never decreases. The register $B_{j+1}+x$ never decreases either, and its final value is $D-1$. We therefore have $B_{j+4}\le R$ at level $j$. Each climb used there lasts at most $(j+3)512R^2\le H$ by the recurrence for its duration. The front value at a take is bounded by the next register, the value at a successful zero test by $2B_{j+2}$, and the final front by hypothesis. No bound on other individual entries is needed.
+
+For each row of starting sum $q$, [Estimates.lean](gtime/Estimates.lean) carries inequalities of the form $|x-kq|\le aH$. The product of two values with parameters $(k,a)$ and $(l,b)$ then satisfies
+$|xy-klq^2|\le(kb+al+ab)H(q+H)$.
+The analogous list estimate bounds the sum and length separately. Its first moment is at most length times sum. Natural subtraction by an entry with coefficient zero remains valid even when the difference truncates. A choice between branches of equal slope preserves that slope with the two allowances added.
+
+[time_bounds.py](time_bounds.py) parses the relevant arithmetic definitions to propose proofs by combining these inequalities. The generated module `gtime.FeeBounds` proves every one against the original Lean cost and queue functions. For a nonterminal row of duration $C$ and next sum $q'$ the estimates are
+
+$$
+ |q'-mq|\le 2^{20}H,\qquad
+ |C-kq^2|\le 2^{40}H(q+H).
+$$
+
+| Rows | $m$ | $k$ |
+|---|---:|---:|
+| Upper and take | 2 | 50 |
+| Pair, small and middle | 8 | 1050 |
+| Large | 64 | 68250 |
+
+The gate has the cost bound with $k=1050$. Since $3k+50=50m^2$ at every complete row, [Balance.lean](gtime/Balance.lean) bounds
+$|3C+50q^2-50(q')^2|$ by $2^{100}H(q+H)$. At the terminal gate the analogous term is $|3C+50X^2-3200X^2|$. We can replace $q$ by $X$ in each allowance because the live sums never decrease. The initial $3\cdot53561-50\cdot46^2$ fits one more allowance. There are at most $D$ complete rows and hence at most $D+2$ allowances. Using $D+2\le H$ and $2^{100}\le H$ gives the claimed result.
+
+Run `python3 -B check_lean.py estimate` to reconstruct these modules and their proofs from source. The script only needs the local group proofs and arithmetic definitions, Python 3.10 or newer, and Lean 4.19.0 with Std.

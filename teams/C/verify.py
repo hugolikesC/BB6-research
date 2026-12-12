@@ -81,6 +81,7 @@ def cpp():
         stride=10000
         exes=[[str(binpath/'search'),str(line)]]
         exes.append([str(binpath/('fold' if line==447 else 'skew'))])
+        if line==32: exes.append([str(binpath/'quick32')])
         outputs=[iter(check_output(e+[str(n),str(stride)],text=True).splitlines()) for e in exes]
         for i in range(1,n+1):
             s,dt,dh=f(*s)

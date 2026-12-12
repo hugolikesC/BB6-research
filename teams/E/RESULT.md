@@ -66,9 +66,12 @@ and \(J(N)\) for the number of changes between adjacent bits.
 * **A finite exclusion with elementary arithmetic.** For every \(n\ge3\)
   at least three distinct words occur among the first five aligned
   length-\(n\) blocks. At \(n=2\) the third type first appears in block
-  7. [Theorem A](aligned.md) constructs a degree-two polynomial for
-  each two-label schedule. A nonzero integer is forced to be both
-  divisible by \(2^{(5-s)n}\) and smaller in magnitude, with \(0\le s\le2\).
+  7. [Theorem A](aligned.md) also works for five blocks shifted to
+  any time \(t\) satisfying \(x_{t+3n}\le2^{2n}\), for \(n\ge1\).
+  The [Lean proof](Aligned8.lean) compares two different integer
+  quotients that the hypothesized repeats force to agree modulo
+  \(2^n\). Both quotients lie strictly between 0 and \(2^n\).
+  A second proof constructs a degree-two polynomial for each schedule.
   [Theorem B](aligned.md) gives a terminating search for a finite
   bound at any fixed dictionary size. Only the explicit two-label
   case has been implemented.
@@ -136,10 +139,23 @@ prove the first two restrictions below.
    sweep argument gives a power bound on required auxiliary lengths
    for every even base. In odd bases they grow at least linearly
    in the time, even on individual hits.
+4. [Theorem F](filters.md) permits several independently paced
+   graphs with a common counter base, plus other tests. These
+   include arbitrary fixed-name congruences on length and value,
+   a short protected leading part and open conditions on polynomial
+   phases with bounded credit for that name. Without the phases,
+   a binary certificate may even assign credit up to a constant
+   depending on the name plus \(\alpha\log_2 x\) for any
+   \(\alpha<1\). The proof extends the project's digit insertion
+   method to several paths. In odd bases it uses Kneser's theorem
+   to control the lengths of inserted loops. A separate lemma
+   forces simultaneous digit words at every bounded future offset.
 
 The relations need not be inductive. The context-free digit result
-in item 1 requires an odd base for \(x\). The asynchronous result
-assumes that every pair accepted by the graph is safe.
+in item 1 requires an odd base for \(x\). Item 3 assumes that every
+pair accepted by the graph is safe. Item 4 requires safety after
+all filters and states the precise neighborhood assumption on
+the witnesses it counts.
 
 ## Machine connection and remaining gap
 
@@ -188,6 +204,7 @@ Without that optional file it warns and skips only that lookup.
 | Checked material | Files and results |
 |---|---|
 | Telescoping, ordinary and complemented residue tests, strict one-copy bound | [Seed8.lean](Seed8.lean) and [axioms](lean-output.txt). Only `propext`, `Classical.choice` and `Quot.sound` appear. |
+| Shifted and unshifted five-block theorems for every eligible width, delay at width 2 | [Aligned8.lean](Aligned8.lean) and [axioms](lean-output.txt). |
 | Direct vs paired iteration, projection, overlaps, recursive signed parsing | [check.py](check.py) and [output](test-output.json). 65,536 bits, credit 32,711, minimum 2 over positive times. First orders with all factors distinct are 31 ordinarily and 32 modulo complement in that prefix. |
 | Centered parsing, rank, ties and zero suffix cases | [check_quantitative.py](check_quantitative.py) and [output](quantitative-output.json). 1,320 parsed examples. |
 | Cluster bounds, signs, determinant minima, lags and periodic comparisons | [check_digits.py](check_digits.py) and [output](digits-output.json). 24,558 masks, 690 lookahead covers, 60 determinant tests. |
@@ -198,6 +215,7 @@ Without that optional file it warns and skips only that lookup.
 | Triangle counts and geometry including threshold ties and a clipped final piece, orbit maps and trigram witnesses | [check_packing.py](check_packing.py) and [output](packing-output.json). 260,960 strip cells, 92,388 inputs with binary witnesses and 3,864 map checks in six bases. |
 | Silent paths, variable-credit refinements, predecessor carries and translated clocks | [check_asynchronous.py](check_asynchronous.py) and [output](asynchronous-output.json). All 4,096 two-state binary graphs with empty moves, 89,040 carry checks and 94,054 reset steps. |
 | Interval shapes, active cells and the count of consecutive pairs in a sweep | [check_bands.py](check_bands.py) and [output](bands-output.json). 98 strips in 14 bases and five large-scale samples. |
+| Congruence-preserving insertions, odd-base loop sumsets and simultaneous words | [check_filters.py](check_filters.py) and [output](filters-output.json). 672 losing insertions, 32 modular sumsets and 3,120 digit tests. |
 
 Only the stated Lean portions are kernel-checked. The asymptotic
 arguments are written proofs. The finite scripts test identities,

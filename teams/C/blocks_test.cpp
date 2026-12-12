@@ -90,6 +90,19 @@ int main() {
    j+=v.w;
  }
  std::mt19937_64 rng(8372);
+#ifdef QUICK
+ for(unsigned w=1;w<=2187;w*=3) {
+    auto hint=g::proposal({0,uint16_t(w)});
+    for(U u : {U(0),U(1),U(w-1),U(w),U(w+1),(U(1)<<63)-1})
+       assert(hint.quotient(u)==u/w);
+    for(int i=0;i<100000;++i) {
+       U u=rng()>>1;
+       assert(hint.quotient(u)==u/w);
+    }
+ }
+ puts("800048 reciprocal quotient comparisons passed");
+ rng.seed(8372);
+#endif
  for(int test=0;test<100000;++test){
    U u=U(1)<<(rng()%44+1);
    U a=(rng()%u)|1,b=rng()%u,k=rng()&1;

@@ -9,15 +9,18 @@ lower bound needed for all subsequent queue steps is available.
 namespace Check295.Scale125
 open Bell295 Bell295.Writer Bell295.ScanScore Bell295.Clock
 set_option autoImplicit false
-set_option maxRecDepth 50000
-set_option maxHeartbeats 1800000
+set_option maxRecDepth 8192
+set_option maxHeartbeats 450000
 
 theorem start_cost :
     ReachesIn tm 182882 (Variants.startIn .C) (queueEncode seed125) := by
   have p := (timed_up_raw 1 [26,12,4] 8 (by decide)
     (by simp [AllPos]) (by decide)).2
   rw [show upFee 1 [26,12,4] 8 = 130301 by decide +kernel] at p
-  exact Variants.seeded125_early.trans p
+  change ReachesIn tm 130301 (queueEncode Variants.early125) (queueEncode seed125) at p
+  have run := Variants.seeded125_early.trans p
+  rw [show 52581+130301=182882 by decide] at run
+  exact run
 
 def clockAt (n : Nat) := 182882 + elapsed (fib (n+4)) seed125
 def exactTime := clockAt hitLevel
@@ -31,8 +34,7 @@ private theorem timed {s : Queue} {E past : List Nat}
 theorem first_halt_clock : Variants.First Variants.tab125 exactTime := by
   obtain ⟨E,s,vs,ms,w,g,hist,lvl,_,_⟩ := Pieces.terminal_witness
   have h := timed w g hist
-  rw [lvl] at h
-  exact h
+  exact Eq.mp (congrArg (fun i => Variants.First Variants.tab125 (clockAt i)) lvl) h
 
 private theorem unique {n m : Nat} (a : Variants.First Variants.tab125 n)
     (b : Variants.First Variants.tab125 m) : n=m := by
@@ -44,7 +46,7 @@ private theorem unique {n m : Nat} (a : Variants.First Variants.tab125 n)
 
 theorem timed_digits : Recorded exactTime := by
   obtain ⟨n,h⟩ := exact_ones125
-  exact (unique h.1 first_halt_clock) ▸ h
+  exact Eq.mp (congrArg Recorded (unique h.1 first_halt_clock)) h
 
 #print axioms first_halt_clock
 #print axioms timed_digits

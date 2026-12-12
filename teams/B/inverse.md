@@ -146,6 +146,8 @@ $$
 $$
 The lower-residue lemma **Anc.down** formalizes that subtracting nonnegative multiples of $3^j$ from either coordinate, while keeping both coordinates nonnegative, preserves existence of $j$ unguarded predecessors. Indeed the same inverse letters can be used and the subtracted multiples transform by the nonnegative scaled inverse matrices as the precision drops. At $s=t\bmod3^j>0$ any $j\le D_d(t)$ therefore satisfies $j\le D_d(s)$. Applying (8) to $s<3^a$ gives the internal zero-trit restriction. The inequality still leaves a quadratic versus linear gap to the sufficient hypothesis of **TeamB.sufficient**.
 
+The [separate run argument](runs.md) improves the leading constant in (8) to $3/(8\log_3 2)$ asymptotically. It is a written proof.
+
 The same Lean file checks the first two claims in (5) by a short forward invariant. Every live pair on either path has either $m\equiv1\bmod3$ or
 $$
        n=3^{i+1}q,\qquad 3\nmid q,\quad q\ge2,\quad m+q\equiv1\bmod3.

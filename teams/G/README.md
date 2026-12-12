@@ -42,7 +42,7 @@ The local modules target Lean 4.19.0 and Std. `./build-lean.sh` rechecks the wri
 
 * [BRIDGE.md](BRIDGE.md) explains the raw-machine reduction. [writer/](writer/) implements the proof of all 6,241 compressed records.
 * [CLOSED.md](CLOSED.md) covers the strengthened endpoint, original consumed sum, and low-bit analysis. [AGING.md](AGING.md) bounds the queue sum using each entry's position. [gscore/](gscore/) contains these extensions. See [the status by module](RESULT.md#6-what-has-been-checked) before relying on a particular theorem.
-* [CLOCK.md](CLOCK.md), [COST.md](COST.md) and [SIZE.md](SIZE.md) derive the exact symbolic duration and bit lengths. The full clock derivation is a paper calculation with finite tests.
+* [CLOCK.md](CLOCK.md), [COST.md](COST.md) and [SIZE.md](SIZE.md) derive the exact symbolic duration and bit lengths. The [Lean clock](gtime/Exact.lean) proves the first halt at the exact arithmetic time. Run `python3 -B check_lean.py clock` to check it and the raw row fixtures. [time_port.py](time_port.py) generates the strengthened word proofs from the local Apache-licensed group port. The matrix acceleration remains a paper calculation with finite tests.
 
 ## Attribution
 

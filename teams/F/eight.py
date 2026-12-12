@@ -36,7 +36,7 @@ def check_initial(z):
     want={i for i,b in enumerate(left+'0101',-10) if b=='1'}
     assert p==307 and s==z.q and a==want
 
-def micro(z):
+def micro(z,common=False):
     tab=read(z.table)
     def local(x,p,q,n,y,k,u):
         a=list(map(int,x))
@@ -55,6 +55,7 @@ def micro(z):
     local('0',0,v,1,'1',1,h)
     local('11',0,'A',2,'01',2,v)
     local('00',1,'A',1+z.l,'01',2,q)
+    if common:return
     local('101',0,'A',3+z.j,'001',3,q)
     f=z.terminal
     local('11'+'0'*(len(f)-2),0,v,8 if len(f)==6 else 4,f,len(f),'Z')

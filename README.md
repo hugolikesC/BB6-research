@@ -2,7 +2,7 @@
 
 **Three halting results and one nonhalting proof on the 515-machine list, a verified reconstruction of the record holder, and work on the remaining cases.** The exact values of both BB(6) and Σ(6) remain open in this investigation.
 
-[Research summaries](summaries/README.md) · [Mathematical report](REPORT.md) · [Proof package for line 295](certificates/BB6-295-proof.zip) · [Machine ledger](frontier/ledger.csv) · [Research index](INDEX.md)
+[Research summaries](summaries/README.md) · [All speedups and tests](speedups/README.md) · [Mathematical report](REPORT.md) · [Proof package for line 295](certificates/BB6-295-proof.zip) · [Machine ledger](frontier/ledger.csv) · [Research index](INDEX.md)
 
 The main case study uses a queue of integers encoded in repeating tape words. One part of the computation writes entries. Another consumes them in order. We prove which entries can be skipped without changing the first successful halt test, then connect that test to the literal six-state transition table. The [joint derivation](review/family/README.md) explains why a different blank start on the same graph needs a different calculation.
 

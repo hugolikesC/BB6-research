@@ -75,7 +75,7 @@ $$
  P+c+4+2k\le x\le B_j+2,
 $$
 
-the preceding $k$ rows are ordinary pairs. Equivalently $2^{3k}$ divides $49S+h(x)$ by the affine identity above. The last move into $x=1$ must be an upper move from level $n-1$ at $x=B_{n-1}+2$. The actual sum $X$ thereupon satisfies
+the preceding $k$ rows are ordinary pairs. Consequently $2^{3k}$ divides $49S+h(x)$ by the affine identity above. The last move into $x=1$ must be an upper move from level $n-1$ at $x=B_{n-1}+2$. The actual sum $X$ thereupon satisfies
 
 $$
  49X+21B_{n-1}+14B_{n-2}\equiv9\pmod{2^{3072}}.
@@ -91,3 +91,15 @@ $$
 [Residues.lean](gscore/Residues.lean) computes the two adjacent Fibonacci residues by doubling. [SumResidue.lean](gscore/SumResidue.lean) folds the same packets with both sums scaled by 49, so no division is needed. Shifts of at least 3,072 vanish modulo $2^{3072}$. A checked inverse of 49 recovers the low 3,072 score bits. The ledger similarly gives $G\bmod2^{3071}$ since $2G$ occurs in its additive identity. [LowCheck.lean](gscore/LowCheck.lean) contains the numerical candidates and [LowScore.lean](gscore/LowScore.lean) relates them to a witness. These low bits also exclude the case where $G+10$ is a power of two at the lower edge of the group's [binary scale](../../proof295/score/README.md).
 
 See [RESULT.md](RESULT.md) for current verification status and rerun instructions.
+
+## One raw execution
+
+[FullScore.lean](gscore/FullScore.lean) packages the conclusions in `Check295.Exact.scored295`. There exist a step count $T>53561$, a tape at the first halt and its number $Z$ of marked cells. Along with the exact block bounds and residues proved above, the theorem gives
+
+$$
+ \operatorname{bits}(Z)=G+10,\qquad
+ \operatorname{bits}(G+10)=e+4605,\qquad
+ 2^{2^{e+4604}}\le Z < 2^{2^{e+4605}} .
+$$
+
+Here $e$ is `hitExponent` with the 3,072-emission anchor. To check the lower endpoint, the bit length of $G+10$ alone allows equality with $2^{e+4604}$. The proven residue $(G+10)\bmod 2^{3071}\ne0$ excludes that equality. The upper endpoint follows immediately from the two bit lengths. The kernel reports only `propext`, `Classical.choice` and `Quot.sound`.

@@ -52,6 +52,14 @@ $$
 $$
 A length-$j$ inverse history descends to the smaller representative $s=t\bmod3^j$. In particular, if $0<s<3^a$ then $2j<3(a+2)(a+3)$. This restricts internal strings of zero trits after a nonzero low residue. See [the contraction proof](inverse.md#6-a-kernel-checked-quadratic-depth-bound).
 
+A [separate written argument about runs](runs.md) improves the leading constant from 1.5 to about 0.5944. For either diagonal as $t\to\infty$,
+$$
+        D_d(t)\le\left(\frac{3}{8\log_3 2}+o(1)\right)(\log_3 t)^2 .
+$$
+The proof uses divisibility by powers of 3 on each side of a short intervening word, and accounts for cases where the divisible difference vanishes exactly. [Test cases](runs_check.py) include four consecutive long runs with two exact equalities. They show why discarding the zero cases could lead to an incorrect stronger bound. This asymptotic proof has no numerical cutoff for the two starts.
+
+The [Subspace Theorem argument](scales.md) gives another restriction. Put $L=\log_3(4t+2d+1)$. For any fixed $\epsilon,\eta>0$, in a sufficiently large terminal history, any string of runs each of length at least $\epsilon L$ and with at most one intervening letter between successive selected runs has total length at most $(11+\eta)L$. The constant 11 is independent of $\epsilon$. This is a written proof using Schlickewei’s theorem and reduction of the resulting polynomial recurrences modulo 2. The [finite tests](scales.log) cover the recurrences and support calculations. Arbitrary gaps between runs are outside this argument.
+
 * For $t+d=3^r q$, $r>0$, $3\nmid q$, the first $r$ inverse letters must all be $A$. In particular $q\ge2$, $q\equiv1+d\bmod3$ and $r\le1+4(b+2)+6(b+2)^2$ with $b$ the trit length of $q$. This excludes a pure power of 3 in the second coordinate on either diagonal. See [the final-run calculation](inverse.md#trailing-zeros-in-the-second-coordinate).
 * With $2t+1=3^r q$, $r>0$, $q\equiv1\bmod3$ and $b$ the trit length of $q$, an equal-diagonal hit would require $r<36b^2$. The [signed inverse models](ones.md) prove this by stopping at successive signed axes and retaining enough precision through a possible long $A$ run. They give an unconditional bound $D_0((3^r-1)/2)\le3r-2$ for every $r\ge1$. On the adjacent diagonal the same last bound holds if one excludes inverse histories beginning $BA$. In particular this argument leaves those $BA$ histories open.
 * The [rational test](inverse.md#2-a-decision-algorithm-for-every-rational-ternary-pattern) handles prescribed eventual periodicity read from the units trit. As an example, if the low 67 trits have period 23, only three of the $3^{23}$ blocks survive on each diagonal. The proof does not assume that the trits of a hit have this structure.
@@ -114,6 +122,8 @@ mkdir -p .tools
 python3 check.py
 python3 automatic_checks.py
 python3 digit_witness.py --selftest
+python3 runs_check.py
+python3 scales_check.py
 ../../build-cxx ones_cutoff.cpp -o .tools/ones_cutoff
 .tools/ones_cutoff > .tools/cutoff.new
 cmp ones_cutoff.tsv .tools/cutoff.new

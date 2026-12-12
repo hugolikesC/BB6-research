@@ -11,8 +11,8 @@ asserted about one raw computation.
 namespace Check295.Scale295
 open Bell295 Bell295.ScanScore Bell295.Aging Check295.Exact
 set_option autoImplicit false
-set_option maxRecDepth 50000
-set_option maxHeartbeats 1600000
+set_option maxRecDepth 10000
+set_option maxHeartbeats 450000
 set_option exponentiation.threshold 8192
 
 def exactScore : Nat := scoreAt seed hitLevel
@@ -27,8 +27,8 @@ def AtScore (n x : Nat) : Prop :=
 
 def Recorded (n : Nat) : Prop := AtScore n exactScore
 
-private theorem substitute {x n : Nat} (eq : exactScore = x)
-    (h : AtScore n x) : Recorded n :=
+private theorem substitute {x y n : Nat} (eq : x=y)
+    (h : AtScore n y) : AtScore n x :=
   Eq.mp (congrArg (AtScore n) eq.symm) h
 
 theorem exact_ones295 : ∃ n, Recorded n := by

@@ -2,7 +2,7 @@
 
 **Line 400 never halts from the blank tape.** Lean 4.19.0 checked `D400.nonhalting` against the raw transition table. The proof uses an integer value that increases by exactly one at each ordinary carry, even through arbitrarily many separators. A second value bounds when the displaced bit returns to alignment.
 
-Line 144 has a verified single-return theorem. Its blank-tape classification remains open here.
+Line 144 has a verified single-return theorem and a conditional recurrence based on two integer tests. Its blank-tape classification remains open here.
 
 | Line in the [515 snapshot](https://wiki.bbchallenge.org/w/images/0/07/BB6_holdouts_515.txt) | Machine | Only halt | Result |
 |---|---|---|---|
@@ -17,16 +17,18 @@ Use Lean 4.19.0 with Std. From this directory run the following commands. A loca
 lean -j1 -o Safe400.olean Safe400.lean
 LEAN_PATH=. lean -j1 -o Potential400.olean Potential400.lean
 LEAN_PATH=. lean -j1 Audit400.lean
-lean -j1 Safe144.lean
+sh check144.sh
 ```
 
-[check400.sh](check400.sh) performs a clean build for line 400 in a temporary subdirectory. The axiom reports for the nonhalting proof list only `propext`, `Classical.choice` and `Quot.sound`. There are no extra axioms, admissions, native-computation proofs or external certificates. The three files for 400 and the independent file for 144 use no simulation as a premise.
+[check400.sh](check400.sh) performs a clean build for line 400 in a temporary subdirectory. The axiom reports for the nonhalting proof list only `propext`, `Classical.choice` and `Quot.sound`. There are no extra axioms, admissions, native-computation proofs or external certificates. The three files for 400 and the four files for 144 use no simulation as a premise.
 
 [checks.py](checks.py) exercises both raw machines and tests the numerical formulas on small inputs. [renewal400.py](renewal400.py) computes entire induction cycles directly on compressed counters. They use Python 3.9 or later and the standard library. Keep assertions enabled.
 
 ```sh
 python3 checks.py
 python3 renewal400.py 100
+python3 test144.py
+python3 accelerate144.py 14
 ```
 
 ## Line 400
@@ -65,7 +67,15 @@ For clarity, f denotes the local excursion from D and E(V), A(V) denote these tw
 
 **D144.safeEra.** Write J(w) for D scanning the first bit of w, with a single adjacent 1 on the left and blanks farther left. Blank reaches J(11111) after nine steps. For every k ≥ 0 and ordinary T, J(1^(2k+4) T) reaches some J(w′) in a finite positive number of nonhalting steps. An E(V) exit gives w′ = 11V and an A(V) exit gives w′ = 11111V. Lean reports only `propext` and `Quot.sound` for both named results.
 
-**Remaining gap.** The successor need not satisfy this input grammar. For example J(1^10 Z Y) returns to J(1^5 Z 1^15). The proof gives no closure under successive displacements. Dropping the grammar altogether also fails. From D facing 10101 the machine enters its halt after five steps. Both examples are included in the executable checks.
+**Limit of the single-return theorem.** The successor need not satisfy this input grammar. For example J(1^10 Z Y) returns to J(1^5 Z 1^15). The proof gives no closure under successive displacements. Dropping the grammar altogether also fails. From D facing 10101 the machine enters its halt after five steps. Both examples are included in the executable checks.
+
+### Conditional recurrence for line 144
+
+The [displacement sweep](Shift144.md) goes further by carrying the displaced bit through the ordinary suffix. [Counter144.lean](Counter144.lean) proves that the ordinary suffix has a value V which increases by one at every carry. [Stack144.lean](Stack144.lean) attaches two capacities (a,e) to the outstanding P and Q operations. Reading from the outermost operation inwards, P sends (a,e) to (2e+1,a) and Q sends it to (floor(a/2),2e). Two local rewrites exist exactly when a ≥ 2 or e ≥ 1 respectively. Each has a proved effect on the raw computation and on a second pair of signed integers.
+
+[Sweep144.lean](Sweep144.lean) proves `D144.sweepRenew`. If the sweep of J(1^(4h+2) T), h ≥ 1, completes with P outermost, the machine reaches J(1^(4h′+2) T′) with h′ ≥ 2 and T′ ordinary after a finite positive time. The proof uses only `propext` and `Quot.sound`. **The remaining gap is to show that sweeps keep succeeding, or handle the cases where these sufficient conditions fail.**
+
+[test144.py](test144.py) independently verifies the epoch 8 configuration from blank in 1,828,818 raw steps. It compares 13,870 grouped stack decrements, 446 grouped returns and 155 small full successors against separate implementations. The successor tests use the raw table. [accelerate144.py](accelerate144.py) performs compressed sweeps from that seed. An unsupported case stops the program without a classification. The optimization and the finite prefix are computational evidence only.
 
 ## Provenance and overlap
 

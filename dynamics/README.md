@@ -125,3 +125,11 @@ groups of complete even and odd runs. The number of violating inputs
 up to \(X\) is \(X^{1-o(1)}\) in the stated setting. The result concerns
 a family of inputs, not specifically the seed 8. Run
 `python3 -B check_potentials.py` for [finite checks](potentials.log).
+
+[The zero-density theorem](clusters.md) sharpens the visiting bound
+for individual algebraic rotations tested by separate polynomials,
+even if the polynomial lists and residue conditions depend on the
+credit. No rational independence of all the slopes is required.
+When all slopes belong to a single real quadratic field, the proof
+is elementary and bounds the number of visits through time N by a
+constant times the square of log N for polynomially bounded credit.

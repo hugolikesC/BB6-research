@@ -1,0 +1,4 @@
+integer samples [('equalities', 52), ('gap 0', 8590), ('gap 1', 2951), ('gap 2', 4228), ('gap 3', 21084), ('marks', 39753), ('paths', 2900)]
+adversarial equality examples passed, including four long runs with minors 2,4,8,18
+ratio exclusions through 21 letters, cost comparisons, rounded sums through 500 centers
+OK

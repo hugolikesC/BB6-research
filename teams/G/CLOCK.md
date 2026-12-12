@@ -1,6 +1,6 @@
 # Exact symbolic step count for the line 295 machine
 
-[clock295.py](clock295.py) gives an exact clock for the [queue table](BRIDGE.md). This supplement is a paper derivation from the group's explicit raw paths. The Lean halting proof does not use the clock. The final transition is `1RZ`. This document determines the time of one machine by a finite expression. A much shorter [size computation](SIZE.md) determines its bit length without expanding the expression.
+[clock295.py](clock295.py) gives an exact clock for the [queue table](BRIDGE.md). The separate [Lean clock](gtime/Exact.lean) proves an exact first halt by sums of raw path durations. This supplement derives the expanded polynomials and the pair acceleration on paper. The earlier Lean halting proof is independent of both calculations. The final transition is `1RZ`. This document determines the time of one machine by a finite expression. A much shorter [size computation](SIZE.md) determines its bit length without expanding the expression.
 
 ## 1. The expression
 
@@ -146,3 +146,28 @@ The second Python command additionally compares the matrix powers with separate 
 ### Parity of the full time
 
 The climb recurrence gives $C_j\equiv1+B_j\pmod2$. Reducing the seven polynomials then gives the parity of the sum of emitted entries on each complete row, and $1+X$ at the terminal gate of sum $X$. The parity check in [clock_check.py](clock_check.py) verifies every combination of the seven input residues $a,b,l,m,q,x,v$ in each form. The emitted sum, including the first writer prefix and all later emissions, is $X+A-46$ by cancellation of the front corrections. Here $A$ is the past-entry sum in [SIZE.md](SIZE.md). Adding the odd startup time gives $T\equiv A\pmod2$. Since $n_{\rm halt}\equiv4\pmod6$, the potential identity $A\equiv F_{n_{\rm halt}+4}-n_{\rm halt}-7\pmod2$ proves that **the halt occurs on an even step**.
+
+
+## Lean verification of the row clock
+
+The theorem `Check295.Exact.first_halt_clock` in [Exact.lean](gtime/Exact.lean) states `FirstHalt exactTime` for
+
+$$
+ T = 53561 + \operatorname{elapsed}(F_{n+4}, \operatorname{seed}).
+$$
+
+The level $n$ is the exact [endpoint](gscore/Gate.lean). The functions [row and elapsed](gtime/Bill.lean) use the arithmetic queue alone. On a successful row `elapsed` charges the row and recurs with one less unit of fuel. On a gate it charges that last row. At fuel zero it still inspects and charges the current row once. Every successful row emits at least one item. The [terminal ledger](../../proof295/score/Ledger295.lean) proves
+$F_{n+4}=8+A+L+|E|$, with $E$ the list of all items emitted before the gate. This fuel therefore suffices. The finite expression is too large to evaluate in full.
+
+[Prices.lean](gtime/Prices.lean) keeps an exact number of transitions alongside the lower bounds used in the group's sweep proofs. [Branches.lean](gtime/Branches.lean) assembles the charges of the S, Z, M1 and M2 branches. [time_port.py](time_port.py) takes the local Std proofs of [Streams](../../proof295/Streams295.lean), [Bounce](../../proof295/Bounce295.lean), [Last](../../proof295/Last295.lean), [Front](../../proof295/Front295.lean) and [Rows](../../proof295/Rows295.lean) as source. It writes four proof modules under `scratch/generated/gtime`, preserving the [source attribution](../../proof295/NOTICE) and [Apache 2.0 terms](../../proof295/LICENSE). The generated terms prove the exact durations of sweeps, turns and complete rows from the same path segments. [Time.lean](gtime/Time.lean) checks their composition from the 53,561-step seed through the last transition. The kernel checks all generated proofs, including the equality of their endpoints and the arithmetic costs. It reports only `propext`, `Classical.choice` and `Quot.sound` for the exact first-halt theorem.
+
+[Examples.lean](gtime/Examples.lean) separately checks duration, terminal flag and resulting number of ones for each of the 73 row fixtures by kernel reduction without axioms. Running `clock_check.py scratch/paths` also compares that whole file with its reconstruction from the C++ output. The tests exercise the formulas. The time theorem quantifies over arbitrary valid paths and uses the exact gate witness. Its scope excludes the matrix acceleration and the independent polynomial implementation in Python.
+
+Run these commands in `teams/G` with Lean 4.19.0 and Python 3.10 or newer.
+
+```sh
+python3 -B check_lean.py --plan clock
+python3 -B check_lean.py clock
+```
+
+Use `rows` in place of `clock` to check only the general row transfer and fixture tests with their dependencies. If the non-clock prerequisites have already been checked and compiled in the source tree, `python3 -B check_lean.py --timed-only clock` checks only this extension under `scratch/timed`. The default command rebuilds all required modules from source under `scratch/kernel`.

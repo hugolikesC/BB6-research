@@ -25,6 +25,7 @@ if [ "${1-}" != --lean-only ]; then
     python3 -B check_entropy.py
     python3 -B test_entropy.py
     python3 -B test_pairs.py
+    python3 -B test_returns.py
     python3 -B test_phases.py
     python3 -B test_raw.py
 fi

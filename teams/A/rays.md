@@ -4,6 +4,8 @@ Use the positive-pair system of [the obstruction](../../deciders/ternary/obstruc
 
 **Theorem.** In any block of $N\ge1$ consecutive points of any positive trajectory, the number of visits to a fixed safe semilinear set $S$ is $O_S(\sqrt N)$, uniformly over starts and block positions. This also holds for finite unions of translates of arbitrary additive submonoids of $\mathbb N^2$ if the union is safe. For a finite trajectory use only points up to the stop.
 
+A [separate six-visit argument](returns.md) improves the bound to $O_S(\sqrt{N/\ln(2+N)})$, with $O(N^{1/3})$ for a class of directions. It uses the return determinant estimate below.
+
 Here is an independent derivation. The modular part gives an exact distribution in a full period. The ray bound quantifies the bounded-gap obstruction without a finite transition graph.
 
 ## Modular lifting as a balanced period

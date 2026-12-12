@@ -47,4 +47,4 @@ For a direct semilinear proof, each linear component with two independent nonneg
 
 ## Formal sublemma
 
-[Modular.lean](Modular.lean) proves the residue-completeness step in Lean 4.19.0 using Std, even for a general base in place of 2. In the formal version the induction first reaches the desired congruence modulo L itself, which also suffices. For signed coordinates at a prefix exit take nonnegative representatives modulo M before applying the theorem. The geometric and semialgebraic parts above are written proofs.
+[Modular.lean](Modular.lean) proves the residue-completeness step in Lean 4.19.0 using Std, even for a general base in place of 2. In the formal version the induction first reaches the desired congruence modulo L itself, which also suffices. For signed coordinates at a prefix exit take nonnegative representatives modulo M before applying the theorem. [Packing.lean](Packing.lean) additionally proves the cardinality contradiction in Part 2 from a list of distinct even numerators, a common odd denominator and the gain constraints. The geometric and semialgebraic parts above are written proofs.

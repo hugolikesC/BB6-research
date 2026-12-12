@@ -1,10 +1,13 @@
 # Independent arithmetic review for the candidate gate of line 135
 
 The machine is `1RB1LC_1LA1LD_1LD0LC_0LE0RD_1RA1LF_1RC---`.
-This review concerns [the conditional phase argument](../../proof295/variants/phase135/ANALYSIS.md).
-It does not evaluate the full 408,502,400-bit logarithm. The small
-computations below test the argument and the proposed final shift.
-By themselves they do not classify line 135.
+This review concerns [the phase argument](../../proof295/variants/phase135/ANALYSIS.md).
+Applying my independent terminal code to the
+[reported phase](../../proof295/variants/phase135/evaluation.log)
+forces a halt by the indicated test, allowing an earlier halt. The
+[second calculation](SECOND.md) describes a separate route to the
+large phase. The prefix and terminal checks on this page use only
+small integers compared with either full computation.
 
 ## Reproduce the checks
 
@@ -12,6 +15,7 @@ Use Python 3.9 or later with assertions enabled in this directory.
 
 ```sh
 python3 -B audit.py --compare
+python3 -B audit.py --compare 0x2dc1ebf412c4d52eecb891b4b248a6444
 python3 -B check_agm.py
 ```
 
@@ -214,7 +218,12 @@ phase must coalesce to a unique final pair, with all comparisons
 strictly outside the error tolerance. Twenty artificial inputs,
 including both sides of all eight interval endpoints at a displacement
 of five billionths, agreed with the updated phase prediction.
-A result for the actual phase requires its separate certificate.
+[The actual replay](actual.log) checks all 95 possible entering states
+at the reported phase. The minimum distance from a comparison cut
+exceeds 0.002068321771 after accounting for errors. The states
+coalesce with one test pending and signed gate distance less than
+−0.715201182556. Thus this particular phase forces a halt by the
+target test. The earlier tests may already have halted the machine.
 
 ## Audit of the large logarithm bounds
 
@@ -252,7 +261,7 @@ The quotient floor need not agree in general. The full verifier
 only requires a difference below two units, followed by a second
 floor after multiplication by \(E-4599\).
 
-I found no counterexample in these checks. They review the
-conditional method and test its arithmetic implementation at smaller
-sizes. They are separate from a full-size calculation and from
-kernel verification of the extra word-run branches.
+These checks support the mathematical reduction and the terminal
+comparison. [The local word-run verification](../../proof295/variants/Exceptional135.lean)
+and [the second integer computation](SECOND.md) have separate scopes.
+The entire proof has not been formalized.

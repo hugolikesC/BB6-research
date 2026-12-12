@@ -1,5 +1,8 @@
 // Exact test of translated families for line 32. Each primitive mixed
 // R,L necklace is tested once. No random sampling. See RAYS32.md.
+#ifdef NDEBUG
+#error compile with assertions enabled
+#endif
 #include <array>
 #include <numeric>
 #include <cstdio>
@@ -10,7 +13,7 @@
 using I=int64_t;
 struct Phase { I p,lo,hi; bool right; };
 struct System {
-  std::array<Phase,25> a;
+  std::array<Phase,25> a{};
   int h;
   I q;
   System(int len,I word):h(len){

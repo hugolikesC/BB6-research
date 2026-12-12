@@ -19,6 +19,7 @@ CHECKS = [
     ("check_packing.py", "packing-output.json"),
     ("check_asynchronous.py", "asynchronous-output.json"),
     ("check_bands.py", "bands-output.json"),
+    ("check_filters.py", "filters-output.json"),
 ]
 
 

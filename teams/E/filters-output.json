@@ -1,0 +1,23 @@
+{
+  "residue_graph": {
+    "losing_insertions": 672,
+    "closed_states_over_five_bases": 28
+  },
+  "loop_sets": {
+    "odd_sums": 32,
+    "stabilizer_indices": {
+      "1": 16,
+      "2": 16
+    }
+  },
+  "bounded_lookahead": {
+    "G": 4,
+    "word_lengths": {
+      "2": 23,
+      "3": 42,
+      "6": 52,
+      "10": 29
+    },
+    "simultaneous_word_tests": 3120
+  }
+}

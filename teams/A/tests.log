@@ -58,6 +58,12 @@ Independent matrix checks of arbitrary B targets and lower bounds: 5220
 Strict cone rays (3 valid samples + last invalid sample each): 725 maximum word length 4391
 Scaled inverse products, all nonempty words through length 12: 8190
 Live steps, switches and same-ray returns: 52830 30730 1234
+Inverse products and mod 3, mod 4 restrictions: 8192
+Candidate products, relation lookups, equalities, four-edge chains: 79836800 19520 15 6
+Independent checks of both signs of the drift: 648
+Synthetic lists for scale separation and error bounds: 900
+Actual maximal runs, adjacent transfers, most equal starts in sample: 13156 19107 3
+Strict branches shadowing an integral direction: 1216
 Pair comparisons including half turns and ties: 9409
 Rational box comparisons, boundary boxes, ties: 14406 8054 2976
 Irrational slope reductions and nested floors: 14580 36

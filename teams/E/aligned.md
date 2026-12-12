@@ -15,7 +15,55 @@ words occur among
 For \(n=2\) the third distinct block first occurs at block 7 counting
 from 1. For \(n=1\) there are only two possible bits.
 
-**Proof.** Suppose up to two length-\(n\) words suffice. Denote their
+**Shifted version.** For \(n\ge1\) and any integer \(t\ge0\)
+with \(x_{t+3n}\le 2^{2n}\), the five consecutive length-\(n\)
+blocks beginning at \(t\) include at least three different words.
+The [Lean proof](Aligned8.lean) checks this, the unshifted theorem
+and the two-bit residue calculation using only Std.
+
+### A direct proof by integer quotients
+
+Set \(N=2^n,\ M=3^n,\ X_j=x_{t+jn}\). The block at \(j\)
+is determined bijectively by \(X_j\bmod N\), by
+[the residue test](Seed8.lean). If \(X_j=X_i+Nu\), then
+\[
+                         X_{j+1}=X_{i+1}+Mu
+\]
+by taking the \(n\) equal parity steps. For \(i<j\le3\), any
+such \(u\) has \(0<u<N\) by \(X_3\le N^2\) and strict growth.
+Thus the two successors must have different residues, since
+\(N\) is coprime to \(M\).
+
+The first two residues differ. Indeed \(H^2(x)-1\ge2(x-1)\)
+for all \(x\ge1\), giving \(N(X_1-1)+1\le X_3\le N^2\)
+and hence \(X_0<X_1\le N\). Denote these two residues by \(A,B\).
+Suppose the five residues use only \(A,B\). The third repeats
+some \(X_i\), \(i\in\{0,1\}\), with the residue of \(X_{i+1}\)
+necessarily \(B\) in either case. The successor rule implies that
+the fourth residue is \(A\), then that the fifth is also \(A\).
+Write
+\[
+          X_2=X_i+Nu,\quad X_3=X_0+Nv .
+\]
+Here \(0<u<v<N\), by \(X_3>X_2,\ X_i\ge X_0\).
+Applying the exact rule to both equalities gives
+\[
+           M(v-u)=(X_4-X_3)+(X_{i+1}-X_1).
+\]
+Both terms on the right are divisible by \(N\). This contradicts
+\(0<v-u<N\), proving the shifted claim.
+
+At \(t=0\) the size condition holds for all \(n\ge13\) since
+\(8\cdot27^{13}\le32^{13}\) and \(x_{3n}\le8(3/2)^{3n}\).
+For \(3\le n<13\) the first three residues are distinct except
+at \(n=4\), where residues 0, 2, 3 in zero-based **block index**
+give three different values. At \(n=2\) the initial residues
+are \(0,2,0,2,2,2,1\). All these finite checks are in the
+same Lean file. \(\square\)
+
+### An independent polynomial proof for the unshifted statement
+
+Suppose up to two length-\(n\) words suffice. Denote their
 values under \(G\) by \(a,b\), repeating the word in case of just one.
 Let \(S(Z)=\sum_{j=0}^4 s_j Z^j\), where \(s_j\) is 0 or 1 according
 to which word occurs, \(U(Z)=(1-Z)S(Z)\), and \(z=q^n\). Put

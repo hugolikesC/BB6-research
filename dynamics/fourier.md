@@ -573,5 +573,101 @@ bound is still a power saving after division by its size. Thus
 the argument at the end of [the first projection note](horizon.md)
 gives the limiting survival fraction through \(\lfloor2.942m\rfloor\)
 in each such class. It is zero after a failed prescribed prefix,
-and otherwise \(1-((\sqrt5-1)/2)^{B_d+1}\). For growing prefixes
-the earlier [uniform 2.645 result](overlap.md) remains separate.
+and otherwise \(1-((\sqrt5-1)/2)^{B_d+1}\). The next section allows the
+prescribed prefix to grow.
+
+## 6. Uniformity under a prescribed initial parity word
+
+Fix \(\delta>0\). Prescribe any parity word of length \(r\), with
+\(0\le r\le (1-\delta)m\), and let \(k=m-r\). If the prescribed
+part has already failed there are no survivors. Otherwise, put
+\(v=B_r\). In the corresponding class of positive seeds at most
+\(X\), the proportion surviving through any integer horizon from
+\(m\) through \(m+\lfloor1.942k\rfloor+v\) inclusive is
+\[
+          1-\left((\sqrt5-1)/2\right)^{v+1}
+                  +O_\delta(2^{-10^{-7}k}).
+ \tag{18}
+\]
+The estimate is uniform in the class and in \(r\) over this range.
+
+Write the seeds as \(x_0+2^r j\) with \(1\le x_0\le2^r\), so \(j\)
+runs over a consecutive interval beginning at zero, of length
+between \(2^k-1\) and \(2^{k+1}\). At the start of the continuation
+the integer is \(H^r(x_0)+3^r j\). The first \(k\) continuation
+parities therefore have multiplicity at most two. In the preceding
+proof replace the seed size parameter \(m\) by \(k\) and count
+continuation digits from zero.
+
+The shifted signed projection in (13) now has an extra factor
+\(3^r\) on the seed-difference term. Its uniform version is proved in
+[Section 4 of the shifted-window proof](../teams/A/window.md).
+The first-seed residue for (14) and the seed-difference residue for
+Section 4.1 have coefficients \(2^i3^{-i-1-r}\bmod Q\). In (14)
+there is also a fixed translation from \(H^r(x_0)\), of no effect on
+the absolute Fourier factors. The following change to the frequency
+projection handles the new coefficients in both cases.
+
+With the modified \(z_i\) there is an integer \(j_0\) with
+\(0\le j_0<3^{r+1}\) such that \(3^{r+1}z_0=t/Q+j_0\).
+In place of (2) we have
+\[
+ 3^{N+1+r}u=t+j_0 Q+3^{r+1}2^R
+          \sum_{i=0}^{N-1}2^{N-1-i}3^i\delta_i .
+\]
+We prove injectivity from the retained digits alone. In the
+construction of Section 1 choose \(q\) large enough that the length
+\(l_0\) of an omitted initial interval \([0,l_0)\), or zero when
+there is none, is less than \(k/2\) for large \(k\). The first
+part contains a retained block, so this follows from \(N=O(k)\)
+with a bounded ratio here.
+
+When subtracting two paths, combine the initial omitted interval
+with the difference of the \(j_0\) terms. Its coordinate is
+\[
+ W=2^{R+N-l_0}
+       \big(2^{l_0}(j_0-j_0')+3^{r+1}U_0\big).
+\]
+Here \(U_0\) has the same bound as the other interval sums, with
+\(U_0=0\) if \(l_0=0\). After removing its displayed power of two,
+the remaining integer has absolute value \(O(3^{r+l_0})\).
+Every later interval coordinate \(V_i\) from Section 1 acquires a
+factor \(3^r\). Drop all zero coordinates. A fixed nonzero relation
+is impossible among the new coordinates other than \(T\). Indeed if
+its first coefficient is on \(W\), every later term is divisible by
+\(3^{r+l_0+\lceil\gamma k\rceil}\) by the intervening retained block.
+Apply this divisibility after removing the common power of two from
+the \(W\) term, which contradicts the size estimate for its remaining
+integer. If the first coefficient is later, the original proof applies.
+
+In case P replace \(T\) by the full sum at 3. The gain
+\(3^{-N-1-r}\) offsets the extra \(3^r\) allowed for \(W\).
+Other coordinates have the same product estimates as before.
+The coefficient of \(T\) is still forced to vanish in a fixed
+relation by divisibility by \(2^D\). In case J there must be a
+nonzero late interval coordinate, since otherwise \(T=-W\) is
+divisible by \(2^{N-l_0}>2^D\). At infinity replace the last
+surviving interval coordinate by the sum, again \(-T\). The 3-adic
+factor of this last coordinate gains \(3^{-r}\), offsetting the
+possible extra \(3^r\) for \(W\). In both cases the resulting product
+bounds are those of Section 1 up to absolute constant factors,
+counting \(l_0\) among the deleted lengths. The height bound is
+\(2^{O_\delta(k)}\) since \(r\le k/\delta\). The same contradiction
+from the Subspace Theorem thus applies uniformly. The weighted
+path estimate now needs no summation over a starting carry.
+
+This proves the exceptional bound for negative continuation credit,
+measured from zero, between continuation times \(k\) and
+\(k+\lfloor1.942k\rfloor\). At the latter checkpoint there are
+therefore still at least \(v\) credits counting the prescribed
+part, outside these exceptions. This pays for the additional \(v\)
+steps of (18). Finally the finite walk comparison in
+[Section 4 of the shifted-window proof](../teams/A/window.md)
+applies unchanged. Over the first \(\lfloor k/2\rfloor\) digits the
+probability of any event differs from its fair-bit probability by
+\(O(2^{-k/2})\) by residue counting. A first failure at a later
+continuation time \(j\le k\) requires fewer than \(j/3\) zeros and
+has probability \(O(2^{-j(1-H_2(1/3))})\), as in the fair walk.
+The same geometric tail bounds the fair walk beyond \(k\).
+Since \(H_2(1/3)<.92\), these errors are smaller than the error
+in (18). This proves the corollary.

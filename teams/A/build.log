@@ -40,5 +40,15 @@ f73a05679c87a3edd12c79ecd5e66b90fd3cb83d2ea6993298aeb1585e0669be Gaps.lean
 e9c982bc2bbe86ad2badf65490249b1f89bb0c01ede4415b193b087ad5c0173b Checkpoints.lean
 'GapReview.miss446' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GapReview.miss468' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checked 26 required axiom reports.
+e0021c855d875b990c849474e7fabe8d0228ed6201e8b8fcb4d66a038ccd209a Literal.lean
+'RawReview.Printed.trace' does not depend on any axioms
+'RawReview.Printed.line33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawReview.Printed.first33' depends on axioms: [propext, Quot.sound]
+'RawReview.Printed.line446' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawReview.Printed.line468' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawReview.Printed.outside446' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawReview.Printed.outside468' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawReview.Printed.noInvariant446' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawReview.Printed.noInvariant468' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 35 required axiom reports.
 Clean build passed

@@ -77,6 +77,15 @@ $$
 $$
 The [derivation and finite expression](review/twin295/magnitude.md) and the [two-start extension](review/family/README.md) give exact binary lengths of the binary lengths. For $\lambda(k)=1+\lfloor\log_2 k\rfloor$ and the exponents $e$ measured in the two linked JSON files, these are $e_{125}+30714$ and $e_{295}+4605$. Both scores are below the champion's. Indeed both $e$ have fewer than 4,000 decimal digits, so the scores are below $2^{2^{10^{4001}}}$.
 
+### Two exact clocks on the physical tape
+
+Let $n$ be the terminal reader level and use $F_0=0,F_1=1$. Write $Q_{295}$ for the queue after 53,561 moves and $Q_{125}$ for the four-entry queue after 182,882 moves. The [charge recursion](teams/G/gtime/Bill.lean) adds the transition cost of each successful queue row and includes the final halting branch. The ledger gives a finite upper bound on the number of rows, yielding
+$$
+T_{295}=53561+\operatorname{elapsed}(F_{n_{295}+4},Q_{295}),\qquad
+T_{125}=182882+\operatorname{elapsed}(F_{n_{125}+4},Q_{125}).
+$$
+Here the two $n$ values are different. Each is determined by its own checked reader. The [295 theorem](teams/G/gtime/Exact.lean) and [125 theorem](proof125/score/Clock125.lean) identify the first halt and [the joint 295 theorem](proof295/score/Clock295.lean) attaches the final population to the same event. These are finite symbolic expressions. Evaluating the recursions literally at full scale is infeasible. See [the clock derivation](teams/G/CLOCK.md) for the matrix acceleration and the generated Lean modules. Fresh source-only rebuilds of the extended results are being checked separately from the first-halt archives.
+
 ### A third halting start on line 135
 
 The [third start](proof295/variants/Link.lean) runs for more than $2^{2^{2^{1048576}}}$ transitions. The [longer prefix proof](proof295/variants/phase135/SUPER.md) excludes all dangerous equality strips on a finite range using integer bounds for two logarithmic distances. Its [certificate](proof295/variants/phase135/super_prefix.json) builds on the earlier $2^{2^{10^{251}}}$ bound. The [proof](proof295/variants/phase135/LARGE.md) checks the 12 early multiplier-seven events and bounds the number of marks already present at a specified queue checkpoint. The [integer replay](proof295/variants/phase135/large_prefix.py) uses no information from the later high-precision test. The halting proof uses an additional argument. At the gate generated at level 588,414,686, either the run has halted earlier or every possible incoming value considered below leads to a halt. This proves eventual halting without specifying the earliest gate.
@@ -108,6 +117,8 @@ For lines 446 and 468, the [reduction and obstruction](deciders/ternary/obstruct
 The four numbered contributions concern four distinct snapshot rows. The equivalent table for 295 is counted only once. Changing the write or direction of the last stop does not change halting or time.
 
 ## 6. Computational artifacts
+
+The [speedup index](speedups/README.md) links all implemented acceleration methods and includes a combined replay for the simulators and terminal arithmetic checks.
 
 The [reference simulator and ledger](frontier/README.md) record 10 million direct transitions on each of 515 rows. All were still running. Cross-referencing exact IDs gives 34 public outcome claims through [BusyCoq request 155](https://github.com/ccz181078/busycoq/pull/155) and leaves 481 without an indexed direct claim, including 125, 135, 295 and 400 before this work. The ledger preserves those external statuses and adds a separate local verdict. Of the 481 rows, 477 have neither kind of verdict in this ledger. External claims are not accepted by name alone.
 
@@ -156,7 +167,7 @@ python3 review/test_archive.py 125
 
 A [fresh Lean build](review/champion-total.log) verified all 15 modules, including exactResult, towerBounds, bitResidues, the alternative starts and absolutePosition. The exponent-size warnings on bitResidues are expected. The proof manipulates the symbolic power rather than expanding its digits. The printed dependencies are Lean's standard propositional extensionality, classical choice and quotient soundness.
 
-For line 295 the full [first-halt proof](proof295/Solved295.lean) takes no mathematical premises. The model, startup and conditional path were rebuilt in a [fresh 22-module run](review/rebuild295.log). The [writer](teams/G/writer/Certificate.lean) verifies 3,421 compressed producer rows. The [warm reader](proof295/warm/Reader295.lean) verifies the first 3,076 entries. The [comparison theorem](review/orbit295/Compare295.lean) and [196 linked replay sections](proof295/jumps/Full295.lean) verify the rest. The integrated theorem and the arithmetic witness have only the three standard dependencies in the [axiom log](review/Solved295.log). A clean replay including the numerical calculation and additional conclusions is in progress.
+For line 295 the full [first-halt proof](proof295/Solved295.lean) takes no mathematical premises. The model, startup and conditional path were rebuilt in a [fresh 22-module run](review/rebuild295.log). The [writer](teams/G/writer/Certificate.lean) verifies 3,421 compressed producer rows. The [warm reader](proof295/warm/Reader295.lean) verifies the first 3,076 entries. The [comparison theorem](review/orbit295/Compare295.lean) and [196 linked replay sections](proof295/jumps/Full295.lean) verify the rest. The integrated theorem and the arithmetic witness have only the three standard dependencies in the [axiom log](review/Solved295.log). The [clean archive replay](review/clean295.log) passed all 96 modules including the numerical calculation and the additional score and equivalence conclusions.
 
 For 400, the [rebuild](review/clean400.log) matched the table against the frozen list, extracted and compiled its three Lean sources in a clean directory, and checked the reported dependencies of both nonhalting theorems.
 
