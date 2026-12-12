@@ -1,0 +1,20 @@
+{
+  "125": {
+    "line": 125,
+    "time_mod_8": 3,
+    "terminal_moment_mod_2": 1,
+    "ordered_queries": 166,
+    "direct_post_anchor_reads": 578002,
+    "ordered_pairs_bit_length": 12921,
+    "cyclic_pairs_bit_length": 12922
+  },
+  "295": {
+    "line": 295,
+    "time_mod_8": 6,
+    "terminal_moment_mod_2": 1,
+    "ordered_queries": 125,
+    "direct_post_anchor_reads": 44313,
+    "ordered_pairs_bit_length": 828,
+    "cyclic_pairs_bit_length": 831
+  }
+}

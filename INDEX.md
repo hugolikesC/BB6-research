@@ -15,6 +15,7 @@ The linked subprojects include working notes and prospective results under revie
 | Counter dynamics | [Two counters](teams/B/RESULT.md), [shift and overflow](teams/D/RESULT.md), [arithmetic obstructions](deciders/ternary/obstruction.md) |
 | Long runs | [Late halter search](teams/C/RESULT.md), [timed sweeps](experiment/e1/README.md), [three more starts](bell136/basis.py), [cached simulation](tiles/README.md) |
 | Fibonacci queue | [First argument](teams/G/RESULT.md), [direct tape proof](proof295/RAW.md), [independent review](review/orbit295/README.md), [two starts](review/family/README.md) |
+| Clock and reader shortcuts | [Derivation and replays](review/jump/README.md), [time modulo eight](proof125/score/CLOCK8.md) |
 | Formal results | [295](proof295/Solved295.lean), [equivalent table](review/twin295/Final.lean), [125 first halt](proof125/Solved125.lean) |
 
 For a list entry, rely on the full 12-instruction string as well as its row number. Each renaming or reflection in the graph index retains the transformed initial state.

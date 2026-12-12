@@ -17,6 +17,8 @@ The main case study uses a queue of integers encoded in repeating tape words. On
 
 Numbers refer to one-based rows of the [29 November 2026 holdout list](sources/515.txt). See [source notes](frontier/README.md) for citations, pinned versions and the limits of this cross-reference. These are local results relative to those inputs. No claim of publication priority is intended.
 
+[Three low bits of two clocks](review/jump/README.md) can be checked without expanding either time. Line 125 ends in 011 and line 295 in 110 in base two. The residue evaluation uses an ordered product of small updates. The Lean proof of the new shortcut checks the reader on line 125.
+
 ## Accelerated simulator
 
 An [accelerated sweep calculation](review/strips/README.md) reached $2^{60}$ transitions on each of 88 distinct holdouts. [Replay the certificates](review/strips/check.py) with Python to verify the complete compressed tapes directly from their transition tables. These are finite runs.

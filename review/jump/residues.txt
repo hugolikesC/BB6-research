@@ -1,0 +1,23 @@
+PASS: all 15 polynomial branches, including the six M1 cases.
+Checked 6426 row actions against exact queue summaries.
+Checked direct events with zero, one and two pending tests [288, 192, 96]
+Ordered products agree with 2,880 direct orbit segments.
+Checked 98574 pairs, 10762 in synchronized windows and 81908 in high cycles.
+{
+  "line": 295,
+  "time_mod_8": 6,
+  "terminal_moment_mod_2": 1,
+  "ordered_queries": 125,
+  "direct_post_anchor_reads": 44313,
+  "ordered_pairs_bit_length": 828,
+  "cyclic_pairs_bit_length": 831
+}
+{
+  "line": 125,
+  "time_mod_8": 3,
+  "terminal_moment_mod_2": 1,
+  "ordered_queries": 166,
+  "direct_post_anchor_reads": 578002,
+  "ordered_pairs_bit_length": 12921,
+  "cyclic_pairs_bit_length": 12922
+}

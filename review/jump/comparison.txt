@@ -1,0 +1,2 @@
+295 PASS 196 leaves 6241 batches {'high': 1012, 'max_steps': 4, 'runs': 1118, 'single_pair': 765, 'even': 125, 'odd': 255} 0.145 CPU seconds
+125 PASS 1030 leaves 102195 batches {'high': 18297, 'max_steps': 4, 'runs': 18433, 'single_pair': 13646, 'odd': 4092, 'even': 166} 24.884 CPU seconds
