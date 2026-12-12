@@ -1,0 +1,8 @@
+Compiling Twin
+'Bell295.coupled' depends on axioms: [propext, Quot.sound]
+'Bell295.twin_iff' depends on axioms: [propext, Quot.sound]
+Compiling Claim
+'Bell295.two_from_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Final
+'Bell295.solved295' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bell295.both_halt' depends on axioms: [propext, Classical.choice, Quot.sound]

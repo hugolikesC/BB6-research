@@ -1,0 +1,53 @@
+{
+  "even_base_lifts": 1512,
+  "delayed_loss": {
+    "count": 103,
+    "shared_prefix": 65536,
+    "first_failure": 98248,
+    "seed_bit_length": 98248,
+    "seed_sha256_big_endian": "bc73255ef90e5ab44204e3c1767584c27c14a924ba5e3aec941339761408e40e"
+  },
+  "matrix_P_s_j_m": [
+    [
+      4,
+      2,
+      0,
+      4
+    ],
+    [
+      6,
+      2,
+      0,
+      4
+    ],
+    [
+      2,
+      3,
+      0,
+      5
+    ],
+    [
+      2,
+      7,
+      1,
+      12
+    ],
+    [
+      2,
+      2,
+      0,
+      2
+    ],
+    [
+      2,
+      2,
+      0,
+      4
+    ]
+  ],
+  "pumped_words_and_identities": [
+    125,
+    1375
+  ],
+  "prefix_bounds": 120
+}

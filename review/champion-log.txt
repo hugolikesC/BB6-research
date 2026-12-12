@@ -1,0 +1,9 @@
+Exact table match 1RB1RA_1RC1RZ_1LD0RF_1RA0LE_0LD1RC_1RA0RE
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Checking ChampionCore
+Checking ChampionCounters
+Checking ChampionMacros
+Checking ChampionStages
+Checking Champion
+'Champion.exactResult' depends on axioms: [propext, Classical.choice, Quot.sound]
+

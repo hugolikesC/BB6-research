@@ -1,0 +1,13 @@
+#!/usr/bin/env python3
+"""Share one kernel-checking slot across the local proof builds."""
+from pathlib import Path
+import sys,os,fcntl,shutil
+root=Path(__file__).resolve().parent
+(root/'.tools').mkdir(exist_ok=True)
+binary=os.environ.get('LEAN_BINARY') or shutil.which('lean') or str(root/'.tools'/'lean-4.19.0-darwin_aarch64'/'bin'/'lean')
+fd=os.open(root/'.tools'/'lean-serial.lock',os.O_CREAT|os.O_WRONLY,0o600)
+fcntl.flock(fd,fcntl.LOCK_EX)
+os.set_inheritable(fd,True)
+try: os.nice(10)
+except OSError: pass
+os.execv(binary,[binary,'-j1',*sys.argv[1:]])

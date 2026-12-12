@@ -1,0 +1,10 @@
+.tools/
+__pycache__/
+*.olean
+*.dSYM/
+*.tmp
+*.pyc
+*.ilean
+*.o
+.lake/
+.DS_Store

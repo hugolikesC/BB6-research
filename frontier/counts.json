@@ -1,0 +1,49 @@
+{
+  "snapshot": 515,
+  "direct_claims": {
+    "no direct verdict indexed": 485,
+    "external halt claim": 10,
+    "external nonhalt claim": 20
+  },
+  "dm_verdict": 4,
+  "dm_reduction": 463,
+  "busycoq_source_matches": 188,
+  "pull_request_mentions": 56,
+  "tracker_families": {
+    "Chaotic Bell Class 2": 6,
+    "Chaotic 1dCA-like in bouncer": 13,
+    "Unknown": 58,
+    "Spaghetti": 16,
+    "Chaotic Fractal Type 1": 4,
+    "Shift-overflow counter": 76,
+    "Chaotic Bell Class 3": 20,
+    "Bell-like": 66,
+    "Skelet 1-like Class 1": 82,
+    "Structural counter + chaotic edge": 11,
+    "Shift-overflow bouncer counter": 22,
+    "Chaotic 1dCA-like in bell": 9,
+    "Translated Counter": 3,
+    "Quadratic Mess": 39,
+    "Cubic Mess": 44,
+    "Shift-overflow structural counter": 8,
+    "Bouncer + Chaotic Edge": 8,
+    "Monotone list": 6,
+    "Chaotic Ack-like Bell": 6,
+    "Chaotic Bell Class 1": 8,
+    "Counter Class 3": 1,
+    "Bell eats counter": 3,
+    "Skelet 1-like Class 2": 2,
+    "Counter Class 2": 3,
+    "Sync bouncer counter": 1
+  },
+  "two_stops": [
+    354,
+    478
+  ],
+  "local_verdicts": {
+    "unresolved here": 513,
+    "halts, computer-assisted proof": 1,
+    "halts, kernel-checked first halt": 1
+  },
+  "without_external_or_local_verdict": 483
+}

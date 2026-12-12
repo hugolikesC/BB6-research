@@ -1,0 +1,21 @@
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Checking Machine.lean
+Checking Pair.lean
+Checking Sweeps.lean
+Checking Line446.lean
+Checking Line468.lean
+'Ternary.Line446.line446' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ternary.Line468.line468' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Vertical.lean
+'Ternary.Vertical.vertical_halts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Quadrant.lean
+'Ternary.Grid.dependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Narrow.lean
+Checking Invariant.lean
+'Ternary.no_semilinear_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ternary.no_local_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+raw replays 944
+counter samples 25600
+halting ray instances 1000
+{"start": [1, 9], "updates": 100000, "A": 50036, "B": 49964, "m_bits": 30687, "n_bits": 30689, "m_mod_1000000007": 945978663, "n_mod_1000000007": 143612614, "branch_sha256": "eba4de796b8f0d01d1783796856ebe2e843dc580d833b7ccaa628d2fa270dc8d"}
+{"start": [4, 2], "updates": 100000, "A": 49988, "B": 50012, "m_bits": 30591, "n_bits": 30591, "m_mod_1000000007": 480453824, "n_mod_1000000007": 9769280, "branch_sha256": "d6ba881063849d7d71acf7c6e75d86cbe5ac8ad9814007bfc24a6db0b72781ee"}

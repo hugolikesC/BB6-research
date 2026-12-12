@@ -1,0 +1,5924 @@
+{
+ "deepmind": "9d864aa4dff943bd9f1265c2a1aae7835745a6d8",
+ "busycoq": "b1156eacb98f0459a08bc48fb7f4505cd5a46afb",
+ "inputs": {
+  "515.txt": "7f61ecb4e75fc8f5a9daf2047dbf10c3c5cf1b9226fecf5cec9d4f4659728dca",
+  "tracker.csv": "fc025a7fe96f1e36376c76216439511c621ca871b8f7e9f07d782f75e7577195",
+  "cryptids.json": "28f394cc82e66e9ea05b22ed62b187e5498e9ddbfe75370a284cdc06969a2807",
+  "busycoq.json": "869521cb9ccf60e8551c974605b35f13eb64b2939ef155cd73fdea99512fcb39",
+  "pulls1.json": "104274434a3d8de1771672fd4a9b67e45ccc3387830816c8a5c3e2db5f0b405f",
+  "pulls2.json": "e02f62110d49f848f1cffc26eba1fd8eb2d6d612536005c0d593c2a59ed15ce5"
+ },
+ "evidence": {
+  "1RB1RF_1LC1LB_1RD1LD_1RE0RA_---0LB_0LF0RC": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB1RF_1LC1LB_1RD1LD_1RE0RA_HHH0LB_0LF0RC.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic Bell Class 2",
+   "prior_numbers": []
+  },
+  "1RB1LB_1LC0RD_0LE1LA_0RF1RA_1LE0LA_---0RB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1LB_1LC0RD_0LE1LA_0RF1RA_1LE0LA_HHH0RB.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic 1dCA-like in bouncer",
+   "prior_numbers": []
+  },
+  "1RB1LD_0LC0RA_1RA1LC_1RE0LC_---1RF_0RD0RB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1LD_0LC0RA_1RA1LC_1RE0LC_HHH1RF_0RD0RB.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": []
+  },
+  "1RB0RE_1RC0RE_1LD1RB_1LA0LA_1RF0LC_---0RC": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0RE_1RC0RE_1LD1RB_1LA0LA_1RF0LC_HHH0RC.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Spaghetti",
+   "prior_numbers": []
+  },
+  "1RB1LE_0RC1RC_0RD0RB_1RE0RF_1LA0LE_---1RB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1LE_0RC1RC_0RD0RB_1RE0RF_1LA0LE_HHH1RB.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic Fractal Type 1",
+   "prior_numbers": []
+  },
+  "1RB0LE_1LC0RE_0RA0LD_1LA1LF_0LC0RE_0LA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0LE_1LC0RE_0RA0LD_1LA1LF_0LC0RE_0LAHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0LD_0RC---_1LD0RF_0LE0RA_0RA1LF_0LA1LB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OdometerReduction/M_1RB0LD_0RCHHH_1LD0RF_0LE0RA_0RA1LF_0LA1LB.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB---_0RC1RD_1LD1LF_1LE0RB_1RF1LD_1LA0LC": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RBHHH_0RC1RD_1LD1LF_1LE0RB_1RF1LD_1LA0LC.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic 1dCA-like in bouncer",
+   "prior_numbers": []
+  },
+  "1RB0LE_1RC0LB_1RD1RF_1RE0RB_1LA0RD_0RE---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0LE_1RC0LB_1RD1RF_1RE0RB_1LA0RD_0REHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Chaotic Bell Class 3",
+   "prior_numbers": []
+  },
+  "1RB1LF_1LC1RD_1RA1LA_0RA0RE_0RC---_1RF0LC": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1LF_1LC1RD_1RA1LA_0RA0RE_0RCHHH_1RF0LC.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB0LB_1RC0LA_1RD---_0RE1LD_1LF0RF_1LA1RB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LB_1RC0LA_1RDHHH_0RE1LD_1LF0RF_1LA1RB.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB0LA_0RC---_1RD0LE_0LC0RE_1RF0RB_1LA1RD": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LA_0RCHHH_1RD0LE_0LC0RE_1RF0RB_1LA1RD.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0RC_1LC1RE_0LE0LD_1LC0LB_0RA0RF_1RA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0RC_1LC1RE_0LE0LD_1LC0LB_0RA0RF_1RAHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_Misc.v"
+   ],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0RE_0RC0RF_1LD1RA_1RE0LD_0LB1RC_1LE---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/WordRunReduction/M_1RB0RE_0RC0RF_1LD1RA_1RE0LD_0LB1RC_1LEHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0LE_1RC1RF_1RD0RA_1LE0RC_1LC0LD_0RD---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0LE_1RC1RF_1RD0RA_1LE0RC_1LC0LD_0RDHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic Bell Class 3",
+   "prior_numbers": []
+  },
+  "1RB1RE_1LC1RE_---1LD_1LE0LB_0RF0LD_1RD1RA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1RE_1LC1RE_HHH1LD_1LE0LB_0RF0LD_1RD1RA.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB1LE_1LC0LF_1LA1RD_1LB0RD_0LC0LA_---1RA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OneSidedWordStackReduction/M_1RB1LE_1LC0LF_1LA1RD_1LB0RD_0LC0LA_HHH1RA.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB1LD_1LC---_1RE0LD_1LC1LD_1RF0RE_1RA0RC": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1LD_1LCHHH_1RE0LD_1LC1LD_1RF0RE_1RA0RC.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_Misc.v"
+   ],
+   "label": "",
+   "description": "Structural counter + chaotic edge",
+   "prior_numbers": []
+  },
+  "1RB0LD_1RC0RF_1LA1RF_0LA0RE_1LD---_0RA0RD": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LD_1RC0RF_1LA1RF_0LA0RE_1LDHHH_0RA0RD.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB1LD_1RC0LE_1LA1RE_0LF1LA_1RB0RB_---0LB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1LD_1RC0LE_1LA1RE_0LF1LA_1RB0RB_HHH0LB.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "CRYPTID",
+   "description": "Shift-overflow bouncer counter",
+   "prior_numbers": []
+  },
+  "1RB1RA_1LC0RF_1LD1LC_1LE0LB_0LF---_1RA1RB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1RA_1LC0RF_1LD1LC_1LE0LB_0LFHHH_1RA1RB.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic 1dCA-like in bell",
+   "prior_numbers": []
+  },
+  "1RB0LA_1RC---_0LD1RD_0RA0RE_0RF1RC_1LF0LA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LA_1RCHHH_0LD1RD_0RA0RE_0RF1RC_1LF0LA.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Translated Counter",
+   "prior_numbers": []
+  },
+  "1RB1RE_0RC---_1RD0RD_1LE0LF_1RA0LD_1LC1RB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1RE_0RCHHH_1RD0RD_1LE0LF_1RA0LD_1LC1RB.lean"
+   ],
+   "pr": [
+    [
+     127,
+     "other",
+     "open",
+     "46f4db0e89f28a01d29da1ebe58d9867f01a4fd9"
+    ]
+   ],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Quadratic Mess",
+   "prior_numbers": []
+  },
+  "1RB1LC_1LC1RD_1LA0LB_0RB1RE_1RF0RA_---0RC": {
+   "roots": [],
+   "pr": [
+    [
+     120,
+     "halt",
+     "open",
+     "3caa63b37ad3b1dd512b737501b257c23acfb663"
+    ]
+   ],
+   "rocq": [
+    "verify/CubicCap.v"
+   ],
+   "label": "",
+   "description": "Cubic Mess",
+   "prior_numbers": []
+  },
+  "1RB0RD_0LC1LD_1RA1LA_1RE1LB_---0RF_1RA1RF": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0RD_0LC1LD_1RA1LA_1RE1LB_HHH0RF_1RA1RF.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Spaghetti",
+   "prior_numbers": []
+  },
+  "1RB1RE_1LC1RC_0RF1LD_1LE0LB_1LB0RA_---1RA": {
+   "roots": [],
+   "pr": [
+    [
+     125,
+     "nonhalt",
+     "merged",
+     "5b9a06bafb96358d61157f2b4937ad6e3462c78b"
+    ]
+   ],
+   "rocq": [
+    "verify/M_1RB1RE_1LC1RC_0RF1LD_1LE0LB_1LB0RA_HHH1RA.v"
+   ],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": [
+    "1.15e13"
+   ]
+  },
+  "1RB1RA_1LC1LE_1RA1LD_0LB0LC_1LF0RE_1LB---": {
+   "roots": [],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB1LF_1LC1RB_1LF1LD_1LE0RD_1LB---_1LA0LA": {
+   "roots": [],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Shift-overflow structural counter",
+   "prior_numbers": []
+  },
+  "1RB0LC_0RC0RF_1RD0RE_1LE0RA_0LA0LE_0RC---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LC_0RC0RF_1RD0RE_1LE0RA_0LA0LE_0RCHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB0LF_1LC0RB_0LD1LA_0RA1LE_0LA0RA_1LA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0LF_1LC0RB_0LD1LA_0RA1LE_0LA0RA_1LAHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic Fractal Type 1",
+   "prior_numbers": []
+  },
+  "1RB0LE_1LC0RE_0RA0LD_1LA1LF_0LC0RE_0LC---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0LE_1LC0RE_0RA0LD_1LA1LF_0LC0RE_0LCHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0LE_1LC1RA_1RA1LD_0LC0LA_0RE1RF_0RC---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB0LE_1LC1RA_1RA1LD_0LC0LA_0RE1RF_0RCHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/CubicCap.v",
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Cubic Mess",
+   "prior_numbers": []
+  },
+  "1RB1RA_0LC1LE_1LD1LC_1LA0LB_1LF1RE_---0RA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB1RA_0LC1LE_1LD1LC_1LA0LB_1LF1RE_HHH0RA.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/AntiHydra.v"
+   ],
+   "label": "CRYPTID",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB0RF_1LC0RA_1LD1LB_0LE---_1LA0LA_1RE1LD": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RF_1LC0RA_1LD1LB_0LEHHH_1LA0LA_1RE1LD.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Quadratic Mess",
+   "prior_numbers": []
+  },
+  "1RB0LA_0RC1RD_0LD1RE_1LA0RF_0RD0LD_1RD---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0LA_0RC1RD_0LD1RE_1LA0RF_0RD0LD_1RDHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Chaotic Fractal Type 1",
+   "prior_numbers": []
+  },
+  "1RB0LE_1RC1RA_1RD0RF_1RE0RA_1LA1LD_1RA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LE_1RC1RA_1RD0RF_1RE0RA_1LA1LD_1RAHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": []
+  },
+  "1RB---_1LC0RF_1RF0LD_0LE1LC_0RC0LC_1RB0RA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RBHHH_1LC0RF_1RF0LD_0LE1LC_0RC0LC_1RB0RA.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v",
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": []
+  },
+  "1RB1LD_1LC0RD_0LA0RB_0LE1LF_1RF0LC_0RB---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1LD_1LC0RD_0LA0RB_0LE1LF_1RF0LC_0RBHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB1RF_1LC0LA_---0LD_1LE1RB_0RA0LB_1RE0RE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1RF_1LC0LA_HHH0LD_1LE1RB_0RA0LB_1RE0RE.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Quadratic Mess",
+   "prior_numbers": []
+  },
+  "1RB0LF_1RC1RB_1LD0RA_1LA0LE_0LC1LC_1LE---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LF_1RC1RB_1LD0RA_1LA0LE_0LC1LC_1LEHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": []
+  },
+  "1RB1LD_1RC1RE_1LA0RA_1RC0LB_0LA1RF_---1RB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1LD_1RC1RE_1LA0RA_1RC0LB_0LA1RF_HHH1RB.lean"
+   ],
+   "pr": [
+    [
+     150,
+     "nonhalt",
+     "open",
+     "da6e9c7a6c5961e50ca4f5365a5050f965122a61"
+    ]
+   ],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB0LD_0RC1RB_0RD0RA_1LE0RD_1LF---_0LA1LA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB0LD_0RC1RB_0RD0RA_1LE0RD_1LFHHH_0LA1LA.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Cubic Mess",
+   "prior_numbers": []
+  },
+  "1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_1RA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/TransducerReduction/M_1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_1RAHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB0LB_1RC1LC_1LD1RE_---0LA_1RE0RF_1RA0LF": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0LB_1RC1LC_1LD1RE_HHH0LA_1RE0RF_1RA0LF.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": []
+  },
+  "1RB0LC_0LC1RF_1LE1RD_0RC1RC_0LA1LA_---1RA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB0LC_0LC1RF_1LE1RD_0RC1RC_0LA1LA_HHH1RA.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Quadratic Mess",
+   "prior_numbers": []
+  },
+  "1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA0RF_1RC---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA0RF_1RCHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB1LE_1RC0RB_1RD1LF_1LA0LC_1LD0LA_---0RE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/WordRunReduction/M_1RB1LE_1RC0RB_1RD1LF_1LA0LC_1LD0LA_HHH0RE.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0LC_1RC0RA_1LA0LD_1LE0RB_1RD1LF_0LA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0LC_1RC0RA_1LA0LD_1LE0RB_1RD1LF_0LAHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic Bell Class 3",
+   "prior_numbers": []
+  },
+  "1RB---_0RC0LD_1LB1RC_0LE0LF_1RD1LE_1RF1RA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RBHHH_0RC0LD_1LB1RC_0LE0LF_1RD1LE_1RF1RA.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Cubic Mess",
+   "prior_numbers": []
+  },
+  "1RB1RC_1LC1LE_1RD0RA_1LB0RA_0LD1LF_1LD---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1RC_1LC1LE_1RD0RA_1LB0RA_0LD1LF_1LDHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB---_0RC0RE_1RD1RF_1LE0LB_1RC0LD_1RC1RA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RBHHH_0RC0RE_1RD1RF_1LE0LB_1RC0LD_1RC1RA.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "CRYPTID",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB0LD_1RC0RB_1LA0RD_1LA0RE_1RF---_0LC0LF": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OdometerReduction/M_1RB0LD_1RC0RB_1LA0RD_1LA0RE_1RFHHH_0LC0LF.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0RE_0RC1RE_1RD1LE_0LE---_1RA1LF_1RF0LC": {
+   "roots": [],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB0LD_1RC0RF_0LD0LE_1RF1LC_0LB1LE_0RA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LD_1RC0RF_0LD0LE_1RF1LC_0LB1LE_0RAHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB0LD_1RC0RB_1RD1RF_1LE0LD_1RB1LA_---0RE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LD_1RC0RB_1RD1RF_1LE0LD_1RB1LA_HHH0RE.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": []
+  },
+  "1RB1RD_1RC1LD_0LA1RA_1LE0RC_---1LF_0LA0LB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OneSidedWordStackReduction/M_1RB1RD_1RC1LD_0LA1RA_1LE0RC_HHH1LF_0LA0LB.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA0RF_0RD---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA0RF_0RDHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB1LD_1RC1RE_1LA0RA_1RC0LB_0LA1RF_---1RD": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1LD_1RC1RE_1LA0RA_1RC0LB_0LA1RF_HHH1RD.lean"
+   ],
+   "pr": [
+    [
+     146,
+     "nonhalt",
+     "open",
+     "962556a23943556e2862918d456cd0c8d4b2887d"
+    ]
+   ],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB---_0RC0LA_1LD0RB_1LE0RF_1LF1LC_1LB0LD": {
+   "roots": [],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Shift-overflow bouncer counter",
+   "prior_numbers": []
+  },
+  "1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA0RF_0LC---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA0RF_0LCHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB0LC_1LC0RD_1LF1LA_1LB1RE_1RB1LE_---0LE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB0LC_1LC0RD_1LF1LA_1LB1RE_1RB1LE_HHH0LE.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "CRYPTID",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB1RE_1LC1RD_1LA1LC_0RA0RB_1RF0LE_1RA---": {
+   "roots": [],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB---_1LC0RB_0LD0LC_1RE1RB_1RD1LF_1LA0LE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RBHHH_1LC0RB_0LD0LC_1RE1RB_1RD1LF_1LA0LE.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB0LD_1RC1RB_1RD0RA_0LE1LF_---1LA_1LA0LC": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OneSidedWordStackReduction/M_1RB0LD_1RC1RB_1RD0RA_0LE1LF_HHH1LA_1LA0LC.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": []
+  },
+  "1RB---_0RC0RF_0RD0RA_1RE0LB_1LF0LE_1RC0LE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RBHHH_0RC0RF_0RD0RA_1RE0LB_1LF0LE_1RC0LE.lean"
+   ],
+   "pr": [
+    [
+     142,
+     "equivalence",
+     "closed",
+     "62aff3e053f75cd79729b3d95c10b167d5ebfafb"
+    ]
+   ],
+   "rocq": [
+    "verify/Eqv_F11ShieldShort.v",
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": []
+  },
+  "1RB---_0LC0LB_1RF0LD_1RE0RB_1LB0RC_0RD1RA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RBHHH_0LC0LB_1RF0LD_1RE0RB_1LB0RC_0RD1RA.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB0LA_0RC1RF_0LD1RE_1LA0RB_0RD---_1RA1RD": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LA_0RC1RF_0LD1RE_1LA0RB_0RDHHH_1RA1RD.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0RC_1RC1RA_1LD0RA_0LE1RA_---1LF_1RB0LF": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RC_1RC1RA_1LD0RA_0LE1RA_HHH1LF_1RB0LF.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Bouncer + Chaotic Edge",
+   "prior_numbers": []
+  },
+  "1RB1LF_1RC1RF_0LD1RE_---1LC_0RB1RE_1LA0LE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB1LF_1RC1RF_0LD1RE_HHH1LC_0RB1RE_1LA0LE.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Cubic Mess",
+   "prior_numbers": []
+  },
+  "1RB---_1LC0RF_0RA0LD_1LE1LA_1RF0LF_0LC0RA": {
+   "roots": [],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB1RF_1RC0RA_1LD1RB_1LE0LD_0RA0LB_0RB---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1RF_1RC0RA_1LD1RB_1LE0LD_0RA0LB_0RBHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB1LE_1LC1RC_1LA1RD_1LD0RB_0LC0LF_0LB---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1LE_1LC1RC_1LA1RD_1LD0RB_0LC0LF_0LBHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB0LE_1RC0LD_1RD1RA_1RE0RB_0LA0RF_1LE---": {
+   "roots": [],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Shift-overflow bouncer counter",
+   "prior_numbers": []
+  },
+  "1RB1RA_1RC0RE_0RD1LE_0LE---_1LF0LC_0RA1LC": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1RA_1RC0RE_0RD1LE_0LEHHH_1LF0LC_0RA1LC.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": []
+  },
+  "1RB1RA_0RC1RC_1LD0LF_0LE1LE_1RA0LB_---0LC": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB1RA_0RC1RC_1LD0LF_0LE1LE_1RA0LB_HHH0LC.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_Misc.v"
+   ],
+   "label": "CRYPTID",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB---_0RC0LA_1LD0RB_1LE1LD_1LF0LC_1LB1RE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RBHHH_0RC0LA_1LD0RB_1LE1LD_1LF0LC_1LB1RE.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Chaotic 1dCA-like in bouncer",
+   "prior_numbers": []
+  },
+  "1RB0LB_1LC1RE_1LA1LD_0RB1LF_1LA0RC_---1LC": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0LB_1LC1RE_1LA1LD_0RB1LF_1LA0RC_HHH1LC.lean"
+   ],
+   "pr": [
+    [
+     151,
+     "nonhalt",
+     "open",
+     "47b5ce1f13d02d02027f9d5f3ccfd3564c04c0fb"
+    ]
+   ],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB0RB_1RC0LE_1LD1LA_---0LC_1RF1LE_1RA0RA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0RB_1RC0LE_1LD1LA_HHH0LC_1RF1LE_1RA0RA.lean"
+   ],
+   "pr": [
+    [
+     128,
+     "equivalence",
+     "closed",
+     "8257fd99d372fe809fff7948480294d283c3b9ef"
+    ]
+   ],
+   "rocq": [
+    "verify/Eqv_DoublingShort.v"
+   ],
+   "label": "",
+   "description": "Cubic Mess",
+   "prior_numbers": [
+    "1e16.34815"
+   ]
+  },
+  "1RB1LE_1LB1LC_1RD0LE_---0RB_1RF1LA_0RA0RD": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB1LE_1LB1LC_1RD0LE_HHH0RB_1RF1LA_0RA0RD.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Quadratic Mess",
+   "prior_numbers": [
+    "10^190"
+   ]
+  },
+  "1RB0RD_1LC1RE_0LD1LC_1RA0LA_1RF0RC_---1RA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RD_1LC1RE_0LD1LC_1RA0LA_1RF0RC_HHH1RA.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0LA_0RC---_0RD0RF_1LD0LE_0LA1LE_1RA0RE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LA_0RCHHH_0RD0RF_1LD0LE_0LA1LE_1RA0RE.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Cubic Mess",
+   "prior_numbers": []
+  },
+  "1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_0LC---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_0LCHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB1RA_1LC0RA_1LD0LC_0LE0LB_1LF1RF_1LA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1RA_1LC0RA_1LD0LC_0LE0LB_1LF1RF_1LAHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Structural counter + chaotic edge",
+   "prior_numbers": []
+  },
+  "1RB0RB_1RC1RA_0LD1LC_0RA1LE_1LF0LC_---1LA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/WordRunReduction/M_1RB0RB_1RC1RA_0LD1LC_0RA1LE_1LF0LC_HHH1LA.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow bouncer counter",
+   "prior_numbers": []
+  },
+  "1RB0LC_0RC0RF_1RD0RE_1LE0RA_0LA0LE_1LD---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/TransducerReduction/M_1RB0LC_0RC0RF_1RD0RE_1LE0RA_0LA0LE_1LDHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB1RF_1LC1LF_---1LD_1LE0RA_1RE1LB_1RD0LD": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OdometerReduction/M_1RB1RF_1LC1LF_HHH1LD_1LE0RA_1RE1LB_1RD0LD.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Quadratic Mess",
+   "prior_numbers": []
+  },
+  "1RB0RA_1LC0RC_1LF0RD_1RA1LE_0LC---_1LD0LA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RA_1LC0RC_1LF0RD_1RA1LE_0LCHHH_1LD0LA.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Structural counter + chaotic edge",
+   "prior_numbers": []
+  },
+  "1RB---_1RC1LE_0RD0RF_0RE0LA_1LF0LB_1LA1LD": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RBHHH_1RC1LE_0RD0RF_0RE0LA_1LF0LB_1LA1LD.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Quadratic Mess",
+   "prior_numbers": [
+    "1e2848"
+   ]
+  },
+  "1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_0RB---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_0RBHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB1LD_1LC0RE_1LA0LD_0LB0LE_0RB0LF_1RE---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1LD_1LC0RE_1LA0LD_0LB0LE_0RB0LF_1REHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB1RF_1LC0RD_1RE0LD_0RE0LF_0LB0RA_0LC---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OdometerReduction/M_1RB1RF_1LC0RD_1RE0LD_0RE0LF_0LB0RA_0LCHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB1RF_1LC0RE_1LE1LD_1RE0LC_1RA1RA_1RD---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1RF_1LC0RE_1LE1LD_1RE0LC_1RA1RA_1RDHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB1RA_1LC0LF_1RA1LD_1LB1LE_1LC0LC_---0RA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OneSidedWordStackReduction/M_1RB1RA_1LC0LF_1RA1LD_1LB1LE_1LC0LC_HHH0RA.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Spaghetti",
+   "prior_numbers": []
+  },
+  "1RB0LB_0RC0LD_1LD1RE_0LA0RF_1RB0RD_0RB---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OdometerReduction/M_1RB0LB_0RC0LD_1LD1RE_0LA0RF_1RB0RD_0RBHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0RA_1RC0RF_0RD1LE_0LE---_1LF1LE_1RA0LC": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RA_1RC0RF_0RD1LE_0LEHHH_1LF1LE_1RA0LC.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Structural counter + chaotic edge",
+   "prior_numbers": []
+  },
+  "1RB1LD_1RC0RA_1LA1RE_0LA0LB_0RB1RF_---1RD": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB1LD_1RC0RA_1LA1RE_0LA0LB_0RB1RF_HHH1RD.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Quadratic Mess",
+   "prior_numbers": []
+  },
+  "1RB0RA_0RC0LE_0LD1RA_1LB0RF_0LD1LC_1RD---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RA_0RC0LE_0LD1RA_1LB0RF_0LD1LC_1RDHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": []
+  },
+  "1RB---_0RC0LF_1LD0RE_1RC0LB_1RD1RA_1LB0LC": {
+   "roots": [],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Monotone list",
+   "prior_numbers": []
+  },
+  "1RB0RF_1RC0RA_1LD1RB_1LE0LD_1LB0LB_0RB---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OdometerReduction/M_1RB0RF_1RC0RA_1LD1RB_1LE0LD_1LB0LB_0RBHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0RA_1LC0RA_0LD0LC_1RD1RE_1LF0LE_---0LB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RA_1LC0RA_0LD0LC_1RD1RE_1LF0LE_HHH0LB.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": []
+  },
+  "1RB---_1LC0RF_1LD0LC_0RE0LF_0RD1LA_1RB0LE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RBHHH_1LC0RF_1LD0LC_0RE0LF_0RD1LA_1RB0LE.lean"
+   ],
+   "pr": [
+    [
+     77,
+     "equivalence",
+     "merged",
+     "7e615fbe1d20a2424bbcdbca84dbafbb17929841"
+    ]
+   ],
+   "rocq": [
+    "verify/Eqv_TailWord.v",
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": []
+  },
+  "1RB0LE_1LC0RD_0RA1LD_0LC1RA_1LF1LA_---1LA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0LE_1LC0RD_0RA1LD_0LC1RA_1LF1LA_HHH1LA.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB1LA_0LC0RC_1LE1RD_1RE1RC_1LF0LA_---1LE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB1LA_0LC0RC_1LE1RD_1RE1RC_1LF0LA_HHH1LE.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "CRYPTID",
+   "description": "Quadratic Mess",
+   "prior_numbers": []
+  },
+  "1RB0RE_1LC0LB_1RD0LB_1RF0LA_1RC---_0RA0LD": {
+   "roots": [],
+   "pr": [
+    [
+     92,
+     "nonhalt",
+     "open",
+     "ad5d79bc86e7a7738671a42fd8790662beae7972"
+    ]
+   ],
+   "rocq": [
+    "verify/Eqv_Misc.v"
+   ],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": [
+    "5.65565e14"
+   ]
+  },
+  "1RB0RA_1LC0RE_0LD0LB_1LA1LF_1RA0LF_1LC---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RA_1LC0RE_0LD0LB_1LA1LF_1RA0LF_1LCHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": []
+  },
+  "1RB0LB_1RC0LD_0LA1RD_1LC1LE_1LF0RE_1LD---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LB_1RC0LD_0LA1RD_1LC1LE_1LF0RE_1LDHHH.lean"
+   ],
+   "pr": [
+    [
+     145,
+     "nonhalt",
+     "closed",
+     "a8f5baa275f6f6ba7bd0894d20f590a71efc71da"
+    ]
+   ],
+   "rocq": [
+    "verify/Eqv_v2.v",
+    "verify/PR143_145BEC.v"
+   ],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": [
+    "2.177e14"
+   ]
+  },
+  "1RB1RF_1RC0RF_0RD0LC_1LE1RA_1LC---_1RB0RE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1RF_1RC0RF_0RD0LC_1LE1RA_1LCHHH_1RB0RE.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v",
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB1LF_1LC0RD_---1LD_1RB1RE_1LA0LB_0LA0LE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OneSidedWordStackReduction/M_1RB1LF_1LC0RD_HHH1LD_1RB1RE_1LA0LB_0LA0LE.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB1LF_1LC1RB_1LE1LD_1LB0RD_1LF---_1LA0LA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1LF_1LC1RB_1LE1LD_1LB0RD_1LFHHH_1LA0LA.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v",
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Shift-overflow structural counter",
+   "prior_numbers": []
+  },
+  "1RB1RC_1LC0RC_0RA0LD_0LE---_0LF1LD_1LC1LE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1RC_1LC0RC_0RA0LD_0LEHHH_0LF1LD_1LC1LE.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic Ack-like Bell",
+   "prior_numbers": []
+  },
+  "1RB0LC_1LC0RE_1LD1LB_1LA1LD_1RF0RA_---1RE": {
+   "roots": [],
+   "pr": [
+    [
+     137,
+     "halt",
+     "open",
+     "7252232163497905aa5442659f3f0d1aabaea97e"
+    ],
+    [
+     140,
+     "reference",
+     "closed",
+     "c6cc14964d8f60670d167f38a58d4d14acf7d5f9"
+    ]
+   ],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB1RD_0LC1RA_1LA1LC_1RA1LE_1RF0LD_---0RE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB1RD_0LC1RA_1LA1LC_1RA1LE_1RF0LD_HHH0RE.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Cubic Mess",
+   "prior_numbers": []
+  },
+  "1RB1LF_0RC1RD_1LA1LD_1LE0RA_---1LC_0LA1LA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB1LF_0RC1RD_1LA1LD_1LE0RA_HHH1LC_0LA1LA.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Quadratic Mess",
+   "prior_numbers": []
+  },
+  "1RB1RE_1RC0RF_0LD---_1LE1LD_1RA0LB_0RE1RF": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1RE_1RC0RF_0LDHHH_1LE1LD_1RA0LB_0RE1RF.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": []
+  },
+  "1RB1RA_1LC0RC_---0LD_0LE0RF_1RE0RA_0LF1LB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1RA_1LC0RC_HHH0LD_0LE0RF_1RE0RA_0LF1LB.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Cubic Mess",
+   "prior_numbers": []
+  },
+  "1RB0LE_0RC---_1RD0LA_1RE0RA_1LC0LF_0RC1LC": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0LE_0RCHHH_1RD0LA_1RE0RA_1LC0LF_0RC1LC.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Monotone list",
+   "prior_numbers": []
+  },
+  "1RB0LE_0LC0RA_1LE0RD_0RB---_0LF0LD_1LA0LF": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OdometerReduction/M_1RB0LE_0LC0RA_1LE0RD_0RBHHH_0LF0LD_1LA0LF.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0LB_0LC0RD_1LA1LB_0RE---_0RF1RD_1RB1RE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LB_0LC0RD_1LA1LB_0REHHH_0RF1RD_1RB1RE.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Chaotic Ack-like Bell",
+   "prior_numbers": []
+  },
+  "1RB0RE_1LC1RA_1LD0LC_1LA0LA_1RA0RF_0RA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OdometerReduction/M_1RB0RE_1LC1RA_1LD0LC_1LA0LA_1RA0RF_0RAHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0LC_1RC0RA_1LA0LD_1LE0RB_1RB1LF_0LA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0LC_1RC0RA_1LA0LD_1LE0RB_1RB1LF_0LAHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Chaotic Bell Class 3",
+   "prior_numbers": []
+  },
+  "1RB0LD_1RC1RE_1LA0LD_1LB1LC_0RA1RF_1RA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0LD_1RC1RE_1LA0LD_1LB1LC_0RA1RF_1RAHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB0LE_0LC0RB_1RD1LD_1RA1LF_0LB1LE_---1LB": {
+   "roots": [],
+   "pr": [
+    [
+     132,
+     "nonhalt",
+     "closed",
+     "9052db47a02867228fce7235bd7c9f4fa530240a"
+    ]
+   ],
+   "rocq": [
+    "verify/SOC199.v"
+   ],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB1RF_1LC1RD_1LA1LC_1RA0RE_1RD1LA_---0LE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1RF_1LC1RD_1LA1LC_1RA0RE_1RD1LA_HHH0LE.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": [
+    "10^4600"
+   ]
+  },
+  "1RB0RE_1LC0LE_---1LD_1LE1LB_1RA0LF_0RD1LA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RE_1LC0LE_HHH1LD_1LE1LB_1RA0LF_0RD1LA.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Quadratic Mess",
+   "prior_numbers": []
+  },
+  "1RB1LF_1RC1LD_1LB1LE_1LE0LD_0LA0RE_1RD---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/WordRunReduction/M_1RB1LF_1RC1LD_1LB1LE_1LE0LD_0LA0RE_1RDHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB0RF_1LC1LF_1RD1LC_---1RE_0RC1RF_1RA0LB": {
+   "roots": [],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB1RE_0LC0LF_0LA0LD_1LE1LC_1RA0LB_---0RE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1RE_0LC0LF_0LA0LD_1LE1LC_1RA0LB_HHH0RE.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Quadratic Mess",
+   "prior_numbers": []
+  },
+  "1RB1RF_1LC0RE_1RD0LC_0LB0RA_1LD1RD_1RB---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OdometerReduction/M_1RB1RF_1LC0RE_1RD0LC_0LB0RA_1LD1RD_1RBHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB1RF_1LC0LB_1RE0LD_1LB0RF_0RA0RC_1RE---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1RF_1LC0LB_1RE0LD_1LB0RF_0RA0RC_1REHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": []
+  },
+  "1RB1LA_1LC0RA_0LF0LD_1RE1LD_1RE0RB_---0LC": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/WordRunReduction/M_1RB1LA_1LC0RA_0LF0LD_1RE1LD_1RE0RB_HHH0LC.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Cubic Mess",
+   "prior_numbers": []
+  },
+  "1RB1RC_1LC0LE_1RD1RC_1LB0RA_---0LF_1RD1LF": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1RC_1LC0LE_1RD1RC_1LB0RA_HHH0LF_1RD1LF.lean"
+   ],
+   "pr": [
+    [
+     139,
+     "equivalence",
+     "closed",
+     "edb5bcb17cb3e0ba77d35dc6d24b49944ba71a5e"
+    ]
+   ],
+   "rocq": [
+    "verify/Eqv_CarryWaveShort.v",
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Cubic Mess",
+   "prior_numbers": []
+  },
+  "1RB1RA_0LC1RF_0LD1LD_1LE1LC_0RB0RA_---1RE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1RA_0LC1RF_0LD1LD_1LE1LC_0RB0RA_HHH1RE.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic Bell Class 3",
+   "prior_numbers": []
+  },
+  "1RB0LD_1RC1RE_1LA0RA_1LE1LC_1RF1RC_---1RA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0LD_1RC1RE_1LA0RA_1LE1LC_1RF1RC_HHH1RA.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Quadratic Mess",
+   "prior_numbers": []
+  },
+  "1RB1RA_1RC---_1RD0LD_1LE1RF_0RA1LD_0RC0LC": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OneSidedWordStackReduction/M_1RB1RA_1RCHHH_1RD0LD_1LE1RF_0RA1LD_0RC0LC.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Cubic Mess",
+   "prior_numbers": []
+  },
+  "1RB1LC_1LA1LD_1LD0LC_0LE0RD_1RA1LF_1RC---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/WordRunReduction/M_1RB1LC_1LA1LD_1LD0LC_0LE0RD_1RA1LF_1RCHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB0RF_0LC1LB_1RD1LA_1RE0LC_0RA1RD_---0RC": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/WordRunReduction/M_1RB0RF_0LC1LB_1RD1LA_1RE0LC_0RA1RD_HHH0RC.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic Bell Class 1",
+   "prior_numbers": []
+  },
+  "1RB1RF_0RC0LE_1RD0RF_1LB---_1LB1LE_1RA0LC": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1RF_0RC0LE_1RD0RF_1LBHHH_1LB1LE_1RA0LC.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": []
+  },
+  "1RB---_1RC0LF_1RD1RD_1RE1RA_1LF0RC_1LC1LB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RBHHH_1RC0LF_1RD1RD_1RE1RA_1LF0RC_1LC1LB.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0LE_1LC0RE_0RA0LD_1LA0LF_0LC0RA_0RE---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0LE_1LC0RE_0RA0LD_1LA0LF_0LC0RA_0REHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0LC_1LA0RD_1RA0LA_1RE1RD_1RA1RF_1LC---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LC_1LA0RD_1RA0LA_1RE1RD_1RA1RF_1LCHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB1RE_1LC0RC_1RA1LD_1RB0LA_0LC1RF_---1RD": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OdometerReduction/M_1RB1RE_1LC0RC_1RA1LD_1RB0LA_0LC1RF_HHH1RD.lean"
+   ],
+   "pr": [
+    [
+     148,
+     "nonhalt",
+     "open",
+     "825e264041e5199992a6a5e201e73776ed419bd6"
+    ]
+   ],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB1RD_1LC1RA_---1LD_1LE0RA_1LF0LE_0RB0LB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1RD_1LC1RA_HHH1LD_1LE0RA_1LF0LE_0RB0LB.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Shift-overflow bouncer counter",
+   "prior_numbers": []
+  },
+  "1RB0LC_1RC0RA_1LA0LD_1LE0RB_1LC1LF_0LA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0LC_1RC0RA_1LA0LD_1LE0RB_1LC1LF_0LAHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic Bell Class 3",
+   "prior_numbers": []
+  },
+  "1RB0LA_1RC---_1RD1RA_1LE1RF_1LC1LE_0RC0RD": {
+   "roots": [],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA0RF_0RA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA0RF_0RAHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB0LA_0RC1LF_0RD0LA_1LD0LE_1RB1LF_---1LA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LA_0RC1LF_0RD0LA_1LD0LE_1RB1LF_HHH1LA.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v",
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Spaghetti",
+   "prior_numbers": []
+  },
+  "1RB0RE_1LC0RA_1LD0LC_0LE0LB_1RA1RF_0LC---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RE_1LC0RA_1LD0LC_0LE0LB_1RA1RF_0LCHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow bouncer counter",
+   "prior_numbers": []
+  },
+  "1RB1RA_1LC0RB_1LE0LD_0LB1LD_0RA0LF_---0RE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1RA_1LC0RB_1LE0LD_0LB1LD_0RA0LF_HHH0RE.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB0LD_0RC1RA_1RD1RE_1LA0LE_0RA0RF_1RC---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LD_0RC1RA_1RD1RE_1LA0LE_0RA0RF_1RCHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB0LE_1RC0RE_1RD0RA_1RE1LC_0LA0RF_1LE---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0LE_1RC0RE_1RD0RA_1RE1LC_0LA0RF_1LEHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Chaotic 1dCA-like in bouncer",
+   "prior_numbers": []
+  },
+  "1RB0RE_1LC1LD_0RA0LD_1LB0LA_1RF1RA_---1LB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB0RE_1LC1LD_0RA0LD_1LB0LA_1RF1RA_HHH1LB.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "CRYPTID",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB0LB_1LC0RE_1LA1LD_0LC---_0RB0RF_1RE1RB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB0LB_1LC0RE_1LA1LD_0LCHHH_0RB0RF_1RE1RB.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/1RB0LB_1LC0RE_1LA1LD_0LC---_0RB0RF_1RE1RB.v"
+   ],
+   "label": "CRYPTID",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB---_0RC0LA_1LD0RB_1LE0LF_1RC1LF_0LC0LB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RBHHH_0RC0LA_1LD0RB_1LE0LF_1RC1LF_0LC0LB.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB1LC_0RC0RB_1LD0LA_1LE---_1LF0LA_1LA0LB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/WordRunReduction/M_1RB1LC_0RC0RB_1LD0LA_1LEHHH_1LF0LA_1LA0LB.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0RF_1LC0RC_0LD1LC_1RE1LB_1RF---_1LE1RA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0RF_1LC0RC_0LD1LC_1RE1LB_1RFHHH_1LE1RA.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic Ack-like Bell",
+   "prior_numbers": []
+  },
+  "1RB---_0RC1RD_1LA0LA_1LE0RB_1LF1LE_1LC0LD": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RBHHH_0RC1RD_1LA0LA_1LE0RB_1LF1LE_1LC0LD.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic 1dCA-like in bell",
+   "prior_numbers": []
+  },
+  "1RB0LD_1LC0RA_1RA1LB_1LA1LE_1RF0LC_---0RE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB0LD_1LC0RA_1RA1LB_1LA1LE_1RF0LC_HHH0RE.lean"
+   ],
+   "pr": [
+    [
+     127,
+     "reference",
+     "open",
+     "46f4db0e89f28a01d29da1ebe58d9867f01a4fd9"
+    ]
+   ],
+   "rocq": [
+    "verify/1RB0LD_1LC0RA_1RA1LB_1LA1LE_1RF0LC_---0RE.v"
+   ],
+   "label": "",
+   "description": "Quadratic Mess",
+   "prior_numbers": []
+  },
+  "1RB0RB_1LC1RA_1LF0LD_0LE1LD_1LA1LC_---1LA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RB_1LC1RA_1LF0LD_0LE1LD_1LA1LC_HHH1LA.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow bouncer counter",
+   "prior_numbers": []
+  },
+  "1RB1RE_1RC0RF_0LD---_1LE1LD_1RA0LB_0RE0RF": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1RE_1RC0RF_0LDHHH_1LE1LD_1RA0LB_0RE0RF.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic Bell Class 1",
+   "prior_numbers": []
+  },
+  "1RB1RA_0LC0RE_1LF1LD_1LA0LA_1LC1RB_---1LC": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB1RA_0LC0RE_1LF1LD_1LA0LA_1LC1RB_HHH1LC.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Cubic Mess",
+   "prior_numbers": []
+  },
+  "1RB1LE_1RC1LD_1RD0LF_0LA0RD_---1LB_0LD1LF": {
+   "roots": [],
+   "pr": [
+    [
+     134,
+     "nonhalt",
+     "closed",
+     "ea73226ff4f626323a91cd2f9b406bd8d840f3b7"
+    ]
+   ],
+   "rocq": [
+    "verify/SOC199.v"
+   ],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0LF_1RC0RB_0RD0RA_1RE0LD_1LF---_1LA1LF": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LF_1RC0RB_0RD0RA_1RE0LD_1LFHHH_1LA1LF.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Structural counter + chaotic edge",
+   "prior_numbers": []
+  },
+  "1RB1RC_1LC0RE_1LD0LB_1RA1LC_1RA0RF_---1RE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1RC_1LC0RE_1LD0LB_1RA1LC_1RA0RF_HHH1RE.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow bouncer counter",
+   "prior_numbers": []
+  },
+  "1RB0LC_1RC1RA_0RD1LE_1RE1RF_1LC0RB_---1RD": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LC_1RC1RA_0RD1LE_1RE1RF_1LC0RB_HHH1RD.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": [
+    "2.29658815946450e20"
+   ]
+  },
+  "1RB1LA_1LC0RE_---0LD_1LA0LF_1RA1RE_1LA0LB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1LA_1LC0RE_HHH0LD_1LA0LF_1RA1RE_1LA0LB.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Cubic Mess",
+   "prior_numbers": []
+  },
+  "1RB0LE_0LC0RF_1LD1LC_1RA0RD_0LA1LA_1RD---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OneSidedWordStackReduction/M_1RB0LE_0LC0RF_1LD1LC_1RA0RD_0LA1LA_1RDHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Spaghetti",
+   "prior_numbers": []
+  },
+  "1RB1LA_1LC1RD_1LA0LC_1RE0RB_1RB0RF_0RB---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1LA_1LC1RD_1LA0LC_1RE0RB_1RB0RF_0RBHHH.lean"
+   ],
+   "pr": [
+    [
+     141,
+     "equivalence",
+     "closed",
+     "4edd50c947cc2cea4bae7331e6edb198d0e742f1"
+    ]
+   ],
+   "rocq": [
+    "verify/Eqv_SOC23PairsShort.v",
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0RE_0LC1LE_0RD1LD_1RA1LF_1LC0RA_0LB---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RE_0LC1LE_0RD1LD_1RA1LF_1LC0RA_0LBHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB0RB_1LC1RE_1LF0LD_1RA1LD_1RC1RB_---1LC": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB0RB_1LC1RE_1LF0LD_1RA1LD_1RC1RB_HHH1LC.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/1RB0RB_1LC1RE_1LF0LD_1RA1LD_1RC1RB_---1LC.v"
+   ],
+   "label": "CRYPTID",
+   "description": "Quadratic Mess",
+   "prior_numbers": []
+  },
+  "1RB0RA_0RC0LE_1LD1RF_1LB1RD_1LD1LE_---1RA": {
+   "roots": [
+    "BusyBeaver/BB6/NonHalt/M_1RB0RA_0RC0LE_1LD1RF_1LB1RD_1LD1LE_HHH1RA.lean"
+   ],
+   "pr": [
+    [
+     53,
+     "nonhalt",
+     "open",
+     "fa808ff1883aa3ddab576012852a7b967a9636ba"
+    ]
+   ],
+   "rocq": [],
+   "label": "",
+   "description": "Counter Class 3",
+   "prior_numbers": []
+  },
+  "1RB0RC_1LC0LD_1RA0LB_1LE0RA_1RD1LF_0LC---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0RC_1LC0LD_1RA0LB_1LE0RA_1RD1LF_0LCHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic Bell Class 3",
+   "prior_numbers": []
+  },
+  "1RB0LD_0LB1RC_0RD---_1RE0RF_1LF0RA_0LA0LF": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LD_0LB1RC_0RDHHH_1RE0RF_1LF0RA_0LA0LF.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB1RA_0LC0RA_1LF0LD_1LE0RC_1LB1LD_1RB---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1RA_0LC0RA_1LF0LD_1LE0RC_1LB1LD_1RBHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": []
+  },
+  "1RB1RA_1RC0RE_1RD1LB_0LE0RF_1RA0LD_1LD---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1RA_1RC0RE_1RD1LB_0LE0RF_1RA0LD_1LDHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic 1dCA-like in bouncer",
+   "prior_numbers": []
+  },
+  "1RB1RA_1LC0RB_1LD0LB_1RA0LE_---1LF_1LB0LA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1RA_1LC0RB_1LD0LB_1RA0LE_HHH1LF_1LB0LA.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB---_0RC0LA_1LD0RB_1LE0LB_1LF0LC_1LB1RE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RBHHH_0RC0LA_1LD0RB_1LE0LB_1LF0LC_1LB1RE.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Chaotic 1dCA-like in bouncer",
+   "prior_numbers": []
+  },
+  "1RB0LD_0LC0RE_1LA0RD_0RB0LF_1RC1LA_0RB---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0LD_0LC0RE_1LA0RD_0RB0LF_1RC1LA_0RBHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0RF_0LC1RE_---1LD_1LE0LB_0RF0LD_1RD1RA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0RF_0LC1RE_HHH1LD_1LE0LB_0RF0LD_1RD1RA.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB1LC_1LA1RE_0RD0LA_---1LB_1LD0RF_0RE1RB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1LC_1LA1RE_0RD0LA_HHH1LB_1LD0RF_0RE1RB.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB1RA_1LC0RD_1LD1LB_1LE0LF_0RA---_0LB1RE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1RA_1LC0RD_1LD1LB_1LE0LF_0RAHHH_0LB1RE.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": []
+  },
+  "1RB1RD_1LC0LE_1RA0LB_1RA1RF_0RA0RC_1RE---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1RD_1LC0LE_1RA0LB_1RA1RF_0RA0RC_1REHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_1LA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/TransducerReduction/M_1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_1LAHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv.v",
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB0RF_1LC1RF_1RA0LD_0LC0RE_1LD---_0RC0RD": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RF_1LC1RF_1RA0LD_0LC0RE_1LDHHH_0RC0RD.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB0LE_1RC1RB_1RD0RA_0RE---_1LF1LA_1LA1LF": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0LE_1RC1RB_1RD0RA_0REHHH_1LF1LA_1LA1LF.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic 1dCA-like in bell",
+   "prior_numbers": []
+  },
+  "1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA0RF_0LA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/TransducerReduction/M_1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA0RF_0LAHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB0LE_0RC0RA_1LC1RD_0LB0LE_1LA0LF_1LE---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LE_0RC0RA_1LC1RD_0LB0LE_1LA0LF_1LEHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic Ack-like Bell",
+   "prior_numbers": []
+  },
+  "1RB0RE_1LC0RE_1LA1LD_0LB1LF_1RC1RA_1LB---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0RE_1LC0RE_1LA1LD_0LB1LF_1RC1RA_1LBHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_0RE---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/TransducerReduction/M_1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_0REHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB1LA_1RC1RE_1RD0RD_1LA1RC_1RF0LE_1RA---": {
+   "roots": [],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow structural counter",
+   "prior_numbers": []
+  },
+  "1RB0RA_1RC1RD_1LD1LB_0RF1LE_1LE0LC_---1RA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0RA_1RC1RD_1LD1LB_0RF1LE_1LE0LC_HHH1RA.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Quadratic Mess",
+   "prior_numbers": []
+  },
+  "1RB0LE_1LC0RE_0RA0LD_1LA1LF_0LC0RE_1LA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0LE_1LC0RE_0RA0LD_1LA1LF_0LC0RE_1LAHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0LE_1LC0RE_0RA0LD_1LA1LF_0LC0RA_0LE---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0LE_1LC0RE_0RA0LD_1LA1LF_0LC0RA_0LEHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0LC_1RC1RA_1RD0RF_0LE---_1LA1LE_0RA1RF": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LC_1RC1RA_1RD0RF_0LEHHH_1LA1LE_0RA1RF.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": [
+    "2.3e14"
+   ]
+  },
+  "1RB0LD_1RC0RD_1LA0RC_1RE1LB_1LF0LA_---0LE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LD_1RC0RD_1LA0RC_1RE1LB_1LF0LA_HHH0LE.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Bouncer + Chaotic Edge",
+   "prior_numbers": []
+  },
+  "1RB0LE_1LC0RE_0RA0LD_1LA1LF_0LC0RE_1LE---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0LE_1LC0RE_0RA0LD_1LA1LF_0LC0RE_1LEHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB1RF_1LC1RE_0LD0LC_1RD0RB_1RA0RB_1RA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/WordRunReduction/M_1RB1RF_1LC1RE_0LD0LC_1RD0RB_1RA0RB_1RAHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_1LC---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_1LCHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB1LE_0RC0RB_1RD1RF_1LA0LE_0LD0LB_---0RD": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OdometerReduction/M_1RB1LE_0RC0RB_1RD1RF_1LA0LE_0LD0LB_HHH0RD.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB1RF_1RC0LD_1LB1RA_1RE1LE_0RC0LB_0RB---": {
+   "roots": [],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB1LC_1LA0RD_0LB1LF_1RE1LC_1LC0RB_0LA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1LC_1LA0RD_0LB1LF_1RE1LC_1LC0RB_0LAHHH.lean"
+   ],
+   "pr": [
+    [
+     10,
+     "reference",
+     "closed",
+     "f7bcbcc7aeef066be5c632fde969a5055dc4654b"
+    ]
+   ],
+   "rocq": [
+    "verify/Eqv_RegularPairs.v",
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB0RA_1LC0RD_0LD0LB_1RA0LE_1LF---_0RA1LB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OneSidedWordStackReduction/M_1RB0RA_1LC0RD_0LD0LB_1RA0LE_1LFHHH_0RA1LB.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": []
+  },
+  "1RB0LF_0RC0LC_1LA1LD_1RE1LC_---1RA_0LC0RD": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OneSidedWordStackReduction/M_1RB0LF_0RC0LC_1LA1LD_1RE1LC_HHH1RA_0LC0RD.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB0RE_1RC0RF_1LD1RA_1LB1LD_1RA1LB_---0LD": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RE_1RC0RF_1LD1RA_1LB1LD_1RA1LB_HHH0LD.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB0LE_1LC0RE_0RA0LD_1LA1LF_0LC0RA_0LB---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0LE_1LC0RE_0RA0LD_1LA1LF_0LC0RA_0LBHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0LB_1RC1LD_1LD0RD_1LE0RC_1LF---_0LA1RF": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LB_1RC1LD_1LD0RD_1LE0RC_1LFHHH_0LA1RF.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB1LC_1RC0RF_1RD0LB_1RE0LD_1LF---_0RA1LA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB1LC_1RC0RF_1RD0LB_1RE0LD_1LFHHH_0RA1LA.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB0RF_1LC1RE_0LD0LC_1RD0RB_1RA0RB_0LC---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/WordRunReduction/M_1RB0RF_1LC1RE_0LD0LC_1RD0RB_1RA0RB_0LCHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0LE_1RC1RB_1LD0RA_1LA1LC_0LC0LF_0RB---": {
+   "roots": [],
+   "pr": [
+    [
+     102,
+     "halt",
+     "open",
+     "51427c5876cd77a4187d901646d63f53a6599768"
+    ],
+    [
+     108,
+     "reference",
+     "merged",
+     "b70e0449b207fc71dbb9613d353c3773acb6be9d"
+    ]
+   ],
+   "rocq": [
+    "verify/Eqv_Misc_v2.v"
+   ],
+   "label": "",
+   "description": "Chaotic Bell Class 1",
+   "prior_numbers": []
+  },
+  "1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA0RF_1LB---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/TransducerReduction/M_1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA0RF_1LBHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB0LC_0RC0RB_1LD0RE_0LE1LF_1LA0LB_1LD---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LC_0RC0RB_1LD0RE_0LE1LF_1LA0LB_1LDHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB1RE_1LC0RA_1LD1LB_1LE0LF_1LA0LB_1LB---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1RE_1LC0RA_1LD1LB_1LE0LF_1LA0LB_1LBHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": []
+  },
+  "1RB---_0RC0RD_1LD0RF_0LE0LC_1RA0LC_1RC0RA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RBHHH_0RC0RD_1LD0RF_0LE0LC_1RA0LC_1RC0RA.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic Bell Class 2",
+   "prior_numbers": []
+  },
+  "1RB0LC_1LA0RE_0LD0LB_1RA1LD_0RC1RF_0RA---": {
+   "roots": [],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic Bell Class 3",
+   "prior_numbers": []
+  },
+  "1RB1LD_0RC0RF_1LC0LA_0LE1LD_1LA---_0RB0LF": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1LD_0RC0RF_1LC0LA_0LE1LD_1LAHHH_0RB0LF.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Cubic Mess",
+   "prior_numbers": []
+  },
+  "1RB---_1RC0LD_0LB0RE_1LB1LC_1RD1RF_1RD1RA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RBHHH_1RC0LD_0LB0RE_1LB1LC_1RD1RF_1RD1RA.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Cubic Mess",
+   "prior_numbers": []
+  },
+  "1RB1LF_1LC0RD_0LD0LC_1RE0LA_0RA0RC_0RE---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1LF_1LC0RD_0LD0LC_1RE0LA_0RA0RC_0REHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB1RE_1LC0RA_---1LD_1LA0LF_0LB0LC_1RB0LB": {
+   "roots": [],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Chaotic 1dCA-like in bouncer",
+   "prior_numbers": []
+  },
+  "1RB0LE_1LC0RA_1RD0RC_1LA0LD_1LB0LF_1LC---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LE_1LC0RA_1RD0RC_1LA0LD_1LB0LF_1LCHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": []
+  },
+  "1RB0LA_0LC0RA_1LA1LD_1LC0LE_1RF0LF_0RB---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LA_0LC0RA_1LA1LD_1LC0LE_1RF0LF_0RBHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": [
+    "1.63e14"
+   ]
+  },
+  "1RB0LF_1LC1RA_0RD1LB_0LA0RE_1RC1RB_---0LD": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OneSidedWordStackReduction/M_1RB0LF_1LC1RA_0RD1LB_0LA0RE_1RC1RB_HHH0LD.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Quadratic Mess",
+   "prior_numbers": []
+  },
+  "1RB0LC_0RC0RF_1RD0RE_1LE0RA_0LA0LE_1RE---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LC_0RC0RF_1RD0RE_1LE0RA_0LA0LE_1REHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB1RD_0LC1RA_1RA1LC_0RB1LE_1RF0LD_---0RE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB1RD_0LC1RA_1RA1LC_0RB1LE_1RF0LD_HHH0RE.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Cubic Mess",
+   "prior_numbers": []
+  },
+  "1RB0RF_1LC1RE_0LD0LC_1RD0RB_1RA0RB_1RC---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/WordRunReduction/M_1RB0RF_1LC1RE_0LD0LC_1RD0RB_1RA0RB_1RCHHH.lean"
+   ],
+   "pr": [
+    [
+     131,
+     "equivalence",
+     "closed",
+     "5fc9cb635a9cec832bc04cf404cd34b5459f9494"
+    ]
+   ],
+   "rocq": [
+    "verify/Eqv_SOC23PairsShort.v"
+   ],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB1LD_1RC0RB_1LA1LE_1LC0LA_1LF0RD_0LB---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/WordRunReduction/M_1RB1LD_1RC0RB_1LA1LE_1LC0LA_1LF0RD_0LBHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0LC_0RC0RB_1LD0RE_0LE0LB_1LA1RF_0LD---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LC_0RC0RB_1LD0RE_0LE0LB_1LA1RF_0LDHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB---_1LC0LD_0RF0LD_0LE0RA_0LC1RA_1RC1RD": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RBHHH_1LC0LD_0RF0LD_0LE0RA_0LC1RA_1RC1RD.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v",
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB0LE_1RC0RF_0RD0RB_1RE0RC_1LA0LA_1RA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OneSidedWordStackReduction/M_1RB0LE_1RC0RF_0RD0RB_1RE0RC_1LA0LA_1RAHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB1RD_1LC0RD_0LE1RD_1RA0RB_---1LF_1RA0LF": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1RD_1LC0RD_0LE1RD_1RA0RB_HHH1LF_1RA0LF.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Bouncer + Chaotic Edge",
+   "prior_numbers": []
+  },
+  "1RB1RA_1LC1LD_1LD0LB_1RE0RF_---1RD_1RA1RB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/WordRunReduction/M_1RB1RA_1LC1LD_1LD0LB_1RE0RF_HHH1RD_1RA1RB.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Cubic Mess",
+   "prior_numbers": []
+  },
+  "1RB0LC_1LA1RF_1LD0LE_1RE0RA_1LC0RD_0RE---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0LC_1LA1RF_1LD0LE_1RE0RA_1LC0RD_0REHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic Bell Class 3",
+   "prior_numbers": []
+  },
+  "1RB0RE_1LC0RA_0LD1LB_1LA1LF_0LB0RD_0LB---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OneSidedWordStackReduction/M_1RB0RE_1LC0RA_0LD1LB_1LA1LF_0LB0RD_0LBHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Shift-overflow structural counter",
+   "prior_numbers": []
+  },
+  "1RB0LE_0RC0RA_1RD1RB_0LA0RB_1LF---_1LD1LF": {
+   "roots": [],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": []
+  },
+  "1RB0LC_0RC0RB_1LD0RE_0LE1LF_1LA0LB_0RE---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LC_0RC0RB_1LD0RE_0LE1LF_1LA0LB_0REHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB1LC_1RC0LF_0LD0RC_1RA1LE_---1LA_0LC1LF": {
+   "roots": [],
+   "pr": [
+    [
+     135,
+     "nonhalt",
+     "closed",
+     "e56888d8c4996621db84aef78367042a861d8164"
+    ]
+   ],
+   "rocq": [
+    "verify/SOC199.v"
+   ],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0RB_1LC1RA_1LF0LD_0LE1LD_1RA1LC_---1LA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RB_1LC1RA_1LF0LD_0LE1LD_1RA1LC_HHH1LA.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow bouncer counter",
+   "prior_numbers": []
+  },
+  "1RB0RF_1LC1RD_1LA1LC_1RA1RE_0RB0LD_---0LC": {
+   "roots": [],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v",
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Spaghetti",
+   "prior_numbers": []
+  },
+  "1RB0LC_1LC0RB_0LE1LD_1LB1LA_0RA1LF_0LA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LC_1LC0RB_0LE1LD_1LB1LA_0RA1LF_0LAHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0RD_1LC0RA_1LF1LD_0RE0LC_---1LB_1RB1RC": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0RD_1LC0RA_1LF1LD_0RE0LC_HHH1LB_1RB1RC.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v",
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Shift-overflow bouncer counter",
+   "prior_numbers": []
+  },
+  "1RB0LC_0LC0RF_1RD1LC_0RA1LE_---0LD_1LF1LA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB0LC_0LC0RF_1RD1LC_0RA1LE_HHH0LD_1LF1LA.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "CRYPTID",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB1RF_1RC0RA_1LD1RE_1LE0LE_0RA0LD_0RB---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1RF_1RC0RA_1LD1RE_1LE0LE_0RA0LD_0RBHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Bell eats counter",
+   "prior_numbers": []
+  },
+  "1RB1RF_1RC0RE_1LD0RB_1RE0LC_1RA0LE_0RC---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1RF_1RC0RE_1LD0RB_1RE0LC_1RA0LE_0RCHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic Bell Class 3",
+   "prior_numbers": []
+  },
+  "1RB0RE_0RC---_1LD1LE_1LE1LD_1RF0LC_1RA1RF": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0RE_0RCHHH_1LD1LE_1LE1LD_1RF0LC_1RA1RF.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic 1dCA-like in bell",
+   "prior_numbers": []
+  },
+  "1RB0RA_1LC0RD_---0LD_1LE1LF_1RA1LB_1RC0LD": {
+   "roots": [],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Spaghetti",
+   "prior_numbers": []
+  },
+  "1RB1LC_1LA0RD_1LB1LF_1LE1RE_0LA0RB_0LB---": {
+   "roots": [],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB0LA_1RC---_1RD1RA_0RE1LC_1LF0RF_1LD0RC": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LA_1RCHHH_1RD1RA_0RE1LC_1LF0RF_1LD0RC.lean"
+   ],
+   "pr": [
+    [
+     143,
+     "nonhalt",
+     "closed",
+     "16e844c38917768831e80120b5e0ee0fc0240046"
+    ]
+   ],
+   "rocq": [
+    "verify/PR143_145BEC.v"
+   ],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": [
+    "2.264e14"
+   ]
+  },
+  "1RB1LE_0LC0RF_1RD0LB_1RE1RD_1RA0RC_1LB---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1LE_0LC0RF_1RD0LB_1RE1RD_1RA0RC_1LBHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Chaotic 1dCA-like in bouncer",
+   "prior_numbers": []
+  },
+  "1RB0RB_0LC1RA_1RD1LC_1LA1LE_1LF0LD_---0LA": {
+   "roots": [
+    "BusyBeaver/BB6/Halt/M_1RB0RB_0LC1RA_1RD1LC_1LA1LE_1LF0LD_HHH0LA.lean"
+   ],
+   "pr": [
+    [
+     64,
+     "halt",
+     "closed",
+     "6fedfbebc2c08ff01b19c960a00587462fb1e6a9"
+    ]
+   ],
+   "rocq": [
+    "verify/PR64Counter.v"
+   ],
+   "label": "",
+   "description": "Shift-overflow bouncer counter",
+   "prior_numbers": []
+  },
+  "1RB0LA_0RC0RF_0RD0RA_1LD0LE_0LA1LE_---1LB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LA_0RC0RF_0RD0RA_1LD0LE_0LA1LE_HHH1LB.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Cubic Mess",
+   "prior_numbers": []
+  },
+  "1RB1LC_1RC---_1LD1LC_1RE0LC_1RF0RE_1RA0RD": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1LC_1RCHHH_1LD1LC_1RE0LC_1RF0RE_1RA0RD.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Structural counter + chaotic edge",
+   "prior_numbers": []
+  },
+  "1RB1LA_1LA0RC_1RD1RC_1LE0RC_---0LF_1LE0LA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1LA_1LA0RC_1RD1RC_1LE0RC_HHH0LF_1LE0LA.lean"
+   ],
+   "pr": [
+    [
+     128,
+     "equivalence",
+     "closed",
+     "8257fd99d372fe809fff7948480294d283c3b9ef"
+    ]
+   ],
+   "rocq": [
+    "verify/Eqv_DoublingShort.v"
+   ],
+   "label": "",
+   "description": "Cubic Mess",
+   "prior_numbers": []
+  },
+  "1RB---_1RC1RE_1LD0LE_1RF0LC_0RD0RA_0RB1RD": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RBHHH_1RC1RE_1LD0LE_1RF0LC_0RD0RA_0RB1RD.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB0LC_0RC1RF_1RD0RE_1LE0RA_0LA0LE_1RB---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LC_0RC1RF_1RD0RE_1LE0RA_0LA0LE_1RBHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB0LF_0RC1RD_0LD0RA_1RC0RE_1RF---_1LA0LB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0LF_0RC1RD_0LD0RA_1RC0RE_1RFHHH_1LA0LB.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic Bell Class 2",
+   "prior_numbers": []
+  },
+  "1RB1RA_0LC0RF_1LD1LC_1RE1LB_---0RA_1RF0RD": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1RA_0LC0RF_1LD1LC_1RE1LB_HHH0RA_1RF0RD.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Bouncer + Chaotic Edge",
+   "prior_numbers": []
+  },
+  "1RB---_0RC0RB_1LD1LE_1LC1RF_1RB0LE_1RA0RD": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RBHHH_0RC0RB_1LD1LE_1LC1RF_1RB0LE_1RA0RD.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB0LC_1RC0RC_1LD0RB_1LA0LE_1LD1LF_1LD---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LC_1RC0RC_1LD0RB_1LA0LE_1LD1LF_1LDHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 2",
+   "prior_numbers": []
+  },
+  "1RB0LF_1LC1RC_0RA0LD_0LE1RE_0RF0LC_1RC---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OdometerReduction/M_1RB0LF_1LC1RC_0RA0LD_0LE1RE_0RF0LC_1RCHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0RF_0LC---_1LD1LC_1RE0LA_1RA1RD_0RD1RF": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RF_0LCHHH_1LD1LC_1RE0LA_1RA1RD_0RD1RF.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": []
+  },
+  "1RB---_1RC1RF_1LD1RA_1LB0LE_1LF1LF_0RB0LD": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RBHHH_1RC1RF_1LD1RA_1LB0LE_1LF1LF_0RB0LD.lean"
+   ],
+   "pr": [
+    [
+     129,
+     "equivalence",
+     "closed",
+     "2899d43c30b9d1b1f0732eb0cbfb570246ae2608"
+    ]
+   ],
+   "rocq": [
+    "verify/Eqv_R04Short.v",
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB0RD_1LC0RA_1LA0LB_1RE0LC_1LC1RF_0RB---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0RD_1LC0RA_1LA0LB_1RE0LC_1LC1RF_0RBHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Chaotic Bell Class 3",
+   "prior_numbers": []
+  },
+  "1RB0RA_0RC0RE_1LD1LF_1LE0LC_1RA0LD_0RA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OneSidedWordStackReduction/M_1RB0RA_0RC0RE_1LD1LF_1LE0LC_1RA0LD_0RAHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow bouncer counter",
+   "prior_numbers": []
+  },
+  "1RB0RC_1LC0LD_1RA0LB_1LE0RA_1RA1LF_0LC---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0RC_1LC0LD_1RA0LB_1LE0RA_1RA1LF_0LCHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic Bell Class 3",
+   "prior_numbers": []
+  },
+  "1RB0RB_1LB0LC_1RD1LC_1RE0RA_0RF1RA_---1LB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB0RB_1LB0LC_1RD1LC_1RE0RA_0RF1RA_HHH1LB.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Quadratic Mess",
+   "prior_numbers": []
+  },
+  "1RB0RF_1LC0RD_1LA0LD_1LE0RA_0LB---_0LB1RB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0RF_1LC0RD_1LA0LD_1LE0RA_0LBHHH_0LB1RB.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Monotone list",
+   "prior_numbers": []
+  },
+  "1RB0RC_0LA0RA_0LD0RA_1LE---_0LF1LB_1LA1LD": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0RC_0LA0RA_0LD0RA_1LEHHH_0LF1LB_1LA1LD.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Chaotic 1dCA-like in bouncer",
+   "prior_numbers": []
+  },
+  "1RB1RE_1LC0RA_1RD0LB_1LB1RC_1LF0RD_---0LE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB1RE_1LC0RA_1RD0LB_1LB1RC_1LF0RD_HHH0LE.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Quadratic Mess",
+   "prior_numbers": []
+  },
+  "1RB---_0RC1RA_1RD1RF_1LE0LF_1RB0LD_0RE0LC": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OneSidedWordStackReduction/M_1RBHHH_0RC1RA_1RD1RF_1LE0LF_1RB0LD_0RE0LC.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Shift-overflow structural counter",
+   "prior_numbers": []
+  },
+  "1RB1RF_1RC1LC_1LD0LE_---1LE_1RF0LB_0RA1RE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OneSidedWordStackReduction/M_1RB1RF_1RC1LC_1LD0LE_HHH1LE_1RF0LB_0RA1RE.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": []
+  },
+  "1RB1LE_0LC0LB_1RD1LC_1RD1RA_1RF0LA_---1RE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB1LE_0LC0LB_1RD1LC_1RD1RA_1RF0LA_HHH1RE.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "CRYPTID",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB1LB_1LC1LA_1RD0LB_1RA1RE_1RF0RD_---1RD": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OdometerReduction/M_1RB1LB_1LC1LA_1RD0LB_1RA1RE_1RF0RD_HHH1RD.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB1RF_1LC0LF_1RD0LB_0RA1RE_1RD---_0RC0LA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OneSidedWordStackReduction/M_1RB1RF_1LC0LF_1RD0LB_0RA1RE_1RDHHH_0RC0LA.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Shift-overflow structural counter",
+   "prior_numbers": []
+  },
+  "1RB0LF_1RC1RA_0RD0RB_1LE---_0LA1LE_1RD1LA": {
+   "roots": [],
+   "pr": [
+    [
+     60,
+     "halt",
+     "open",
+     "d9055e123b87ccf59804728c015fe9760e4ecd54"
+    ]
+   ],
+   "rocq": [],
+   "label": "",
+   "description": "Cubic Mess",
+   "prior_numbers": []
+  },
+  "1RB0LC_1RC1RA_0LD0LF_0LB0LE_1LA1LD_---0RA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LC_1RC1RA_0LD0LF_0LB0LE_1LA1LD_HHH0RA.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Quadratic Mess",
+   "prior_numbers": []
+  },
+  "1RB1LD_1RC1RE_0LA1LB_0LD1LC_1RF0RA_---0RC": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB1LD_1RC1RE_0LA1LB_0LD1LC_1RF0RA_HHH0RC.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/1RB1LD_1RC1RE_0LA1LB_0LD1LC_1RF0RA_---0RC.v"
+   ],
+   "label": "CRYPTID",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB0LA_1RC0RE_0LD0RF_1LA1LD_0RA1RE_---0LC": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LA_1RC0RE_0LD0RF_1LA1LD_0RA1RE_HHH0LC.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB0RF_1RC0RD_1LD1LB_1RE0LC_1RA1RD_1RD---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RF_1RC0RD_1LD1LB_1RE0LC_1RA1RD_1RDHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": []
+  },
+  "1RB1RD_1LC0RF_1LD0LB_1RE0RB_---1RA_0LA1RC": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1RD_1LC0RF_1LD0LB_1RE0RB_HHH1RA_0LA1RC.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Quadratic Mess",
+   "prior_numbers": []
+  },
+  "1RB1RA_1LC1RE_---0LD_1LE1LD_0RA0LF_1LF0LB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1RA_1LC1RE_HHH0LD_1LE1LD_0RA0LF_1LF0LB.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Bouncer + Chaotic Edge",
+   "prior_numbers": []
+  },
+  "1RB0RE_1RC---_0RD0RC_1LE1LF_1LD1RA_1RC0LF": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RE_1RCHHH_0RD0RC_1LE1LF_1LD1RA_1RC0LF.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB0RD_1LC0RA_1LA0LB_1RE0LC_1RA1RF_0RB---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0RD_1LC0RA_1LA0LB_1RE0LC_1RA1RF_0RBHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic Bell Class 3",
+   "prior_numbers": []
+  },
+  "1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_0LE---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_0LEHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB0LC_0RC0RF_1RD0RE_1LE0RA_0LA0LE_0RA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LC_0RC0RF_1RD0RE_1LE0RA_0LA0LE_0RAHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB0LC_0RC1RF_1RD0RE_1LE0RA_0LA0LE_0RB---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LC_0RC1RF_1RD0RE_1LE0RA_0LA0LE_0RBHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB0RB_1LC0LF_1RD0LB_1RE1RC_0RA---_1LA1RE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RB_1LC0LF_1RD0LB_1RE1RC_0RAHHH_1LA1RE.lean"
+   ],
+   "pr": [
+    [
+     127,
+     "reference",
+     "open",
+     "46f4db0e89f28a01d29da1ebe58d9867f01a4fd9"
+    ]
+   ],
+   "rocq": [],
+   "label": "",
+   "description": "Quadratic Mess",
+   "prior_numbers": []
+  },
+  "1RB0RF_1RC1LB_1LD1RE_1LB0LD_1RF0RC_1RA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/WordRunReduction/M_1RB0RF_1RC1LB_1LD1RE_1LB0LD_1RF0RC_1RAHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0LC_0RC0RF_1RD0RE_1LE0RA_0LA0LE_0LE---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LC_0RC0RF_1RD0RE_1LE0RA_0LA0LE_0LEHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA1RF_1RE---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA1RF_1REHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB0LE_0RC0RD_1LC0RB_0RE1RD_1LF1LE_0LA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0LE_0RC0RD_1LC0RB_0RE1RD_1LF1LE_0LAHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Cubic Mess",
+   "prior_numbers": [
+    "1e20"
+   ]
+  },
+  "1RB0RC_1LC0LD_1RA0LB_1LE0RA_1LB1LF_0LC---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0RC_1LC0LD_1RA0LB_1LE0RA_1LB1LF_0LCHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Chaotic Bell Class 3",
+   "prior_numbers": []
+  },
+  "1RB1LC_1LC0RD_0LE1LA_---1RA_1RF0LA_0RF0RB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1LC_1LC0RD_0LE1LA_HHH1RA_1RF0LA_0RF0RB.lean"
+   ],
+   "pr": [
+    [
+     6,
+     "reference",
+     "closed",
+     "9d60c66928c278ff2fed8e0570a6be0d951c2b08"
+    ]
+   ],
+   "rocq": [],
+   "label": "",
+   "description": "Quadratic Mess",
+   "prior_numbers": []
+  },
+  "1RB0LA_0RC---_0RD0RF_1LD0LE_0LA1LE_0RA0LA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LA_0RCHHH_0RD0RF_1LD0LE_0LA1LE_0RA0LA.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Cubic Mess",
+   "prior_numbers": []
+  },
+  "1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA1RF_0RC---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA1RF_0RCHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB0LC_0RC0RF_1RD0RE_1LE0RA_0LA0LE_1RA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LC_0RC0RF_1RD0RE_1LE0RA_0LA0LE_1RAHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB1LD_1LC0RE_1LA1RC_0LC0LA_0RF0RC_---0RB": {
+   "roots": [],
+   "pr": [
+    [
+     136,
+     "halt",
+     "closed",
+     "9e4c498adafb82745596ec5d460be989712150fe"
+    ]
+   ],
+   "rocq": [
+    "verify/PR136Radix.v"
+   ],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0RA_0RC0LB_1LD1RF_1LE1RA_1RD1RB_1LA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/WordRunReduction/M_1RB0RA_0RC0LB_1LD1RF_1LE1RA_1RD1RB_1LAHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB0RC_1LC1RE_1RA1LD_0LC0LA_1RF1RD_---0RD": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB0RC_1LC1RE_1RA1LD_0LC0LA_1RF1RD_HHH0RD.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Cubic Mess",
+   "prior_numbers": []
+  },
+  "1RB1LF_0RC1RC_1LD0RD_0LE0LA_1RA0LB_---1LD": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1LF_0RC1RC_1LD0RD_0LE0LA_1RA0LB_HHH1LD.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB1RF_1LC1RE_0LD0LC_1RD0RB_1RA0RB_1RE---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/WordRunReduction/M_1RB1RF_1LC1RE_0LD0LC_1RD0RB_1RA0RB_1REHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0RE_1LC0RA_0LD0LB_1RE0LB_1RF---_0RB0RC": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RE_1LC0RA_0LD0LB_1RE0LB_1RFHHH_0RB0RC.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic Bell Class 2",
+   "prior_numbers": []
+  },
+  "1RB---_1RC1RF_1LD1RE_1LB1LD_0RB0RC_1RA0LF": {
+   "roots": [],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0RE_1RC1RE_1LD1LC_0RB0LC_1RF0RB_---1RA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OdometerReduction/M_1RB0RE_1RC1RE_1LD1LC_0RB0LC_1RF0RB_HHH1RA.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic 1dCA-like in bouncer",
+   "prior_numbers": []
+  },
+  "1RB1LE_1RC1LF_0RD1RD_1LE0RE_0LA0LB_---1LE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1LE_1RC1LF_0RD1RD_1LE0RE_0LA0LB_HHH1LE.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB---_1LC0LD_1RD0LB_0RF1RE_1RF0RA_0LE0RC": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RBHHH_1LC0LD_1RD0LB_0RF1RE_1RF0RA_0LE0RC.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Chaotic Bell Class 2",
+   "prior_numbers": []
+  },
+  "1RB1RA_1LC0RD_1LD1LB_1LE0LF_0RA---_0LB1LF": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1RA_1LC0RD_1LD1LB_1LE0LF_0RAHHH_0LB1LF.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": [
+    "1.7883e14"
+   ]
+  },
+  "1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA0RF_0LB---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/TransducerReduction/M_1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA0RF_0LBHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB1LA_1RC1RD_0LA0LD_1RE1LC_0RF0LF_---0RA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1LA_1RC1RD_0LA0LD_1RE1LC_0RF0LF_HHH0RA.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Spaghetti",
+   "prior_numbers": []
+  },
+  "1RB0LC_1LC0RE_1LD1LC_1LA1RD_---0RF_0LB0RD": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0LC_1LC0RE_1LD1LC_1LA1RD_HHH0RF_0LB0RD.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Cubic Mess",
+   "prior_numbers": []
+  },
+  "1RB0RE_1LC1RD_1LD0LD_0RE0LC_1RA1RF_0RA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0RE_1LC1RD_1LD0LD_0RE0LC_1RA1RF_0RAHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Bell eats counter",
+   "prior_numbers": []
+  },
+  "1RB0LE_1RC---_0RD0RE_1LE0RB_0LA0LF_0RC0LD": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LE_1RCHHH_0RD0RE_1LE0RB_0LA0LF_0RC0LD.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Quadratic Mess",
+   "prior_numbers": []
+  },
+  "1RB0LC_1RC0RF_1LA0LD_0LE0RA_0RB1LD_0LA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0LC_1RC0RF_1LA0LD_0LE0RA_0RB1LD_0LAHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Cubic Mess",
+   "prior_numbers": []
+  },
+  "1RB1LA_1LC0RE_1LF1LD_0RB0LA_1RC1RE_---0LD": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB1LA_1LC0RE_1LF1LD_0RB0LA_1RC1RE_HHH0LD.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Cubic Mess",
+   "prior_numbers": []
+  },
+  "1RB0LC_1LA0RD_0RB0LF_1RA1RE_1RC---_1LC0LB": {
+   "roots": [],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Monotone list",
+   "prior_numbers": []
+  },
+  "1RB1LE_0RC0RA_0RD1RF_1LD1LA_0LA0LE_0LB---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1LE_0RC0RA_0RD1RF_1LD1LA_0LA0LE_0LBHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Spaghetti",
+   "prior_numbers": []
+  },
+  "1RB0RE_1LC0RA_1LA1LD_1LC1LF_0LC0LB_1LE---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0RE_1LC0RA_1LA1LD_1LC1LF_0LC0LB_1LEHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "CRYPTID",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB0LE_0RC0RA_1RD1RF_1LA0LD_1LD0RF_1RB---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LE_0RC0RA_1RD1RF_1LA0LD_1LD0RF_1RBHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v",
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": []
+  },
+  "1RB1LC_0LC---_1RE1LD_1RD0LA_1RF0RC_0RA1RC": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1LC_0LCHHH_1RE1LD_1RD0LA_1RF0RC_0RA1RC.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB0RF_1LC1RD_1LA1LC_1RA1RE_1RB0RB_---0LC": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OneSidedWordStackReduction/M_1RB0RF_1LC1RD_1LA1LC_1RA1RE_1RB0RB_HHH0LC.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Spaghetti",
+   "prior_numbers": []
+  },
+  "1RB0LB_1RC0LA_1LB0RD_1RE1RD_1RB1RF_1LA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LB_1RC0LA_1LB0RD_1RE1RD_1RB1RF_1LAHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB0LC_0RC0RF_1RD0LE_1LA1RA_1LC1RB_0RB---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OneSidedWordStackReduction/M_1RB0LC_0RC0RF_1RD0LE_1LA1RA_1LC1RB_0RBHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": []
+  },
+  "1RB0LC_1RC1RE_1LA0LD_0RB0RA_1RB1RF_1RD---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0LC_1RC1RE_1LA0LD_0RB0RA_1RB1RF_1RDHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB0LC_1LA0RD_1LB1LF_0LA0RE_1RD0RA_1LD---": {
+   "roots": [],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Monotone list",
+   "prior_numbers": []
+  },
+  "1RB1RD_1LC0LE_1RA0LB_1RB---_0LF0RC_0RA1LE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1RD_1LC0LE_1RA0LB_1RBHHH_0LF0RC_0RA1LE.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v",
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Cubic Mess",
+   "prior_numbers": []
+  },
+  "1RB0RD_0LC0LF_1RD1LB_0RE---_1RA0LC_0LA1LF": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RD_0LC0LF_1RD1LB_0REHHH_1RA0LC_0LA1LF.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB1LD_1RC0RC_1LD0RE_0LB0LA_0RF1LA_---1RC": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1LD_1RC0RC_1LD0RE_0LB0LA_0RF1LA_HHH1RC.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Bouncer + Chaotic Edge",
+   "prior_numbers": []
+  },
+  "1RB1RE_1LC0RA_0RD1LB_---1RC_1LF1RE_0LB0LE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB1RE_1LC0RA_0RD1LB_HHH1RC_1LF1RE_0LB0LE.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Quadratic Mess",
+   "prior_numbers": []
+  },
+  "1RB1LC_1LA0RE_0LD---_1LB1LD_1RB1RF_0LA0RB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OneSidedWordStackReduction/M_1RB1LC_1LA0RE_0LDHHH_1LB1LD_1RB1RF_0LA0RB.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": []
+  },
+  "1RB0LD_0RC1RD_1LA1RA_1LE0LE_1RF0LA_0RA---": {
+   "roots": [
+    "BusyBeaver/BB6/NonHalt/M_1RB0LD_0RC1RD_1LA1RA_1LE0LE_1RF0LA_0RAHHH.lean"
+   ],
+   "pr": [
+    [
+     122,
+     "nonhalt",
+     "merged",
+     "87200a43401cb66e36d376cd211453dc041c9260"
+    ]
+   ],
+   "rocq": [
+    "verify/M_1RB0LD_0RC1RD_1LA1RA_1LE0LE_1RF0LA_0RAHHH.v"
+   ],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB0LF_1RC0LB_1RD1RB_1RE1RF_1LA---_0RC1LA": {
+   "roots": [],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v",
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Counter Class 2",
+   "prior_numbers": []
+  },
+  "1RB---_1RC0RA_1LD0RB_0LE0LC_1RE1LF_0RD0RB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RBHHH_1RC0RA_1LD0RB_0LE0LC_1RE1LF_0RD0RB.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic Ack-like Bell",
+   "prior_numbers": []
+  },
+  "1RB0LA_0LC0RD_0RE1LA_0RC1LB_1LE0LF_1RD---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LA_0LC0RD_0RE1LA_0RC1LB_1LE0LF_1RDHHH.lean"
+   ],
+   "pr": [
+    [
+     144,
+     "halt",
+     "closed",
+     "a2d28eb95d49cf11d1554da5c8958f6c7d8ba21a"
+    ]
+   ],
+   "rocq": [
+    "verify/PR144Loop4Mono.v"
+   ],
+   "label": "",
+   "description": "Monotone list",
+   "prior_numbers": []
+  },
+  "1RB0LC_1LC0RE_1LD1LC_1LA1RD_1RF1RB_---0RB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0LC_1LC0RE_1LD1LC_1LA1RD_1RF1RB_HHH0RB.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Cubic Mess",
+   "prior_numbers": []
+  },
+  "1RB1RF_1LC1RD_1RA1LD_1RE0LA_---0RC_0LC1RB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1RF_1LC1RD_1RA1LD_1RE0LA_HHH0RC_0LC1RB.lean"
+   ],
+   "pr": [
+    [
+     149,
+     "nonhalt",
+     "open",
+     "61e5ed02dc483f3a74338761034ddef9853639f4"
+    ]
+   ],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB0LB_1RC1LC_1LD1RE_---0LA_1LE0RF_1RA0LF": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0LB_1RC1LC_1LD1RE_HHH0LA_1LE0RF_1RA0LF.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv.v",
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": [
+    "4.927e19"
+   ]
+  },
+  "1RB0RA_1RC0RF_1RD1LE_1RE---_1LF1LE_1RA0LE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RA_1RC0RF_1RD1LE_1REHHH_1LF1LE_1RA0LE.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Structural counter + chaotic edge",
+   "prior_numbers": []
+  },
+  "1RB1LB_1RC1LE_1RD0LF_0LA0RD_---1LD_0LD1LF": {
+   "roots": [],
+   "pr": [
+    [
+     133,
+     "nonhalt",
+     "closed",
+     "6ca6774c9a0656387f163fa4e93afebc84ec1b9c"
+    ]
+   ],
+   "rocq": [
+    "verify/SOC199.v"
+   ],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB---_0RC0RD_1LD1RB_0LE0LC_1RA0LF_1LD1LE": {
+   "roots": [],
+   "pr": [
+    [
+     60,
+     "halt",
+     "open",
+     "d9055e123b87ccf59804728c015fe9760e4ecd54"
+    ]
+   ],
+   "rocq": [],
+   "label": "",
+   "description": "Cubic Mess",
+   "prior_numbers": []
+  },
+  "1RB0LB_0RC0LF_1LD1RE_0LA0RB_0RD0RF_0LA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OdometerReduction/M_1RB0LB_0RC0LF_1LD1RE_0LA0RB_0RD0RF_0LAHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_Misc.v",
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0RF_1RC0LE_1LD0LC_1RE0RD_1LB0RA_1RC---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RF_1RC0LE_1LD0LC_1RE0RD_1LB0RA_1RCHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": []
+  },
+  "1RB0RA_1LC0LE_1RA1LD_0LB1LF_1LD0RC_1LB---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OneSidedWordStackReduction/M_1RB0RA_1LC0LE_1RA1LD_0LB1LF_1LD0RC_1LBHHH.lean"
+   ],
+   "pr": [
+    [
+     130,
+     "nonhalt",
+     "closed",
+     "dc1f3e68ef2db666e89c24265895d6818effca07"
+    ],
+    [
+     138,
+     "reference",
+     "closed",
+     "eea79909212552f0bcd69158fd862d7e42f564df"
+    ]
+   ],
+   "rocq": [
+    "verify/PR130_138_NestedBouncer.v"
+   ],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB1LE_1LC0RA_0RF0LD_1LE1LA_1RC0LB_---1RC": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB1LE_1LC0RA_0RF0LD_1LE1LA_1RC0LB_HHH1RC.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Quadratic Mess",
+   "prior_numbers": []
+  },
+  "1RB1RD_0LC1RA_0RA1LC_1RA1LE_1RF0LD_---0RE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB1RD_0LC1RA_0RA1LC_1RA1LE_1RF0LD_HHH0RE.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Cubic Mess",
+   "prior_numbers": []
+  },
+  "1RB0RE_1LC1RA_1LD0LC_0RE0LA_1RA1RF_0RA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RE_1LC1RA_1LD0LC_0RE0LA_1RA1RF_0RAHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0LC_0RC0RB_1LD0RE_0LE1LF_1LA0LB_1LB---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LC_0RC0RB_1LD0RE_0LE1LF_1LA0LB_1LBHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB1LA_1LC1RD_1LA0LC_1RE0RB_1RB0RF_1RC---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1LA_1LC1RD_1LA0LC_1RE0RB_1RB0RF_1RCHHH.lean"
+   ],
+   "pr": [
+    [
+     141,
+     "equivalence",
+     "closed",
+     "4edd50c947cc2cea4bae7331e6edb198d0e742f1"
+    ]
+   ],
+   "rocq": [
+    "verify/Eqv_SOC23PairsShort.v",
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0LC_0RC1RF_1RD0RE_1LE0RA_0LA0LE_0LA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/TransducerReduction/M_1RB0LC_0RC1RF_1RD0RE_1LE0RA_0LA0LE_0LAHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB0RF_1LC1RE_0LD0LC_1RD0RB_1RA0RB_0RB---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/WordRunReduction/M_1RB0RF_1LC1RE_0LD0LC_1RD0RB_1RA0RB_0RBHHH.lean"
+   ],
+   "pr": [
+    [
+     131,
+     "equivalence",
+     "closed",
+     "5fc9cb635a9cec832bc04cf404cd34b5459f9494"
+    ]
+   ],
+   "rocq": [
+    "verify/Eqv_SOC23PairsShort.v"
+   ],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0LC_0RC1RF_1RD0RE_1LE0RA_0LA0LE_1RE---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LC_0RC1RF_1RD0RE_1LE0RA_0LA0LE_1REHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": [
+    "10^64"
+   ]
+  },
+  "1RB0LC_1RC1RE_1RD0RA_0LE0RF_1RA0LD_1LD---": {
+   "roots": [],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow bouncer counter",
+   "prior_numbers": []
+  },
+  "1RB1RE_1LC0LE_1RD0LB_0RA1RC_0RC0RF_1RA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1RE_1LC0LE_1RD0LB_0RA1RC_0RC0RF_1RAHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB0LF_1RC1RB_0RD0RC_1LE1LF_1LD---_0LB1LA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0LF_1RC1RB_0RD0RC_1LE1LF_1LDHHH_0LB1LA.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Sync bouncer counter",
+   "prior_numbers": []
+  },
+  "1RB1RE_1LC1LD_---1LA_1LB1LE_0RF0RA_1LD1RF": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB1RE_1LC1LD_HHH1LA_1LB1LE_0RF0RA_1LD1RF.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "CRYPTID",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB1LD_1RC0RC_1LD1RB_1LF0LE_0LA1LE_---1LB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1LD_1RC0RC_1LD1RB_1LF0LE_0LA1LE_HHH1LB.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow bouncer counter",
+   "prior_numbers": []
+  },
+  "1RB0RF_0LC---_1LD1LC_1RE0LA_1RA1RD_0RD0RF": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RF_0LCHHH_1LD1LC_1RE0LA_1RA1RD_0RD0RF.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic Bell Class 1",
+   "prior_numbers": []
+  },
+  "1RB1LA_1RC0RF_1RD---_0LE1RB_---0LA_1LD1RF": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1LA_1RC0RF_1RDHHH_0LE1RB_HHH0LA_1LD1RF.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv.v",
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Cubic Mess",
+   "prior_numbers": [
+    "10^14"
+   ]
+  },
+  "1RB0RF_1LC0RA_0LD0LB_1RD1LE_0RC0RA_1RA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RF_1LC0RA_0LD0LB_1RD1LE_0RC0RA_1RAHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB1LB_0RC0LD_1LD1RE_1RC0LA_1RD1RF_0RD---": {
+   "roots": [],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB0RF_1LC---_1RD0LC_0RE0RD_1LF1LC_1LE1RA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RF_1LCHHH_1RD0LC_0RE0RD_1LF1LC_1LE1RA.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB0RC_1LC0RB_1RE1LD_0LB0LF_---0RA_1LB1LD": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0RC_1LC0RB_1RE1LD_0LB0LF_HHH0RA_1LB1LD.lean"
+   ],
+   "pr": [
+    [
+     9,
+     "reference",
+     "closed",
+     "3525b4bcc1b2ea859bfb5a13356f0aa6e0422864"
+    ]
+   ],
+   "rocq": [
+    "verify/Eqv_RegularPairs.v"
+   ],
+   "label": "",
+   "description": "Spaghetti",
+   "prior_numbers": []
+  },
+  "1RB0LA_0RC0RB_1LD1LA_1LC1RE_1RF0RD_1LC---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LA_0RC0RB_1LD1LA_1LC1RE_1RF0RD_1LCHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB0RE_1RC0RC_1LD---_0LB1LE_1RF0LD_1RA1RF": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0RE_1RC0RC_1LDHHH_0LB1LE_1RF0LD_1RA1RF.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic 1dCA-like in bell",
+   "prior_numbers": []
+  },
+  "1RB0LE_1LC0RA_1LD0RC_1LE1LF_1LA0LC_0LA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0LE_1LC0RA_1LD0RC_1LE1LF_1LA0LC_0LAHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Chaotic Bell Class 3",
+   "prior_numbers": []
+  },
+  "1RB0LD_1RC---_0RD0RE_1LE0RF_0LA0LD_1RD0RB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LD_1RCHHH_0RD0RE_1LE0RF_0LA0LD_1RD0RB.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic Bell Class 2",
+   "prior_numbers": []
+  },
+  "1RB0LD_0LC0RE_1LA0RD_0RB0LD_1RC1RF_1RA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OdometerReduction/M_1RB0LD_0LC0RE_1LA0RD_0RB0LD_1RC1RF_1RAHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB1RA_1LC0RD_1LD1LB_1LE0LF_0RA---_0LB0LF": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1RA_1LC0RD_1LD1LB_1LE0LF_0RAHHH_0LB0LF.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic Bell Class 1",
+   "prior_numbers": []
+  },
+  "1RB0LC_0RC0RE_1RD1LF_1LE0RA_0LA0LE_0RB---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LC_0RC0RE_1RD1LF_1LE0RA_0LA0LE_0RBHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB0LC_1RC1RA_1RD0RF_0LE---_1LA1LE_0RA0RF": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LC_1RC1RA_1RD0RF_0LEHHH_1LA1LE_0RA0RF.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic Bell Class 1",
+   "prior_numbers": []
+  },
+  "1RB0LC_1LA1RD_1LA1LF_0RE---_1RA1RE_0RB0LA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OneSidedWordStackReduction/M_1RB0LC_1LA1RD_1LA1LF_0REHHH_1RA1RE_0RB0LA.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": []
+  },
+  "1RB0LA_1RC1RA_1RD1RE_1LC---_0RB1LF_1RA0LE": {
+   "roots": [],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Counter Class 2",
+   "prior_numbers": []
+  },
+  "1RB0RD_1LC1RE_1LD0LC_0LE0LC_0RA0RF_1RA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0RD_1LC1RE_1LD0LC_0LE0LC_0RA0RF_1RAHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0LD_1LC1RE_1LF0RA_1LA1LD_1RC0RE_---1LC": {
+   "roots": [],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0RA_1RC1RF_1LD0LC_1RA1LE_1RA0LC_---0RD": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RA_1RC1RF_1LD0LC_1RA1LE_1RA0LC_HHH0RD.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": []
+  },
+  "1RB0LC_1RC1RA_1RD0RF_0LE---_1LA1LE_0RA1LD": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LC_1RC1RA_1RD0RF_0LEHHH_1LA1LE_0RA1LD.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": []
+  },
+  "1RB1LB_1RC1LD_1LA1RE_1RD0LA_0RB0RF_0RA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1LB_1RC1LD_1LA1RE_1RD0LA_0RB0RF_0RAHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB0RB_1LC---_0LA1LD_1RE0LC_1RF1RE_1RA0RD": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0RB_1LCHHH_0LA1LD_1RE0LC_1RF1RE_1RA0RD.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic 1dCA-like in bell",
+   "prior_numbers": []
+  },
+  "1RB1LC_1LC0RF_0LF1LD_0LE---_1RF1LC_1LE0RA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1LC_1LC0RF_0LF1LD_0LEHHH_1RF1LC_1LE0RA.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_RegularPairs.v"
+   ],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB0LC_1LA0RD_0LD1LF_0RE0RA_1LB1RE_0LB---": {
+   "roots": [],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic Bell Class 3",
+   "prior_numbers": []
+  },
+  "1RB0RE_1LC0RA_1LA1LD_1LA---_0RF0LB_0LD1RE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0RE_1LC0RA_1LA1LD_1LAHHH_0RF0LB_0LD1RE.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Cubic Mess",
+   "prior_numbers": []
+  },
+  "1RB0LD_0RC0LE_1RD1RA_0RE1RF_1LF0RC_0LA---": {
+   "roots": [],
+   "pr": [
+    [
+     106,
+     "halt",
+     "open",
+     "1ac594f3d7ba61e7ab036a89e61d8cf446a27c63"
+    ]
+   ],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": [
+    "1e15.58555"
+   ]
+  },
+  "1RB1LB_1LC0LD_---1LD_1RE0LA_0RF1RD_1RA1RE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OneSidedWordStackReduction/M_1RB1LB_1LC0LD_HHH1LD_1RE0LA_0RF1RD_1RA1RE.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": []
+  },
+  "1RB---_0LC0RB_1RA1LD_1LE1LF_1LB0LF_0RC0LA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RBHHH_0LC0RB_1RA1LD_1LE1LF_1LB0LF_0RC0LA.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0RE_1LC1LF_1RA1LD_0LB---_1RF1LE_0LB0RA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0RE_1LC1LF_1RA1LD_0LBHHH_1RF1LE_0LB0RA.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB0LF_0LC0RE_0RA1LD_1LB0LD_0RA1RC_1LA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LF_0LC0RE_0RA1LD_1LB0LD_0RA1RC_1LAHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": []
+  },
+  "1RB1RA_1LC0LF_1RA1LD_1LB1LE_0LC0RD_---0RA": {
+   "roots": [],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Spaghetti",
+   "prior_numbers": []
+  },
+  "1RB0LF_1RC0RB_0RD0RA_1RE1LE_1RF---_1LA1LF": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LF_1RC0RB_0RD0RA_1RE1LE_1RFHHH_1LA1LF.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_Misc.v"
+   ],
+   "label": "",
+   "description": "Structural counter + chaotic edge",
+   "prior_numbers": []
+  },
+  "1RB0RA_1RC0RC_1LD0LE_1RA1LC_1LC0LF_0LC---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OdometerReduction/M_1RB0RA_1RC0RC_1LD0LE_1RA1LC_1LC0LF_0LCHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB---_1LC0LC_1RD1LB_1LE1RD_0LA1LF_1LD0RF": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RBHHH_1LC0LC_1RD1LB_1LE1RD_0LA1LF_1LD0RF.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow structural counter",
+   "prior_numbers": []
+  },
+  "1RB---_0LC0RB_1RA1LD_0RD1LE_1LF0LA_1LB0LE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RBHHH_0LC0RB_1RA1LD_0RD1LE_1LF0LA_1LB0LE.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB1LA_1LC0RE_1LF1LD_1RE0LC_1LB1RA_---0LA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB1LA_1LC0RE_1LF1LD_1RE0LC_1LB1RA_HHH0LA.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB1RF_1RC0RB_0RD1LF_1LE1RE_1LA---_1RA0LC": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1RF_1RC0RB_0RD1LF_1LE1RE_1LAHHH_1RA0LC.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Cubic Mess",
+   "prior_numbers": []
+  },
+  "1RB0RE_1LC0RD_1LD0LD_1RA0LC_1RA1RF_1RA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RE_1LC0RD_1LD0LD_1RA0LC_1RA1RF_1RAHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 2",
+   "prior_numbers": []
+  },
+  "1RB0RA_0LC0RE_1LE1LD_0LE---_1LF0LC_1RA1LE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RA_0LC0RE_1LE1LD_0LEHHH_1LF0LC_1RA1LE.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0LF_1RC0RB_1LD0RA_0LE0LC_1LB1LF_1LD---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LF_1RC0RB_1LD0RA_0LE0LC_1LB1LF_1LDHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": []
+  },
+  "1RB1RF_1LC---_1LE1RD_1RA0RC_0LF0LA_0LD0RB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB1RF_1LCHHH_1LE1RD_1RA0RC_0LF0LA_0LD0RB.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Quadratic Mess",
+   "prior_numbers": []
+  },
+  "1RB0RC_1LC1RF_1RE0LD_1LC1LA_---1RD_0RB0RA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OneSidedWordStackReduction/M_1RB0RC_1LC1RF_1RE0LD_1LC1LA_HHH1RD_0RB0RA.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB---_1LC1RE_0LD0LC_1RD0RB_1RF0RB_0LF1RA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/WordRunReduction/M_1RBHHH_1LC1RE_0LD0LC_1RD0RB_1RF0RB_0LF1RA.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB1RE_1LC1LA_1RA0LD_1LC0LE_0LF0RA_---1RC": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1RE_1LC1LA_1RA0LD_1LC0LE_0LF0RA_HHH1RC.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Shift-overflow bouncer counter",
+   "prior_numbers": []
+  },
+  "1RB0LC_0RC0RB_1LD0RE_0LE1LF_1LA0LB_0LD---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LC_0RC0RB_1LD0RE_0LE1LF_1LA0LB_0LDHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB0LD_0RC1RA_1RD1RB_1RE1LE_1LF0LA_---1LA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OneSidedWordStackReduction/M_1RB0LD_0RC1RA_1RD1RB_1RE1LE_1LF0LA_HHH1LA.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": []
+  },
+  "1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_---0LA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_HHH0LA.lean"
+   ],
+   "pr": [
+    [
+     11,
+     "reference",
+     "closed",
+     "d74aa1951304afa1bf94262854cd0ba24fc425a3"
+    ]
+   ],
+   "rocq": [
+    "verify/Eqv_RegularPairs.v"
+   ],
+   "label": "",
+   "description": "Quadratic Mess",
+   "prior_numbers": []
+  },
+  "1RB0LC_1RC0RA_1LD1LA_1RE1LD_---1RF_0RD1RA": {
+   "roots": [],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA1RF_0RE---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA1RF_0REHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB1LC_1LC0RD_0LE1LA_0RF1RA_1LA0LA_---0RB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1LC_1LC0RD_0LE1LA_0RF1RA_1LA0LA_HHH0RB.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Quadratic Mess",
+   "prior_numbers": []
+  },
+  "1RB0RF_1LC---_1LF1LD_1RE0LD_0RC0RE_1LC1RA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RF_1LCHHH_1LF1LD_1RE0LD_0RC0RE_1LC1RA.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB0RE_1LC---_0RA0LD_1LC1LD_1RF0LA_1RC1RE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0RE_1LCHHH_0RA0LD_1LC1LD_1RF0LA_1RC1RE.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": []
+  },
+  "1RB1RD_1LC0RD_1RF1RB_1LE0RA_0LB0LE_---0RC": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB1RD_1LC0RD_1RF1RB_1LE0RA_0LB0LE_HHH0RC.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_Misc.v"
+   ],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB0LE_0RC0RA_1LD0LC_1LA0LB_1RA1LF_---0LC": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LE_0RC0RA_1LD0LC_1LA0LB_1RA1LF_HHH0LC.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow bouncer counter",
+   "prior_numbers": []
+  },
+  "1RB0LC_0RC1RF_1RD0RE_1LE0RA_0LA0LE_0RE---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LC_0RC1RF_1RD0RE_1LE0RA_0LA0LE_0REHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB1RC_1LC0RE_1LD0LB_1RA1LC_1RA1RF_---1RD": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1RC_1LC0RE_1LD0LB_1RA1LC_1RA1RF_HHH1RD.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow bouncer counter",
+   "prior_numbers": []
+  },
+  "1RB0LD_0RC1RA_1LD1RC_1LE0RF_---1LA_1LF0LA": {
+   "roots": [],
+   "pr": [
+    [
+     124,
+     "nonhalt",
+     "merged",
+     "2fe45eb32286031899b2bedd625a728a4279fc2c"
+    ]
+   ],
+   "rocq": [
+    "verify/M_1RB0LD_0RC1RA_1LD1RC_1LE0RF_HHH1LA_1LF0LA.v"
+   ],
+   "label": "",
+   "description": "Bouncer + Chaotic Edge",
+   "prior_numbers": []
+  },
+  "1RB1LE_1RC1RA_0LD1RB_1LE1LD_1RF0LA_---0RE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB1LE_1RC1RA_0LD1RB_1LE1LD_1RF0LA_HHH0RE.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Cubic Mess",
+   "prior_numbers": []
+  },
+  "1RB0RA_1LC0RD_0LD0LB_1RA0LE_1LF---_0RD1LB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OneSidedWordStackReduction/M_1RB0RA_1LC0RD_0LD0LB_1RA0LE_1LFHHH_0RD1LB.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Structural counter + chaotic edge",
+   "prior_numbers": []
+  },
+  "1RB1RE_1LC0LD_1RA0LD_1LA1LB_0RC1RF_1RC---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1RE_1LC0LD_1RA0LD_1LA1LB_0RC1RF_1RCHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB1RA_1LC1LB_1RE0LD_1RA0LB_---0RF_1RC0RA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1RA_1LC1LB_1RE0LD_1RA0LB_HHH0RF_1RC0RA.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Cubic Mess",
+   "prior_numbers": []
+  },
+  "1RB1RD_1LC---_1RF0LD_0RE1LC_1RA1RF_1RE0LF": {
+   "roots": [],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Counter Class 2",
+   "prior_numbers": []
+  },
+  "1RB---_1RC0LE_0LD0RF_1LB0RE_0RC0LE_1RD1RA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OdometerReduction/M_1RBHHH_1RC0LE_0LD0RF_1LB0RE_0RC0LE_1RD1RA.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0LF_1RC1RB_1RD0RA_1RE0RE_1LF---_0LD1LA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0LF_1RC1RB_1RD0RA_1RE0RE_1LFHHH_0LD1LA.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic 1dCA-like in bell",
+   "prior_numbers": []
+  },
+  "1RB0RD_1RC0RE_1RD1LB_0LE0RF_1RA0LD_1LD---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0RD_1RC0RE_1RD1LB_0LE0RF_1RA0LD_1LDHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic 1dCA-like in bouncer",
+   "prior_numbers": []
+  },
+  "1RB1LA_1LC0RE_---0LD_1RE0LF_1RA1RE_1LA0LB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1LA_1LC0RE_HHH0LD_1RE0LF_1RA1RE_1LA0LB.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Cubic Mess",
+   "prior_numbers": []
+  },
+  "1RB---_1RC0RD_1RD1RA_1LE1RB_0LF0LE_1RF0RD": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/WordRunReduction/M_1RBHHH_1RC0RD_1RD1RA_1LE1RB_0LF0LE_1RF0RD.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0LF_1LC1RF_---1LD_0LE0LB_0RA0LA_0RA1RB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0LF_1LC1RF_HHH1LD_0LE0LB_0RA0LA_0RA1RB.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic Bell Class 3",
+   "prior_numbers": []
+  },
+  "1RB1RA_1LC0RC_1RE0LD_0RE0LF_1RA---_1RB1LF": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1RA_1LC0RC_1RE0LD_0RE0LF_1RAHHH_1RB1LF.lean"
+   ],
+   "pr": [
+    [
+     139,
+     "equivalence",
+     "closed",
+     "edb5bcb17cb3e0ba77d35dc6d24b49944ba71a5e"
+    ],
+    [
+     140,
+     "equivalence",
+     "closed",
+     "c6cc14964d8f60670d167f38a58d4d14acf7d5f9"
+    ]
+   ],
+   "rocq": [
+    "verify/Eqv_CarryWaveShort.v",
+    "verify/Eqv_WordPairs.v",
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Cubic Mess",
+   "prior_numbers": []
+  },
+  "1RB0LD_1LC1RD_0LE1LA_0RB1RD_---0LF_1RA1LF": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0LD_1LC1RD_0LE1LA_0RB1RD_HHH0LF_1RA1LF.lean"
+   ],
+   "pr": [
+    [
+     140,
+     "equivalence",
+     "closed",
+     "c6cc14964d8f60670d167f38a58d4d14acf7d5f9"
+    ]
+   ],
+   "rocq": [
+    "verify/Eqv_CarryWaveShort.v",
+    "verify/Eqv_Misc.v"
+   ],
+   "label": "",
+   "description": "Cubic Mess",
+   "prior_numbers": []
+  },
+  "1RB0LD_1RC1RF_1LA0RA_0LA0LE_1LD1LA_0RB---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB0LD_1RC1RF_1LA0RA_0LA0LE_1LD1LA_0RBHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/1RB0LD_1RC1RF_1LA0RA_0LA0LE_1LD1LA_0RB---.v"
+   ],
+   "label": "CRYPTID",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB0RA_1LC0RA_0LF0LD_1LE---_0LC0LB_1LA0RE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RA_1LC0RA_0LF0LD_1LEHHH_0LC0LB_1LA0RE.lean"
+   ],
+   "pr": [
+    [
+     142,
+     "equivalence",
+     "closed",
+     "62aff3e053f75cd79729b3d95c10b167d5ebfafb"
+    ]
+   ],
+   "rocq": [
+    "verify/Eqv_F11ShieldShort.v"
+   ],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": []
+  },
+  "1RB0RF_1RC1RE_0LD---_1LE1LD_1RF0RF_0RA0LB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RF_1RC1RE_0LDHHH_1LE1LD_1RF0RF_0RA0LB.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_Misc.v"
+   ],
+   "label": "",
+   "description": "Spaghetti",
+   "prior_numbers": []
+  },
+  "1RB1RC_1RC1RB_1LD0RA_1LE1LD_1LF0LC_0LA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1RC_1RC1RB_1LD0RA_1LE1LD_1LF0LC_0LAHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic 1dCA-like in bell",
+   "prior_numbers": []
+  },
+  "1RB0RF_1RC1RF_1LD0LE_---1LC_1RA1LE_1LC1RB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB0RF_1RC1RF_1LD0LE_HHH1LC_1RA1LE_1LC1RB.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Quadratic Mess",
+   "prior_numbers": []
+  },
+  "1RB---_1RC1RB_1LD0RB_1LE0LD_0LF0LC_1LA1RA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RBHHH_1RC1RB_1LD0RB_1LE0LD_0LF0LC_1LA1RA.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Structural counter + chaotic edge",
+   "prior_numbers": []
+  },
+  "1RB0RC_1LC0RD_0LD0LC_1RE0LA_0LE1RF_0RA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RC_1LC0RD_0LD0LC_1RE0LA_0LE1RF_0RAHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB0RC_1LC0RE_0LD0LB_1RA1LE_1LB1RF_---0RD": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/WordRunReduction/M_1RB0RC_1LC0RE_0LD0LB_1RA1LE_1LB1RF_HHH0RD.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0RE_1LC0RA_0LD1LB_1LA1LE_0LB0LF_1LD---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RE_1LC0RA_0LD1LB_1LA1LE_0LB0LF_1LDHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB0LE_1LB1RC_0RF0RD_1RE0LA_1LA1RE_---0RB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0LE_1LB1RC_0RF0RD_1RE0LA_1LA1RE_HHH0RB.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Quadratic Mess",
+   "prior_numbers": []
+  },
+  "1RB0LF_0LC1LB_0RD1LA_1RE0RA_---1RD_1RC1LF": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0LF_0LC1LB_0RD1LA_1RE0RA_HHH1RD_1RC1LF.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": []
+  },
+  "1RB1LC_1LA---_1LD0LA_1RE0LE_0RF1RE_1LB1RD": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1LC_1LAHHH_1LD0LA_1RE0LE_0RF1RE_1LB1RD.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic Ack-like Bell",
+   "prior_numbers": []
+  },
+  "1RB1RF_1LC0RB_1RD0LC_1LE1RA_0RC1LB_---1RE": {
+   "roots": [],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": []
+  },
+  "1RB0LF_0RC0RB_1LC1LD_1RE0RD_---0RA_1LA0LF": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LF_0RC0RB_1LC1LD_1RE0RD_HHH0RA_1LA0LF.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": []
+  },
+  "1RB1RA_1RC1LB_1LD0RA_---0LE_1LC0LF_1RE0LB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1RA_1RC1LB_1LD0RA_HHH0LE_1LC0LF_1RE0LB.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_Misc.v"
+   ],
+   "label": "",
+   "description": "Cubic Mess",
+   "prior_numbers": []
+  },
+  "1RB1LC_1LA1RD_1LA0LA_1LD0RE_0RF1RB_---0RC": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1LC_1LA1RD_1LA0LA_1LD0RE_0RF1RB_HHH0RC.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB1RD_1LC0LC_1RD1LB_1RF0RE_0RA1RE_---1RB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1RD_1LC0LC_1RD1LB_1RF0RE_0RA1RE_HHH1RB.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow bouncer counter",
+   "prior_numbers": []
+  },
+  "1RB1RD_1LC0RD_1RE0LD_0RE0LF_0LB0RA_0LC---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OdometerReduction/M_1RB1RD_1LC0RD_1RE0LD_0RE0LF_0LB0RA_0LCHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0LD_0RC1RA_1RD1RF_1LA0LE_0RA0LC_0RA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OneSidedWordStackReduction/M_1RB0LD_0RC1RA_1RD1RF_1LA0LE_0RA0LC_0RAHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow structural counter",
+   "prior_numbers": []
+  },
+  "1RB1LB_1LC0RE_0LE0LD_0LC---_1LA0RF_1RE1LC": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OneSidedWordStackReduction/M_1RB1LB_1LC0RE_0LE0LD_0LCHHH_1LA0RF_1RE1LC.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": []
+  },
+  "1RB1RF_1LC1LF_0RE1LD_0LB1LD_---1RC_1RA0RD": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB1RF_1LC1LF_0RE1LD_0LB1LD_HHH1RC_1RA0RD.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Cubic Mess",
+   "prior_numbers": []
+  },
+  "1RB1LA_1LC1RD_1LA0LC_1RE0RB_1RF0LE_1RA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1LA_1LC1RD_1LA0LC_1RE0RB_1RF0LE_1RAHHH.lean"
+   ],
+   "pr": [
+    [
+     40,
+     "reference",
+     "open",
+     "069dc1eb72df69dfa595f491b5c315c3ce424ac6"
+    ]
+   ],
+   "rocq": [
+    "verify/Eqv_WordPairs.v"
+   ],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB1RE_1RC0LD_1LB---_1RA1LD_1RA0RF_1RE0LC": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1RE_1RC0LD_1LBHHH_1RA1LD_1RA0RF_1RE0LC.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Bouncer + Chaotic Edge",
+   "prior_numbers": []
+  },
+  "1RB1RC_1LC1LC_1RE0LD_1LB1RF_---1RA_0RD1RD": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB1RC_1LC1LC_1RE0LD_1LB1RF_HHH1RA_0RD1RD.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Quadratic Mess",
+   "prior_numbers": []
+  },
+  "1RB1RF_0LC0RF_1RD1LC_---0LE_0RC1LF_1RA0LE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB1RF_0LC0RF_1RD1LC_HHH0LE_0RC1LF_1RA0LE.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Cubic Mess",
+   "prior_numbers": [
+    "2.8e13"
+   ]
+  },
+  "1RB1RA_1LC0RE_1LE0LD_0LB1LB_1RA0LF_1LD---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1RA_1LC0RE_1LE0LD_0LB1LB_1RA0LF_1LDHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": []
+  },
+  "1RB0LD_1LC0RE_---1LD_1LE1LA_1RA0LF_1LC1RE": {
+   "roots": [
+    "BusyBeaver/BB6/NonHalt/M_1RB0LD_1LC0RE_HHH1LD_1LE1LA_1RA0LF_1LC1RE.lean"
+   ],
+   "pr": [
+    [
+     123,
+     "nonhalt",
+     "merged",
+     "e51ee8a9d6877f8d04384fc0546e9ce124e7c5e4"
+    ]
+   ],
+   "rocq": [
+    "verify/M_1RB0LD_1LC0RE_HHH1LD_1LE1LA_1RA0LF_1LC1RE.v"
+   ],
+   "label": "",
+   "description": "Spaghetti",
+   "prior_numbers": []
+  },
+  "1RB1RF_1LC1RE_0LD0LC_1RD0RB_1RA0RB_1RC---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/WordRunReduction/M_1RB1RF_1LC1RE_0LD0LC_1RD0RB_1RA0RB_1RCHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_WordPairs.v"
+   ],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0RE_1LC1RD_1LA0LC_0RA1RF_1RD0LB_1RA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OneSidedWordStackReduction/M_1RB0RE_1LC1RD_1LA0LC_0RA1RF_1RD0LB_1RAHHH.lean"
+   ],
+   "pr": [
+    [
+     138,
+     "nonhalt",
+     "closed",
+     "eea79909212552f0bcd69158fd862d7e42f564df"
+    ]
+   ],
+   "rocq": [
+    "verify/PR130_138_NestedBouncer.v"
+   ],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB0LF_1LC0RC_1RA1LD_0RB0LE_1LC0LB_---1LA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OneSidedWordStackReduction/M_1RB0LF_1LC0RC_1RA1LD_0RB0LE_1LC0LB_HHH1LA.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v2.v"
+   ],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB1RF_1LC0LB_1RE1LD_1RE0LB_1RA0RE_---0RC": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1RF_1LC0LB_1RE1LD_1RE0LB_1RA0RE_HHH0RC.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": []
+  },
+  "1RB0LB_1RC1LE_1LD0RF_---1LB_0LA0LC_1LB1RA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0LB_1RC1LE_1LD0RF_HHH1LB_0LA0LC_1LB1RA.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Spaghetti",
+   "prior_numbers": []
+  },
+  "1RB1RE_0LC1RF_---1LD_1LE0LD_1LA1LB_1RF0RA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1RE_0LC1RF_HHH1LD_1LE0LD_1LA1LB_1RF0RA.lean"
+   ],
+   "pr": [
+    [
+     7,
+     "reference",
+     "closed",
+     "0b30894abf9b5d21ab3320520cc2a66615fa436e"
+    ]
+   ],
+   "rocq": [
+    "verify/Eqv_RegularPairs.v"
+   ],
+   "label": "",
+   "description": "Quadratic Mess",
+   "prior_numbers": []
+  },
+  "1RB0RA_1LC1RA_0LD1LD_0LE0LC_1LA0LF_---1LC": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RA_1LC1RA_0LD1LD_0LE0LC_1LA0LF_HHH1LC.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic Fractal Type 1",
+   "prior_numbers": []
+  },
+  "1RB0LD_1RC1RA_1LD0RB_1LE1LA_1RF0RC_---1RE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB0LD_1RC1RA_1LD0RB_1LE1LA_1RF0RC_HHH1RE.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "CRYPTID",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB0RB_1LC0LE_1RD1LB_1RA0RD_1LB0LF_0LB---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OdometerReduction/M_1RB0RB_1LC0LE_1RD1LB_1RA0RD_1LB0LF_0LBHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB1RA_1RC0RF_1RD0RD_1LE---_0LC1LF_1RA0LE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1RA_1RC0RF_1RD0RD_1LEHHH_0LC1LF_1RA0LE.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic 1dCA-like in bell",
+   "prior_numbers": []
+  },
+  "1RB0RC_1LC1LA_1RD0LB_1RE1RC_1RA0RF_1RC---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RC_1LC1LA_1RD0LB_1RE1RC_1RA0RF_1RCHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": []
+  },
+  "1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_1LB---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_1LBHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB0RB_1LC1RA_0LE1LD_0RE1LF_---1LA_1LD0LC": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0RB_1LC1RA_0LE1LD_0RE1LF_HHH1LA_1LD0LC.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow bouncer counter",
+   "prior_numbers": []
+  },
+  "1RB1LD_1RC1RF_1LA1RD_1RE0LB_---0RA_0LA1RC": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1LD_1RC1RF_1LA1RD_1RE0LB_HHH0RA_0LA1RC.lean"
+   ],
+   "pr": [
+    [
+     147,
+     "nonhalt",
+     "open",
+     "9518a5c8cedfd687b4c3ba8b803b6864976528d4"
+    ]
+   ],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB0RB_1LC1RA_0LF0LD_1LE1RB_1RA1LC_---1LA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RB_1LC1RA_0LF0LD_1LE1RB_1RA1LC_HHH1LA.lean",
+    "BusyBeaver/BB6/Accelerations/WordRunReduction/M_1RB0RB_1LC1RA_0LF0LD_1LE1RB_1RA1LC_HHH1LA.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow bouncer counter",
+   "prior_numbers": []
+  },
+  "1RB0RD_1LC0RA_1LA0LB_1RE0LC_1LD1RF_0RB---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0RD_1LC0RA_1LA0LB_1RE0LC_1LD1RF_0RBHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic Bell Class 3",
+   "prior_numbers": []
+  },
+  "1RB1RE_1RC0RF_0LD---_1LE1LD_1RA0LB_0RE1LC": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1RE_1RC0RF_0LDHHH_1LE1LD_1RA0LB_0RE1LC.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": []
+  },
+  "1RB1LE_1RC0RD_1LD0RE_0LA0LC_1LC1RF_---0RA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/WordRunReduction/M_1RB1LE_1RC0RD_1LD0RE_0LA0LC_1LC1RF_HHH0RA.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB1RB_1LC0RE_---1LD_0RA1LB_1RA1LF_0LE1LE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB1RB_1LC0RE_HHH1LD_0RA1LB_1RA1LF_0LE1LE.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Quadratic Mess",
+   "prior_numbers": []
+  },
+  "1RB1LA_0LC0RE_1LD1LB_1RE1LF_1RC0RA_0RC---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1LA_0LC0RE_1LD1LB_1RE1LF_1RC0RA_0RCHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB0LC_0RC0RB_1LD0RE_0LE1LF_1LA0LB_0LB---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LC_0RC0RB_1LD0RE_0LE1LF_1LA0LB_0LBHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB0LA_0RC0RB_1LD1LA_1LC1RE_1RF0RD_1LA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LA_0RC0RB_1LD1LA_1LC1RE_1RF0RD_1LAHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB0LE_0RC1RA_1RD0RF_0LE1LD_1RA1LC_---0RE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LE_0RC1RA_1RD0RF_0LE1LD_1RA1LC_HHH0RE.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic Bell Class 1",
+   "prior_numbers": []
+  },
+  "1RB1RD_0RC0RD_0LD1LE_1LC0RB_1LF---_1LA0LE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1RD_0RC0RD_0LD1LE_1LC0RB_1LFHHH_1LA0LE.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Cubic Mess",
+   "prior_numbers": []
+  },
+  "1RB1RF_1RC0RF_0RD0LC_1LE1RA_1LC---_0LD0RE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1RF_1RC0RF_0RD0LC_1LE1RA_1LCHHH_0LD0RE.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0LC_1LA1RE_1LD1RE_1RE0LA_0RA1RF_0RB---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LC_1LA1RE_1LD1RE_1RE0LA_0RA1RF_0RBHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_RegularPairs.v"
+   ],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB1LA_1RC0LD_1LB0RE_0LA0LC_0RD1RF_0RB---": {
+   "roots": [],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic Bell Class 3",
+   "prior_numbers": []
+  },
+  "1RB1LA_1LC1RD_1LA0LC_1RE0RB_1RF1RC_1RA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1LA_1LC1RD_1LA0LC_1RE0RB_1RF1RC_1RAHHH.lean"
+   ],
+   "pr": [
+    [
+     40,
+     "reference",
+     "open",
+     "069dc1eb72df69dfa595f491b5c315c3ce424ac6"
+    ]
+   ],
+   "rocq": [
+    "verify/Eqv_WordPairs.v"
+   ],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB1LD_1RC0RB_1LA1RC_1LE0LA_1LF---_1LC---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1LD_1RC0RB_1LA1RC_1LE0LA_1LFHHH_1LCHHH.lean"
+   ],
+   "pr": [
+    [
+     40,
+     "reference",
+     "open",
+     "069dc1eb72df69dfa595f491b5c315c3ce424ac6"
+    ]
+   ],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0LD_0RC0RF_1LD0RB_1LE---_0LA0LB_0LE0RA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LD_0RC0RF_1LD0RB_1LEHHH_0LA0LB_0LE0RA.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Quadratic Mess",
+   "prior_numbers": []
+  },
+  "1RB0RB_0LC0RA_1LE1LD_0LE---_1LF0LC_1RA1LB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0RB_0LC0RA_1LE1LD_0LEHHH_1LF0LC_1RA1LB.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Bell eats counter",
+   "prior_numbers": []
+  },
+  "1RB1LD_1RC0LA_0RD1RB_1RE0RF_0LA1LE_---0RA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1LD_1RC0LA_0RD1RB_1RE0RF_0LA1LE_HHH0RA.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic Bell Class 1",
+   "prior_numbers": []
+  },
+  "1RB0LC_0RC1RF_1RD0RE_1LE0RA_0LA0LE_1LD---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/TransducerReduction/M_1RB0LC_0RC1RF_1RD0RE_1LE0RA_0LA0LE_1LDHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB0LA_1RC---_0LD1RD_0RB0RE_0RF0LD_1LF0LA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0LA_1RCHHH_0LD1RD_0RB0RE_0RF0LD_1LF0LA.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Translated Counter",
+   "prior_numbers": []
+  },
+  "1RB0LF_1LC1RA_0RE0RD_---1LE_1LF1RC_1LC1LA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB0LF_1LC1RA_0RE0RD_HHH1LE_1LF1RC_1LC1LA.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Quadratic Mess",
+   "prior_numbers": []
+  },
+  "1RB1LB_1RC0RD_0LA1RE_0RF1LC_1LA0RB_---1LC": {
+   "roots": [],
+   "pr": [
+    [
+     66,
+     "halt",
+     "open",
+     "d518d258ea58ebaa0a5bfe593cf5a8e0b3b9c7e4"
+    ]
+   ],
+   "rocq": [
+    "verify/Eqv_WordPairs.v"
+   ],
+   "label": "",
+   "description": "Shift-overflow bouncer counter",
+   "prior_numbers": []
+  },
+  "1RB0RD_0RC1RE_1RD0LA_1LE1LC_1RF0LD_---0RA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB0RD_0RC1RE_1RD0LA_1LE1LC_1RF0LD_HHH0RA.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "CRYPTID",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB1LC_1LA0RE_0LD---_1RE0LF_1RF0RD_1LD0LB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1LC_1LA0RE_0LDHHH_1RE0LF_1RF0RD_1LD0LB.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic Bell Class 3",
+   "prior_numbers": []
+  },
+  "1RB1RA_1RC1LB_1LD0RA_1LB0LE_1LF1LD_---0LD": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1RA_1RC1LB_1LD0RA_1LB0LE_1LF1LD_HHH0LD.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Cubic Mess",
+   "prior_numbers": []
+  },
+  "1RB1RE_1RC0RF_1LD1RA_1LB1LD_1RC0RC_---0LD": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OneSidedWordStackReduction/M_1RB1RE_1RC0RF_1LD1RA_1LB1LD_1RC0RC_HHH0LD.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Spaghetti",
+   "prior_numbers": []
+  },
+  "1RB1LC_1RC0LD_1LA0RB_1LB1LE_1RF0LA_---0RE": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB1LC_1RC0LD_1LA0RB_1LB1LE_1RF0LA_HHH0RE.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Quadratic Mess",
+   "prior_numbers": []
+  },
+  "1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA1RF_0LD---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/TransducerReduction/M_1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA1RF_0LDHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB---_0RC1RC_1RD0LE_1RE0RB_1LF0RA_1LC1LF": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RBHHH_0RC1RC_1RD0LE_1RE0RB_1LF0RA_1LC1LF.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": []
+  },
+  "1RB0LD_1LC1RE_1LA1RC_1RA0LC_0RF---_0LD1RB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0LD_1LC1RE_1LA1RC_1RA0LC_0RFHHH_0LD1RB.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB1LD_1LC0RC_0RF1RA_0LE1LA_1RC0LA_---0RB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1LD_1LC0RC_0RF1RA_0LE1LA_1RC0LA_HHH0RB.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Quadratic Mess",
+   "prior_numbers": []
+  },
+  "1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_0RA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/TransducerReduction/M_1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_0RAHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA0RF_1RD---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA0RF_1RDHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB1RD_1LC0LC_0RD0LB_1RF0LE_0RD---_0RA1RC": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1RD_1LC0LC_0RD0LB_1RF0LE_0RDHHH_0RA1RC.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_v3.v"
+   ],
+   "label": "",
+   "description": "Chaotic 1dCA-like in bouncer",
+   "prior_numbers": []
+  },
+  "1RB0LC_0RC0RF_1RD0RE_1LE0RA_0LA0LE_0LD---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/TransducerReduction/M_1RB0LC_0RC0RF_1RD0RE_1LE0RA_0LA0LE_0LDHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB1LD_0RC0LF_1LD1RE_0LA0RB_0RD1RB_0LD---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OdometerReduction/M_1RB1LD_0RC0LF_1LD1RE_0LA0RB_0RD1RB_0LDHHH.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow counter",
+   "prior_numbers": []
+  },
+  "1RB0RD_1RC1LE_1LD---_1RF0LE_1LD1LE_1RA0RF": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RD_1RC1LE_1LDHHH_1RF0LE_1LD1LE_1RA0RF.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/Eqv_Misc.v"
+   ],
+   "label": "",
+   "description": "Structural counter + chaotic edge",
+   "prior_numbers": []
+  },
+  "1RB0LC_1LC0RF_1LD1RC_1LA0RE_1LB1RD_---0RD": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB0LC_1LC0RF_1LD1RC_1LA0RE_1LB1RD_HHH0RD.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Chaotic 1dCA-like in bouncer",
+   "prior_numbers": []
+  },
+  "1RB1LE_0RC---_1RD0LA_1RE0RB_0LA0LF_0LD1LF": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1LE_0RCHHH_1RD0LA_1RE0RB_0LA0LF_0LD1LF.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB1RC_1LC1LE_1RA1RD_0RF0RE_1LA0LB_---1RA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB1RC_1LC1LE_1RA1RD_0RF0RE_1LA0LB_HHH1RA.lean"
+   ],
+   "pr": [],
+   "rocq": [
+    "verify/AntiHydra2.v"
+   ],
+   "label": "CRYPTID",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB1RD_1LC0RF_0LA0RA_1LE1RA_---1LB_0RA0LD": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OneSidedWordStackReduction/M_1RB1RD_1LC0RF_0LA0RA_1LE1RA_HHH1LB_0RA0LD.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB1RF_0RC1RD_1LC1LA_0LE1RE_1RA0RB_---0LC": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1RF_0RC1RD_1LC1LA_0LE1RE_1RA0RB_HHH0LC.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Translated Counter",
+   "prior_numbers": []
+  },
+  "1RB1RE_1LC0RF_1LA0LD_1LE1LC_0RA0LC_1RA---": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1RE_1LC0RF_1LA0LD_1LE1LC_0RA0LC_1RAHHH.lean"
+   ],
+   "pr": [
+    [
+     129,
+     "equivalence",
+     "closed",
+     "2899d43c30b9d1b1f0732eb0cbfb570246ae2608"
+    ]
+   ],
+   "rocq": [
+    "verify/Eqv_R04Short.v",
+    "verify/Eqv_WordPairs.v"
+   ],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB1RE_1LC1LB_1LE0LD_1LE1LC_0RF1RA_---1RA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OdometerReduction/M_1RB1RE_1LC1LB_1LE0LD_1LE1LC_0RF1RA_HHH1RA.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB1LF_1LC0RD_---1LA_0LA0RE_1LA1RA_1LB0LD": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1LF_1LC0RD_HHH1LA_0LA0RE_1LA1RA_1LB0LD.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB1LD_0LC1RC_1RA1RD_1LE0RB_---1LF_0LC0LA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/OneSidedWordStackReduction/M_1RB1LD_0LC1RC_1RA1RD_1LE0RB_HHH1LF_0LC0LA.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB1LD_0RC1RC_1RD0RE_0LA0LF_0RF---_1RA1LA": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1LD_0RC1RC_1RD0RE_0LA0LF_0RFHHH_1RA1LA.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB1LD_0RC1LE_1RD0LA_1RE0RF_1LF0LC_---1LB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB1LD_0RC1LE_1RD0LA_1RE0RF_1LF0LC_HHH1LB.lean"
+   ],
+   "pr": [
+    [
+     12,
+     "reference",
+     "closed",
+     "75139d84bdeffd2d5f7b41e4e02e5be8ba696000"
+    ]
+   ],
+   "rocq": [
+    "verify/Eqv_RegularPairs.v"
+   ],
+   "label": "",
+   "description": "Quadratic Mess",
+   "prior_numbers": []
+  },
+  "1RB1LF_1RC0RA_0RD1RA_1RE1LA_0LA---_1RF0LD": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1LF_1RC0RA_0RD1RA_1RE1LA_0LAHHH_1RF0LD.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Skelet 1-like Class 1",
+   "prior_numbers": []
+  },
+  "1RB0RE_0LC0RF_1LD1LC_1RA0LD_0RD1RE_---0LB": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/SegmentedReduction/M_1RB0RE_0LC0RF_1LD1LC_1RA0LD_0RD1RE_HHH0LB.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Bell-like",
+   "prior_numbers": []
+  },
+  "1RB0RD_1LC1LB_---1LD_1RA0RE_1RD0LF_1LE0LD": {
+   "roots": [],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Unknown",
+   "prior_numbers": []
+  },
+  "1RB1RC_1LC0RE_1LD0LB_1RA1LC_1RA0RF_---0RC": {
+   "roots": [
+    "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1RC_1LC0RE_1LD0LB_1RA1LC_1RA0RF_HHH0RC.lean"
+   ],
+   "pr": [],
+   "rocq": [],
+   "label": "",
+   "description": "Shift-overflow bouncer counter",
+   "prior_numbers": []
+  }
+ }
+}

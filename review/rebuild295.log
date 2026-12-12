@@ -1,0 +1,33 @@
+Table match 1RB0RA_0RC0LB_1LD1RF_1LE1RA_1RD1RB_1LA1RZ
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Raw295 514926c035be63be2712b516c49f687c415d98165be716927b35605cea489653
+Twin 987bb6134b259f7e06e22b9d0e34e8ba59e105c43a7e6f730551a8d0958da5f6
+'Bell295.coupled' depends on axioms: [propext, Quot.sound]
+'Bell295.twin_iff' depends on axioms: [propext, Quot.sound]
+Atoms295 66b9712c92c043a9e8f07d9e1aa287db476ca36e788d2fc8fd1236693c432dcb
+Hub295 0bee335288361371b225b95de262719965cf4cfbc6388154299b89e6c95c2811
+reader.Queue295 929b27dd88fc2bf7e56f5820610893d678f99de13a04fa1deab096d1a273ff30
+Streams295 dddffae4bce2de8e58b5c78cd61ce12268454f5dd9c4e71df3bb476e93b9d77e
+Bounce295 94e110ce035a15295e7bdf36cceb46ffa38bb8be761649738a1e89ab0a87685b
+Last295 f1b8dd66751ae0cdff1d65548c6b8acdbfb52b771ec512d84941c91d8946fbd6
+Front295 6ce15795823e730a2b20d9bb5be56b868e8024faf44a10d6561316b0b3b61ca5
+Packed295 fffc7efd57fe78707c7bf18819f6be1a126ba13b47aa2d65c6dbaede8e3ed45b
+Startup295 8180636422e1c423751cf48ab180b48c3dc2a73efcedf8ae755a91a320670c6a
+Seed295 05b34593e8b7f3048cd332997f66ecdaedffdbcd0b5d1304e4b90c28b453f4e3
+'Bell295.seeded' depends on axioms: [propext, Quot.sound]
+Rows295 8dac63a6cee63192f81d049e3ed6daee40ca564c501302dce3aa7585738514be
+reader.Control295 362ae242314c34e3502eb40a017640ef13b42c322f6e7b41e7c7c09c1d925523
+reader.Valid295 9529d4f334699aa12e7cede8ad757c7387822a2b9e3cbcbb7b240045c42d1e6b
+Transfer295 941c9031fc2ae7876d1213468d5edb883b609d4beb95b239a2173e61038f43b2
+'Bell295.Step.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bell295.Gate.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bell295.from_queue' depends on axioms: [propext, Classical.choice, Quot.sound]
+reader.Ghost295 ac3af748601e958022b82245d36a62c62aa72c5510225baeacbeb2ccba82efd2
+reader.Pending295 40aa80307341779d66f3ee4ce2d396aee65a68cb6170d0251382976d34688a05
+reader.Cross295 4252aa27c95e7f68736922b66897503db3bc71102eccf5e80d86b82fa733f9fd
+reader.Read295 0b52fff724f8d699fb406c81e1b3e388e9be138caee2f24a7a5c1f7d7771d550
+reader.Combined295 d582eaa6da9e2746b70cd96c92275a7ba78401d7d682065d851a4bb2ce0bcb4b
+'Bell295.reader_to_halt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Claim 9f612605bc9567a0e45d70fded286a5bc597449ffb6aad511fd7bdeaaaf18d97
+'Bell295.two_from_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS 22 modules

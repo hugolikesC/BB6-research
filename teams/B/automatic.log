@@ -1,0 +1,8 @@
+backward directions and determinants 8191 transfer words 4096 rational lower-term cycle -7/13
+affine prefix cancellations checked 60
+base 2 strong two-state tables 225 initial 0 both targets reached by 12 strict halters with suffix length at most 5
+base 2 strong two-state tables 225 initial 1 both targets reached by 12 strict halters with suffix length at most 5
+base 3 strong two-state tables 261121 initial 0 both targets reached by 47 strict halters with suffix length at most 4
+base 3 strong two-state tables 261121 initial 1 both targets reached by 47 strict halters with suffix length at most 4
+complete 36-state nonsynchronizing example, minimum rank 12, 9 strip graphs match the parity obstruction, diagonal gives only one state
+OK

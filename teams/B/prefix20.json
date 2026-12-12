@@ -1,0 +1,44 @@
+{
+  "446": {
+    "steps": 1048576,
+    "B": 524513,
+    "word_sha256": "b8b8013f493eb86f31c6f523bc9f5f7c47a0501d7d70b043616bfe9fb4dd2796",
+    "hit_at_end": null,
+    "m": {
+      "bits": 321643,
+      "hi64": "f8cb81b9cf299470",
+      "lo64": "1e4df1d144bf0d5a",
+      "sha256": "4fb46b8a78d0bb0390bc3c0658d78d35ba8fed46931abc51f7ddf07977144b59"
+    },
+    "n": {
+      "bits": 321640,
+      "hi64": "a08e2aba68fc71f3",
+      "lo64": "28b471e8f4d9c796",
+      "sha256": "5deed228d68dd3012c8f5628ef57fa5bd2104eeef6e48e841bde027ef959a89c"
+    },
+    "direct": 116,
+    "batches": 44,
+    "rejected": 0
+  },
+  "468": {
+    "steps": 1048576,
+    "B": 524566,
+    "word_sha256": "5ea15b345a401080904fa6adfaf015646a98ecaa4167f060e9fdb4d9fb8b4f97",
+    "hit_at_end": null,
+    "m": {
+      "bits": 321345,
+      "hi64": "c1efddbf1d06d98e",
+      "lo64": "321cbc6eac96dd9f",
+      "sha256": "2af96cc37a4c22b1812a6466002c38e5ea77acd98c67ae9c3a52c02fcbf63835"
+    },
+    "n": {
+      "bits": 321346,
+      "hi64": "8fa90493c6e8d71e",
+      "lo64": "e54ee6e0ce82a09b",
+      "sha256": "3c152facf2daa4b79e8fb4c64bed675a6860aed5290666d36b70177c50175004"
+    },
+    "direct": 132,
+    "batches": 44,
+    "rejected": 0
+  }
+}

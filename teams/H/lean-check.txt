@@ -1,0 +1,65 @@
+All raw tape checks match
+All independent arithmetic checks match
+All three target implementations match through 100 decimal digits
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+68fcea421ca8609bd709c630633182ca86fcc5bc716d87c78ea71c98d141c063  Literal.lean
+e84309d1c3cbb88f252c42c9d6deb33f226486fbbdd32f5472bb27570fe525f4  Walk.lean
+84d51a1115bb49df5b34bc4899414b557e3abb88087fb386c2cc09270685948d  HydraWalk.lean
+b592d746085d1bb971c28e77ab58ef9bdb70e31e09827ac264f8b3e578e6e2d7  HydraOrbit.lean
+'Audit.H.checkpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.H.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.H.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+a4cc67b40fb5620aa5f1cb0c9548436f6351f7aaad7446c3a76373ae893232f2  HydraTime.lean
+'Audit.H.telescope' depends on axioms: [propext, Quot.sound]
+'Audit.H.stopped' depends on axioms: [propext, Classical.choice, Quot.sound]
+eac47f7c832269474e827cf5521c2cb4c52d107e12048631dad8241d5ae3e663  HydraBand.lean
+'Audit.H.physical_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+a66dd8d5787bf46fbf7469c7855f7c029a40dae246fbe0f69e20d20807a24797  Window.lean
+7f0cb5f8924cbf4c18e8266a8b9e682961100c043f70426f6bae1e527b759028  Start.lean
+52082e558c9a3b5629fc10064a0b66c04752d95a497c473d8d6e9251ae56a7f5  Borrow.lean
+9b7c12875dcd3ac7dcba260436a2da25d13b6fc4c136d7a9b0fa2626cce951d0  Panel.lean
+3d98d9907afdd8675e5fe76a478f52f0fc6bec4b74b8de76764e77d3114c16b0  Exit.lean
+340a665fd72c9368c4e61963bdec9299a4455966c8f2484bb984c891d0dfb6fe  Witness.lean
+'Audit.Window.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Window.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+1994a44158c17bb688693119e5753480c6336bce65b27306422e993fd7511aad  Reach.lean
+'Audit.Window.footprint' depends on axioms: [propext, Classical.choice, Quot.sound]
+3c62177044ea49c894747e4dd6be8037e6a9e04eb4383d87cf1a1c364dc9484a  CompareScores.lean
+'Audit.H.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Window.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+8429a9884855a9d03d878e0ce72dde11d13521f085751a3aac3446c0a1c62ad6  ChampionCore.lean
+5851d76167286bba0682c1e10f92c271ffbc4923a84e5c9499b308531f4c4e8e  ChampionCounters.lean
+204dc33d5319d59272a8a59699e4d614cc5925edf7c8001692eca8c2313450a3  ChampionMacros.lean
+cfeddca63e31c86162af3abbdd128b9e1a8aad6923810e46bee4cefe69c02618  ChampionStages.lean
+514c14a2167fa3c6ef3955520e8a73804fa8847862443dc11f43c1c1f7afa138  Champion.lean
+'Champion.exactResult' depends on axioms: [propext, Classical.choice, Quot.sound]
+b23a20f4d9feb2cdd1f19c6852762dd9cf1b6af04e9b89d026e58de39db20683  ChampionHeight.lean
+92149f99b04b039d003e53883ae15194ac0ead39aaed6606084c83fd84e4a964  ChampionBounds.lean
+'Champion.towerBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+0affc94d0b5c2e73b74441a36ff683bb228a88a04f31f3aa86a107a7782afbe5  Antihydra.lean
+'Antihydra.sign_counterexample' does not depend on any axioms
+'Antihydra.first_failure' depends on axioms: [propext, Quot.sound]
+'Antihydra.nonhalt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Antihydra.halt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Antihydra.paired_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+0bb447033b0a46f1a9750dd1f4b7d4a9942bb67a033a6d4708708ec02c227245  Transfer.lean
+'Audit.champion_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.hydra_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.hydra_raw_time' depends on axioms: [propext, Quot.sound]
+03ca24498b13559cbc60d7ab5cbd40c922a09d94444c5e93b8c0e0738f57ecc7  Agreement.lean
+'Audit.agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.equal_credit' depends on axioms: [propext, Quot.sound]
+'Audit.equal_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.startup_coordinates' depends on axioms: [propext, Quot.sound]
+259d669c1bfb991dd0f09525c88b2fd11fdb4982a2bdc38da1ddaafd4e50dbfc  ChampionSums.lean
+'Champion.indexFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Champion.scoreSums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Champion.crunch_weight' depends on axioms: [propext, Quot.sound]
+1d73ffd6ca65c7007a38900ace7578b44ca3c447e74fc0428edc2e0364c0a4a2  ChampionTime.lean
+'Champion.timeSums' depends on axioms: [propext, Classical.choice, Quot.sound]
+6232744e259bc1578e8bc127ff1bb3f6b7de07556eed2eab3abec3c516c60676  ChampionModulo.lean
+c196628bb54b0bfa73af430af3179060af2bea7c91b3c995dca43c099d97873f  ChampionBits.lean
+ChampionBits.lean:88:2: warning: exponent 9223372036854775807 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+ChampionBits.lean:104:2: warning: exponent 9223372036854775807 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+'Champion.bitResidues' depends on axioms: [propext, Classical.choice, Quot.sound]
+Done (all)

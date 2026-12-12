@@ -1,0 +1,11 @@
+Portions of Raw295.lean, Atoms295.lean and the derived segment and bounce
+lemmas are adapted from the Google DeepMind Cryptids proof repository.
+Copyright (c) 2026 Google LLC. All rights reserved.
+Released under Apache License 2.0 (LICENSE).
+
+The source for the segment names, statements and combinatorial lemmas is
+https://github.com/google-deepmind/cryptids/tree/9d864aa4dff943bd9f1265c2a1aae7835745a6d8/BusyBeaver/BB6/Accelerations/WordRunReduction/M_1RB0RA_0RC0LB_1LD1RF_1LE1RA_1RD1RB_1LAHHH
+Part0.lean, Part2.lean, Part3.lean. This version uses a new literal
+machine and clock, a restricted family of bounce cases, a direct reduction
+of their atomic transitions, an independent exact startup proof, new
+queue-level composition lemmas and no Mathlib dependency.

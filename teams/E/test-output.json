@@ -1,0 +1,62 @@
+{
+  "id": "1RB1RA_0LC1LE_1LD1LC_1LA0LB_1LF1RE_---0RA",
+  "snapshot_line": 33,
+  "L": 65536,
+  "credit_L": 32711,
+  "min_credit_for_t_positive": 2,
+  "first_positive_time_at_min": 1,
+  "first_pairs_x_r_y_s_z_credit": [
+    [
+      8,
+      3,
+      27,
+      1,
+      40,
+      5
+    ],
+    [
+      40,
+      3,
+      135,
+      1,
+      202,
+      10
+    ],
+    [
+      202,
+      1,
+      303,
+      1,
+      454,
+      11
+    ],
+    [
+      454,
+      1,
+      681,
+      3,
+      2296,
+      10
+    ]
+  ],
+  "sha256_bits_one_byte_each": "f673ed3017c6b483ea85b8623664475c047f0d192d585459d98d91837f00824c",
+  "first_unique_factor_order": 31,
+  "first_unique_up_to_complement": 32,
+  "additional_run_pairs_tests": 640,
+  "factor_tests": 2932,
+  "factor_tests_with_copies": 594,
+  "signed_projection_examples": 1020,
+  "expansion": {
+    "single_rule": 3048,
+    "two_rules": 2192,
+    "max_terms_small": 52,
+    "nested_free_and_terms": [
+      7,
+      615
+    ],
+    "long_repeat_free_and_terms": [
+      1,
+      13
+    ]
+  }
+}

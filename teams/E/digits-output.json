@@ -1,0 +1,87 @@
+{
+  "patterns_k_1_to_5": 24558,
+  "occupied_initial_bin": 5688,
+  "lookahead_covers": 690,
+  "signed_identity_cases": 160,
+  "digits_of_magnitude_two": 5389,
+  "determinant_examples": 60,
+  "lag_identities": 226,
+  "periodic_comparison_words": 510,
+  "columns": [
+    "dyadic_start",
+    "zeros",
+    "min_mismatches_over_lags_and_signs"
+  ],
+  "empirical_only": [
+    [
+      1,
+      1,
+      0
+    ],
+    [
+      2,
+      1,
+      1
+    ],
+    [
+      4,
+      3,
+      0
+    ],
+    [
+      8,
+      4,
+      2
+    ],
+    [
+      16,
+      7,
+      4
+    ],
+    [
+      32,
+      16,
+      11
+    ],
+    [
+      64,
+      30,
+      21
+    ],
+    [
+      128,
+      69,
+      51
+    ],
+    [
+      256,
+      125,
+      100
+    ],
+    [
+      512,
+      257,
+      219
+    ],
+    [
+      1024,
+      518,
+      466
+    ],
+    [
+      2048,
+      1049,
+      937
+    ],
+    [
+      4096,
+      1979,
+      1926
+    ],
+    [
+      8192,
+      4116,
+      3933
+    ]
+  ]
+}

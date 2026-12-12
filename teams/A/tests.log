@@ -1,0 +1,52 @@
+short projection: strict margin >= 15037499278 / 10^12
+original entropy: strict margin >= 20598 / 10^12
+short windows: strict margin >= 3879554324 / 10^12
+row 1 slack: strict margin >= 104518749639 / 10^12
+row 1 G: strict margin >= 531461525 / 10^12
+row 1 F: strict margin >= 518749639 / 10^12
+row 2 slack: strict margin >= 66022499567 / 10^12
+row 2 G: strict margin >= 671626421 / 10^12
+row 2 F: strict margin >= 1299281824 / 10^12
+row 3 slack: strict margin >= 55358332852 / 10^12
+row 3 G: strict margin >= 504659606 / 10^12
+row 3 F: strict margin >= 690635037 / 10^12
+row 4 slack: strict margin >= 8278124459 / 10^12
+row 4 G: strict margin >= 491040423 / 10^12
+row 4 F: strict margin >= 518749639 / 10^12
+row 5 slack: strict margin >= 19029999423 / 10^12
+row 5 G: strict margin >= 118132444 / 10^12
+row 5 F: strict margin >= 507431749 / 10^12
+row 6 slack: strict margin >= 197916065 / 10^12
+row 6 G: strict margin >= 55718045 / 10^12
+row 6 F: strict margin >= 980106 / 10^12
+Original table OK
+initial entropy: strict margin >= 5415 / 10^12
+first projection: strict margin >= 4430215 / 10^12
+first entropy: strict margin >= 1979837 / 10^12
+first F: strict margin >= 2067402 / 10^12
+slack after rounding: strict margin >= 5849625 / 10^12
+theta min: strict margin >= 353140989357 / 10^12
+theta max: strict margin >= 194545470307 / 10^12
+theta end: strict margin >= 9010642 / 10^12
+zero fraction: strict margin >= 5718157181 / 10^12
+F growth: strict margin >= 3605369642 / 10^12
+G growth: strict margin >= 38594761554 / 10^12
+last G: strict margin >= 7744767 / 10^12
+last F: strict margin >= 3167485 / 10^12
+prefix tail entropy: strict margin >= 1704165945 / 10^12
+Shifted window OK
+Binary and signed bijections through length 10 passed
+Ordered collisions: 706323 distinct difference comparisons: 6709220 D=0: 32628
+Small collisions violating the all-sizes overclaim: 94907
+First witness (m,skip,r,x,y,z,w,support): (2, 0, 2, 1, 1, 1, 6, (0,))
+Invalid unrestricted shift rejected for T=n=2m, m=4..18
+Fixed-class frequency tests: 2004
+Growing prefixes, seeds, failures in extra time, conditional collisions: 3038 34777 724 15898
+Least-period checks: 2080
+Full B periods at all x residues for M=1..64: 3457332 output residues
+Independent matrix checks of arbitrary B targets and lower bounds: 5220
+Strict cone rays (3 valid samples + last invalid sample each): 725 maximum word length 4391
+Scaled inverse products, all nonempty words through length 12: 8190
+Live steps, switches and same-ray returns: 52830 30730 1234
+Complete raw endpoints by snapshot line: {33: 799, 446: 2441, 468: 1331}
+Steps including final Z moves: 2863398

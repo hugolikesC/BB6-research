@@ -1,0 +1,6 @@
+all 180 nonaxis pairs with |X|+|Y| <= 10, no five-step escape, four attained
+full small trees 896 states after omitting exceptional BA 26309 max excess over 3r (cofactors 1..79) 3
+nontrivial signed axis 41 0 actual pair after long A (10460353242, 4)
+repunits 0 through 8290 first-A branches 8615 max (depth-3r, r) (-2, 1) max (depth-2r, r) (4, 21) all histories
+repunits 1 through 8290 first-A branches 8613 max (depth-3r, r) (-2, 1) max (depth-2r, r) (4, 23) BA excluded
+OK

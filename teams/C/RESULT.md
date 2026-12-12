@@ -1,0 +1,116 @@
+# Team C • Late halters
+
+[Original list](../../sources/515.txt)
+
+## Result
+
+**Neither blank-tape orbit has been classified.** No genuine halt found in the searches below. Two timed reductions and the two blank-tape equivalences pass Lean 4.19.0 with Std. There are also three mathematical restrictions developed in this investigation, with written proofs distinct from the Lean results.
+
+1. [Sparse gate parameters](INVERSE.md). A count of backward histories shows that on **each** machine the set of possible gate parameters with even logarithmically long histories, allowing arbitrary starts in the stated domain, has upper Banach density zero. No independence assumptions. At modulus 2^24 only 1,932,878 classes survive on 447 and 1,167,028 on 32, out of 16,777,216 each. The finite filters concern n as defined in that note.
+2. [Obstruction on 447](OBSTRUCTION.md). Halting pairs occur in every open cone in every compatible integer residue class, while an infinite orbit must have infinitely many limiting directions. No finite Boolean combination of polynomial sign tests and fixed congruences can give a safety invariant for this orbit. This adapts the coordinator's two-counter method. A parity argument rules out tracking any rational cycle of the tent map.
+3. [Translated rays on 32](RAYS32.md). A safety cover of that same broad type is possible only if an infinite orbit eventually translates along arithmetic rays. I obtain a finite bound on the normalized direction period, h<10^73, by jointly counting direction and offset residues. The complete test through h=24 rules out 1,465,018 primitive direction patterns, leaving the effective but computationally enormous interval 25≤h<10^73. The remaining question includes whether **any** such family exists at larger periods.
+
+[Modular.lean](Modular.lean) additionally proves the universal congruence sublemma for the 447 obstruction. [Block proofs](BLOCKS.md) cover both multi-return jumps, residue compression, and the exact fallback guards.
+
+The reports do not determine BB(6) or Σ(6), give a new record, or remove a holdout. The exact remaining question is whether either specified orbit hits its gate even once. The sparsity theorem alone cannot exclude that.
+
+## Search checkpoint
+
+Searches in progress. Each row of [fold.log](fold.log) for 447 or [skew.log](skew.log) for 32 gives a complete checkpoint after the indicated number of **grouped returns**. A row has the tag AT or GATE, line, completed returns, a or m, b, k (dummy 0 on 447), CPU seconds in that invocation. A GATE row would require replay. The first 70 billion 32 returns were done separately by [search.cpp](search.cpp) and [skew.cpp](skew.cpp). Their [scalar](search32.log) and [batched](overlap32.log) logs agree at every 10 billion. The verified finite raw-interpreter tests are separate from the long searches. No enormous C++ loop has been evaluated inside Lean.
+
+| Line | Authoritative ID | Lower checkpoint already reached | Parameters in math order |
+|---|---|---:|---|
+| 447 | `1RB1RF_0LC0RF_1RD1LC_---0LE_0RC1LF_1RA0LE` | 1,200,000,000,000 | A(1724116706075,1075881970281) |
+| 32 | `1RB0LE_1LC1RA_1RA1LD_0LC0LA_0RE1RF_0RC---` | 220,000,000,000 | C(200029747882,1,239969919549) |
+
+From these two endpoints the [raw-step lower bound](PREFIX.md) gives respectively at least **813035883843271147863111347519136** and **1806272403105158373787180110720** transitions without halting. The calculation needs no assumptions about how typical the observed sizes are. Recalculate for the latest log rows with `python3 -B prefix_bound.py`. These are bounds on executed prefixes, without any requirement that the machines eventually halt.
+
+## Raw semantics and proof boundary
+
+The symbol immediately after a state letter is scanned. Zero tails extend in both directions. A printed halt is completed by 1RZ to count the last step and specify a score. Any other immediate halting action has the same time. [Timed.lean](Timed.lean) defines both transition tables, tape halves indexed by natural numbers, and an absorbing Z. The rule proofs reduce bounded turns by definitional equality and prove all variable sweeps by induction. A live endpoint guarantees no earlier halt by absorption. Each terminal theorem proves the exact first transition into Z, including the resulting tape. [Bridge.lean](Bridge.lean) gives the two total option-valued maps, proves the exceptional cases exhaustive, and proves blank-tape halting iff a finite sequence of successful returns ends at a gate. Its forward implication uses strong induction on an alleged remaining raw halt time, and the converse composes finite runs. The two equivalences depend on propext and Quot.sound. The two gate tests and the separate congruence proof additionally use Classical.choice. See [axiom reports](bridge.out). The files have no proof holes. The integer head displacements below and in [timed.py](timed.py) are tracked separately. Lean represents positions relative to the head.
+
+### 447
+
+Use A(a,b) = 1^a A> 1^(b+1), with a=2k+1 odd. The blank tape reaches A(1,0) in 7 steps at position −1. In Bridge.lean the state is (k,b). Write
+
+    H(y,t) = 2(y+t)+5 + 4yt+2t²+12t
+    Q(k)   = H(0,k)+4 = 2k²+14k+9.
+
+| Condition | Next A or halt | Raw cost | Head shift |
+|---|---|---|---|
+| b=0 | (3,a+1) | a+13 | 1−a |
+| 0<b<a | (4t+7,2y+2e) | H(y+1,t) + 2y+9 + 2+2e + 2y+2e+4(2t+2)+8 | 4t+5−a |
+| b=a | (4k+1,0) | Q(k) | a−2 |
+| b=a+1 | (4k+7,0) | Q(k)+8k+23 | a+3 |
+| b=a+2 | **halt** | Q(k)+8 | a+4 |
+| b=a+3 | (4k+5,0) | Q(k)+10 | a+2 |
+| b≥a+4 | (4k+7,b−a−4) | Q(k)+12 | a+4 |
+
+For the second row b=2t+1+e with e in {0,1}, y=k−t−1≥0. The gate writes a final tape 1^(4k+4) 0 11 with 4k+6 ones. Before the final move D scans zero. A gate's only possible immediate predecessor is a regular high branch with b=3a+11, by solving the last row. Low rows give even right counts and the other rows give zero.
+
+**Derivation.** Introduce Y(x,y,z)=1^x 0 C> (01)^(y+1) 0 1^z. For b>0 entry into Y(0,k,b−1) takes 2k+5. The cycle Y(x,y+1,z+2) to Y(x+4,y,z) costs 4y+14. After entry and t cycles with remaining middle count y the total is H(y,t). If y is exhausted first, four more steps reach 1^(4k+1) A> 100 1^(b−a), and the last five rows follow by bounded turns and one return sweep. If the right side runs out first, the half-cycle costs 2y+9. The final turn takes 2+2e and the C return costs 2y+2e+4(2t+2)+8. The b=0 case directly enters a C return. See the M447 lemmas in Timed.lean for the individual turns, the zero-padding equations and the inductive sums.
+
+### 32
+
+Use C(m,k,b) = 1^m (10)^k C> 1^b. The blank tape reaches C(0,0,2) in 2 steps at position 0. First take t=min(floor(m/3),b) inner steps
+
+    (m,k,b) → (m−3,k+2,b−1),   raw cost 6k+9,   shift +1.
+
+Each uses m≥3 and b≥1. Together they cost 6t(k+t)+3t and move the head by t. Relabel the resulting triple as (m,k,b) and apply one row below. This entire operation is one grouped return.
+
+| Condition after sweep | Next C or halt | Raw cost | Head shift |
+|---|---|---|---|
+| b=0 | (m+1,0,2k+2) | 4k+3 | 1−2k |
+| m=1,k=0,b≥1 | (0,0,b+2) | 4 | −2 |
+| m=2,k=0,b=1 | (0,1,0) | 8 | 2 |
+| m=2,k=0,b≥2 | **halt** | 8 | 2 |
+| m=2,k=1,b≥1 | (0,1,b) | 10 | 0 |
+| remaining b=1 | (x+1,0,2) | 4k+c | 1 |
+| remaining b≥2 | (x,1,b−2) | 4k+c+1 | 2 |
+
+Here x=2k+2+2[m=1] and c takes the values 7,33,17 for m=0,1,2. The gate already holds before the sweep iff m=2,k=0,b≥2. F scans one after 7 steps. The final tape has exactly b ones. A grouped return lands on this gate iff its **input** has m=3b+1, because only an exhausted right count can produce a left count of two with k=0. The resulting b is then 4 times the old b plus twice the old k plus two.
+
+**Derivation.** The C sweep left across k pairs takes 2k transitions. With m≥3 there are five turnaround transitions followed by a C sweep right costing 4(k+1). With b=0 the initial three moves instead lead to a 4k return. In the other regular cases the three left-edge turns after the 2k sweep take 1,25,11 moves respectively to reach D on a sequence of 01 pairs. D's turnaround and the A sweep contribute 2j+4 steps with j=k,k+1,k respectively. The endpoint then costs two or three moves depending on the remaining b. In particular m=1,k≥1 makes a long detour, verified in M32.turn1. The four short cases are explicit in M32.one0, two01, gate and two10.
+
+## Reproduction
+
+Run in this directory on the shared checkout. Python 3, C++17 with 128-bit unsigned integers, and Lean 4.19.0 with Std suffice. Set LEAN to an alternate Lean binary if the shared temporary installation has been removed.
+
+```sh
+./checklean
+../../build-cxx search.cpp -o search
+../../build-cxx fold.cpp -o fold
+../../build-cxx skew.cpp -o skew
+../../build-cxx blocks_test.cpp -o blocks_test
+../../build-cxx sieve.cpp -o sieve
+../../build-cxx rays32.cpp -o rays32
+python3 -B verify.py
+./blocks_test
+./sieve 447 24
+./sieve 32 12
+python3 -B inverse.py
+python3 -B bound.py
+./rays32 24
+python3 -B timed.py 447 1000000
+python3 -B timed.py 32 1000000
+```
+
+Raw-tape tests cover 9,684 configurations including 73 deliberately halting inputs. From blank, 190 grouped returns on 32 agree at time 1,642,986, head 116, and 220 on 447 at time 2,265,779, head −211. One million returns take respectively 166,630,464,016,601,100 and 151,549,172,519,859,749 transitions by the timed maps. C++ table tests exercise every record and all positions of a forced internal gate against the direct map. Deliberately placed gates are positive controls only.
+
+[tests.log](tests.log) also records independent forward checks of all surviving inverse edges at two representatives of each class through depths 12 and 6 and the exact finite-bound calculation. See [sieve447.txt](sieve447.txt), [sieve32.txt](sieve32.txt) and [rays24.txt](rays24.txt) for the long enumerations.
+
+Long runs use one low-priority thread apiece. The searches are now being run one at a time due to contention on the shared Mac. The number after the bound is the output stride. Use smaller bounds for smoke tests. The optional final arguments give an existing checkpoint in log order.
+
+```sh
+nice -n 12 ./fold 32000000000000 100000000000
+nice -n 12 ./search 32 70000000000 10000000000
+nice -n 12 ./skew 70000000000 10000000000
+nice -n 12 ./skew 8000000000000 50000000000 70000000000 41448708804 98551159798 1
+```
+
+## Prior work and distinct contributions
+
+The untimed reductions predate this investigation. See [DeepMind 447](https://github.com/google-deepmind/cryptids/blob/9d864aa4dff943bd9f1265c2a1aae7835745a6d8/BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB1RF_0LC0RF_1RD1LC_HHH0LE_0RC1LF_1RA0LE.lean), [DeepMind 32](https://github.com/google-deepmind/cryptids/blob/9d864aa4dff943bd9f1265c2a1aae7835745a6d8/BusyBeaver/BB6/Accelerations/FixedArityReduction/M_1RB0LE_1LC1RA_1RA1LD_0LC0LA_0RE1RF_0RCHHH.lean), and the [wiki analysis for 447](https://wiki.bbchallenge.org/wiki/1RB1RF_0LC0RF_1RD1LC_---0LE_0RC1LF_1RA0LE). The cited Lean files are sources for the checkpoint choices and untimed transitions. Our standalone proof does not import them.
+
+The [BusyCoq BB6 snapshot](https://github.com/ccz181078/busycoq/tree/b1156eacb98f0459a08bc48fb7f4505cd5a46afb/verify) includes CubicCap.v WF17 for 32 and equivalent-machine comparisons Eqv_v2.v TM302 and Eqv_v3.v TM416. In CubicCapHalt.v the nearby halting machine tm37 has **1RE** on E0, while 32 has **0RE**. These are different tables. The checked recent BusyCoq PR metadata through 151 and DeepMind through 102 did not reveal a resolution of either target. [The tracker](../../sources/tracker.csv) mentions a 2.8×10^13 rule-step search on 447 whose unit is not identified with the present returns. No priority claim or runtime comparison follows. Our contributions here are the costed and grouped verification, the block searches and the restrictions above.
+

@@ -1,0 +1,13 @@
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+'TeamB.line446' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TeamB.line468' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TeamB.Path.phase' depends on axioms: [propext, Quot.sound]
+'TeamB.Path.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TeamB.depth_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TeamB.near229' does not depend on any axioms
+'TeamB.near2187' does not depend on any axioms
+'TeamB.detailed446' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TeamB.detailed468' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TeamB.obstruction446' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TeamB.obstruction468' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TeamB.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]

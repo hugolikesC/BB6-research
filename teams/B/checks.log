@@ -1,0 +1,9 @@
+matrix words 511, accepted short batches 919
+direct vs accelerated paths 995 short hits 184
+prefix periods 1..1849 excluded at 17/5 for both starts, mixed areas checked
+periodic patterns verified 232 surviving entries, 19616 excluded values rechecked directly through period 8, rational cycle verified
+unrestricted integer inverse depths rechecked 39362 near cases [(2, 1, 1), (229, 1, 17)] full C++ table through 28 trits
+trit-bound checks 8182 extended depth offsets [265321478, 265282629]
+matched shared direct prefix [1, 9] 1000000
+matched shared direct prefix [4, 2] 1000000
+OK

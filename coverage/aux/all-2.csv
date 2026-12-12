@@ -1,0 +1,34 @@
+# states 2 limit 12 collapsed 6561 literal 20736
+# maxTimeSeen 6 0RB1RZ_1LA1RB maxScoreSeen 4 1RB1LB_1LA1RZ
+class,t,queried,leaves,collapsed,literal
+halt,1,1,1,729,6912
+halt,2,2,2,324,2304
+halt,3,3,4,72,384
+halt,4,3,1,18,96
+halt,4,4,4,8,32
+halt,5,4,2,4,16
+halt,6,4,5,10,40
+cycle_or_translate,1,1,1,1458,3456
+cycle_or_translate,2,2,4,648,1152
+cycle_or_translate,3,3,6,108,144
+cycle_or_translate,4,3,10,180,240
+cycle_or_translate,4,4,8,16,16
+cycle_or_translate,5,4,3,6,6
+cycle_or_translate,6,4,6,12,12
+cycle_or_translate,7,4,6,12,12
+cycle_or_translate,8,4,1,2,2
+fresh_ray,1,1,1,1458,3456
+fresh_ray,2,2,7,1134,2016
+fresh_ray,3,3,2,36,48
+fresh_ray,4,3,6,108,144
+fresh_ray,4,4,6,12,12
+fresh_ray,5,3,1,18,24
+fresh_ray,5,4,4,8,8
+fresh_ray,6,4,1,2,2
+fresh_ray,7,3,1,18,24
+fresh_ray,7,4,13,26,26
+fresh_ray,8,4,1,2,2
+fresh_ray,9,4,2,4,4
+fresh_ray,10,4,2,4,4
+frontier,12,3,3,54,72
+frontier,12,4,35,70,70

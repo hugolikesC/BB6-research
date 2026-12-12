@@ -1,0 +1,14 @@
+left=E right=C k<= 5 extra=6 solutions=9
+0 nodes=111247168 partial=2705990 full_with_gate=79746941084980 longest=19
+1 nodes=7959121330 partial=86018886 full_with_gate=19785144512258 longest=111
+2 nodes=623034630 partial=3886697 full_with_gate=46255437844 longest=76
+3 nodes=14510854 partial=938 full_with_gate=140592 longest=66
+4 nodes=336 partial=17 full_with_gate=1560 longest=54
+5 nodes=0 partial=9 full_with_gate=216 longest=70
+left=C right=C k<= 5 extra=6 solutions=0
+0 nodes=22258454 partial=541489 full_with_gate=79746941084980 longest=19
+1 nodes=1580666814 partial=12549407 full_with_gate=41286841380045 longest=111
+2 nodes=59345768 partial=514033 full_with_gate=80309770100 longest=50
+3 nodes=696022 partial=6 full_with_gate=6480 longest=60
+4 nodes=0 partial=0 full_with_gate=0 longest=0
+5 nodes=0 partial=0 full_with_gate=0 longest=0

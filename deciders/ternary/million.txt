@@ -1,0 +1,5 @@
+raw replays 944
+counter samples 25600
+halting ray instances 1000
+{"start": [1, 9], "updates": 1000000, "A": 499835, "B": 500165, "m_bits": 306732, "n_bits": 306734, "m_mod_1000000007": 687374837, "n_mod_1000000007": 359901294, "branch_sha256": "41e41f5d97ea8ab3dc5beac043adcd1e93a1343f62ec1cad0c07e47fbd4ce028"}
+{"start": [4, 2], "updates": 1000000, "A": 499806, "B": 500194, "m_bits": 306434, "n_bits": 306430, "m_mod_1000000007": 688456447, "n_mod_1000000007": 704361157, "branch_sha256": "278f71b8e81ef167772571b057575f7dc74d4e9df41a9d7217087892aa00bd3c"}

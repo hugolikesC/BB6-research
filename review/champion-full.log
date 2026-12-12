@@ -1,0 +1,21 @@
+Exact table match 1RB1RA_1RC1RZ_1LD0RF_1RA0LE_0LD1RC_1RA0RE
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Checking ChampionCore
+Checking ChampionCounters
+Checking ChampionMacros
+Checking ChampionStages
+Checking Champion
+'Champion.exactResult' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking ChampionHeight
+Checking ChampionBounds
+'Champion.towerBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking ChampionSums
+Checking ChampionTime
+Checking ChampionModulo
+Checking ChampionBits
+ChampionBits.lean:88:2: warning: exponent 9223372036854775807 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+ChampionBits.lean:104:2: warning: exponent 9223372036854775807 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+'Champion.bitResidues' depends on axioms: [propext, Classical.choice, Quot.sound]
+

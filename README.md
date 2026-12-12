@@ -1,0 +1,43 @@
+# Six-state Busy Beaver research
+
+**Two halting results on the 515-machine list, a verified reconstruction of the record holder, and work on the remaining cases.** The exact values of both BB(6) and Σ(6) remain open in this investigation.
+
+[Mathematical report](REPORT.md) · [Proof package for line 295](certificates/BB6-295-proof.zip) · [Machine ledger](frontier/ledger.csv) · [Research index](INDEX.md)
+
+The main case study uses a queue of integers encoded in repeating tape words. One part of the computation writes entries. Another consumes them in order. We prove which entries can be skipped without changing the first successful halt test, then connect that test to the literal six-state transition table. The [joint derivation](review/family/README.md) explains why a different blank start on the same graph needs a different calculation.
+
+| Machine | Main result | Where to check |
+|---|---|---|
+| [Line 295](proof295/Solved295.lean) | Halts. The Lean 4.19 theorem starts on the blank tape and counts the last move. | [Verification instructions](review/readme295.md) and [first-halt build log](review/Solved295.log) |
+| [Line 125](proof295/variants/PROOF.md) | Halts by two computer-assisted arithmetic arguments. The full formal replay is in progress. | [Arithmetic cross-check](review/family/crosscheck.py) |
+| [Line 135](proof295/variants/phase135/LARGE.md) | Finite prefix longer than $2^{2^{10^{251}}}$ transitions. Ultimate behavior unknown. | [Small integer verifier](proof295/variants/phase135/large_prefix.py) |
+| [mxdys record holder](champion/PROOF.md) | Exact runtime and score, including tower bounds. | [Lean proof](champion/Champion.lean) |
+| [Antihydra](dynamics/README.md) | Exact equivalence to a parity balance condition. The sign in a proposed acceleration needed correction. | [Lean reduction](dynamics/Antihydra.lean) |
+
+Numbers refer to one-based rows of the [29 November 2026 holdout list](sources/515.txt). See [source notes](frontier/README.md) for citations, pinned versions and the limits of this cross-reference. These are local results relative to those inputs. No claim of publication priority is intended.
+
+## Quick checks
+
+Use Python 3.9 or later with assertions on. The first command compares the saved calculations. The next two check the word rules for a different three-start family and reconstruct the grouping by transition graph.
+
+~~~sh
+python3 review/family/crosscheck.py
+python3 bell136/basis.py
+python3 frontier/graphs.py
+~~~
+
+To run the arithmetic from scratch, use [the two-start verifier](review/family/README.md). To check line 295 with the Lean 4.19.0 distribution and Std, extract the source-only package into a fresh directory.
+
+~~~sh
+python3 -m zipfile -e certificates/BB6-295-proof.zip .tools
+cd .tools/BB6-295-proof
+python3 verify.py
+~~~
+
+The verification script checks source hashes, compares the literal table to the list, rebuilds all required modules without precompiled project objects and prints theorem dependencies. This can take considerable time. The theorem proves existence of a first halt. The [comparison](review/twin295/Final.lean) and [score lower bound](proof295/Large295.lean) are separate conclusions.
+
+## Scope
+
+We use a two-way infinite blank binary tape, six active states, and a counted final write and move. Time and final population are distinct objectives. A large finite prefix alone establishes neither nonhalting nor a Busy Beaver lower bound. [Partial enumeration](coverage/README.md) describes the remaining gap between counting all tables and trusting a list of representatives.
+
+This is a live research repository. The report distinguishes completed work from proposed arguments, exploratory programs and incomplete formalizations. For reproducibility, cite the specific commit you checked. Research was carried out with AI coding and mathematical reasoning agents. See the [third-party notices](proof295/NOTICE) and [Apache 2.0 terms](proof295/LICENSE) for the adapted Google DeepMind material.

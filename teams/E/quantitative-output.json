@@ -1,0 +1,52 @@
+{
+  "centered_expansions": 1320,
+  "using_15": 786,
+  "using_16": 8,
+  "mixed": 8,
+  "max_terms": 68,
+  "linear_columns": [
+    "points",
+    "shift_rows",
+    "rank",
+    "ties",
+    "zero_suffix"
+  ],
+  "linear_tests": [
+    [
+      12,
+      4,
+      9,
+      8,
+      0
+    ],
+    [
+      12,
+      4,
+      9,
+      8,
+      0
+    ],
+    [
+      12,
+      4,
+      12,
+      8,
+      0
+    ],
+    [
+      12,
+      4,
+      12,
+      8,
+      0
+    ],
+    [
+      5,
+      2,
+      3,
+      1,
+      1
+    ]
+  ],
+  "margin_checks": 9
+}

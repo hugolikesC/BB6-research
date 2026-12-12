@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+if [ "$(uname -s)" = Darwin ]; then
+  export SDKROOT="$(xcrun --show-sdk-path)"
+fi
+exec "${CXX:-c++}" -std=c++17 -O3 -Wall -Wextra "$@"

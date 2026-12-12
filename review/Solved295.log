@@ -1,0 +1,2 @@
+'Bell295.arith_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bell295.solved295' depends on axioms: [propext, Classical.choice, Quot.sound]

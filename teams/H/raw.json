@@ -1,0 +1,61 @@
+{
+  "BB1_to_BB5": [
+    [
+      1,
+      1
+    ],
+    [
+      6,
+      4
+    ],
+    [
+      21,
+      5
+    ],
+    [
+      107,
+      13
+    ],
+    [
+      47176870,
+      4098
+    ]
+  ],
+  "all_12_rules_exercised": true,
+  "antihydra": {
+    "balance": 16,
+    "failing_rounds": 200,
+    "frontier_match_at": 10000000,
+    "head": 26124,
+    "last_round": 20,
+    "mask_from_blank": 3071,
+    "ones": 26163,
+    "rounds": 950,
+    "startup_E": 11,
+    "startup_F": 12,
+    "strips": 900,
+    "time": 410311144,
+    "x": 26151
+  },
+  "champion": {
+    "drain": 11050,
+    "first_drain": 27965,
+    "halt": 441,
+    "head": 223,
+    "increment": 3600,
+    "largest_time": 403123837,
+    "mask_from_blank": 4087,
+    "next_drain": 28297,
+    "ones": 24684,
+    "phases": 172,
+    "reset": 441,
+    "sample_count": 139
+  },
+  "raw_transitions": 925935507,
+  "rejected_mutants": {
+    "antihydra": 324,
+    "champion": 324
+  },
+  "requests": 7639,
+  "samples": 20134
+}

@@ -1,0 +1,107 @@
+# F — Candidate record search
+
+[Research index](../../INDEX.md)
+
+## Verified mutation shells · 12 December 2026
+
+**No stronger halter in the first four transition shells.** Fix the exact table
+`1RB1RA_1RC1RZ_1LD0RF_1RA0LE_0LD1RC_1RA0RE` and the initial state A. Count changes of an entire state/symbol instruction. Identify the four immediate halts as `1RZ` for time, maximizing the possible final number of ones. Permit arbitrary choices of halting slots, including multiple slots and none. Every one of the 167,308,704 distinct changed tables in these four shells has a verified outcome. These results leave more distant machines open.
+
+| Changed entries | Tables | Halting | Nonhalting | Largest time | Largest score |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 288 | 83 | 205 | 6,225 | 66 |
+| 2 | 38,016 | 8,493 | 29,523 | 1,191,389,403,578 | 135 |
+| 3 | 3,041,280 | 615,099 | 2,426,181 | 49,389 | 98 |
+| 4 | 164,229,120 | 31,157,751 | 133,071,369 | [T₄](OVERFLOW.md) | [N₄](OVERFLOW.md) |
+
+The unique distance-four winner in both columns is the known halter **`1RB0LF_1RC1RZ_1LD0RF_1RA0LE_0LD1LD_0RD0RB`**, previously proved halting in [Dahoas’s BusyCoq PR 19](https://github.com/ccz181078/busycoq/pull/19). Its [explicit integer expression](overflow.expr) gives 2^1535 < N₄ ≤ T₄ < 2↑↑24, far below the mxdys machine. This comparison concerns the maximum time and score in the prescribed neighborhood. It does not bound all six-state machines.
+
+The unique distance-three time winner is `1RB1RZ_1RC1RD_1LD0RF_1RA0LE_0LD1RC_1RC0RE`. The unique score winner there is `1RB1RA_1RC0RD_1LD0RF_1RZ0LE_1LB1RC_1RA0RE`.
+
+The unique distance-one time winner is `1RB1RA_1RC1RZ_1LD0RF_1RA0LE_0LD1RC_1RE0RE`. Score 66 is attained by changing A1 to either `0RF` or `1LE`. The unique distance-two time and score winner is `1RB0RD_1RC1RZ_1LD0RF_1RA0LE_0LD1RC_0RC0RE`, changing A1 to `0RD` and F0 to `0RC`. [BusyCoq RRBAHaltv1.tm22](https://github.com/ccz181078/busycoq/blob/b1156eacb98f0459a08bc48fb7f4505cd5a46afb/verify/RRBAHaltv1.v#L70) previously established halting for this table. The exact time here includes the transition to Z. The printed winner names are for the fixed labels and normalized halts.
+
+For distances 1–3 run `python3 proof.py` in this folder with default Python assertions enabled and Python 3.10+. The Python proof pass is independent of the C++ discovery program. No other packages required. It also verifies that changing only the initial state of the champion to C gives an infinite execution.
+
+### Argument for the finite verification
+
+* Choose the k changed slots and one of 24 other actions at each. Every changed table has exactly one such description. The total is binom(12,k)·24^k.
+* Direct stepping uses a set of absolute coordinates of ones. Reaching Z determines the exact time and score. If no halting action is reachable even in the state graph, the run is infinite. If two nonhalting configurations agree up to translation by d, it suffices when d>0 to agree from the least coordinate read in the intervening segment rightwards, or when d<0 from the largest leftwards. That segment repeats by induction because every next read and write is on the agreed translated half-line and the frontier moves further into it. At d=0 full equality suffices.
+* For regular stack proofs, store a finite label for each half-tape read from the blank exterior inward, and record enabled push edges. Initialize the blank zero loops, the actual prefix stacks and configuration. On every pop consider every incoming edge to the label on that side. Update the other stack by a push if appropriate, adding its edge. Newly added edges trigger all existing pops as well. Basic contexts use k nearest bits and a separate current symbol. The block version takes whole fixed-width blocks. It runs until the first block exit, a locally repeated configuration, or a halt. A local cycle suffices forever. All other exits return a rewritten block to the left if moving right or to the right if moving left. At every configuration the concrete stacks have paths in these edge sets, so their actual next pop is considered. Saturation without reaching a halting rule proves nonhalting by induction. The chosen deterministic finite-label update only affects whether the procedure succeeds.
+* For the one-sided DFA certificates, abstract the left tape by D and keep the right tape including the current symbol. Mirror if necessary. A finite automaton accepts a superset of words that may halt. State (i,q) on bit b goes to a universal sink for a halting instruction, or to (D(i,w),s) for a right move writing w and entering s. For a left move, include every two-letter successor on xw of (j,s) for every D(j,x)=i. This is sound by induction on steps to halt. The zero loop of the initial DFA state is checked. If the sink cannot be reached by reading zeros from the start, the blank run never halts.
+* The trillion-step run is proved by a straight-line computation script generated by `leap.py`, verified by `tracecheck.py`. Only direct instructions and translations of earlier certified segments execute. Each segment records its starting state, every bit on the interval read, the replacement, head displacement, state and exact time. At reuse, the checker tests the entire input substring and state. Induction on its previously checked steps proves substitution independent of unvisited tape. Steps from Z are forbidden. The final proof used 17,349 direct instructions, 5,786 stored segments and 5,605 reuses, ending at position 234. No trace-length budget is interpreted as nonhalting.
+
+### Verification for the fourth shell
+
+Run the following in this folder. The C++17 coverage pass has no input data or search-program dependencies. The separate Python pass uses only the standard library. Keep assertions on. The Lean files use Lean 4.19 and Std.
+
+```sh
+../../build-cxx audit.cpp -o audit
+./audit 4 >review4.pending 2>review4.log
+python3 shellfour.py
+./lean.sh Returns
+./lean.sh Decimal
+python3 returncheck.py
+python3 digits.py
+python3 overflow.py reproduced.expr
+cmp overflow.expr reproduced.expr
+../../build-cxx literal.cpp -o literal
+python3 overflow_test.py
+```
+
+[Coverage log](review4.log) · [Pending families](review4.pending) · [Proof parameters](four.cert) · [Final check](four.log) · [Kernels](returns.log)
+
+1. [audit.cpp](audit.cpp) starts with all twelve slots unknown. At each first read of an unknown slot it recurses over all 25 actions, reducing the remaining edit count k when the action differs from the original. With u unknown slots left, a terminal family has exactly binom(u,k)·24^k members. When k becomes zero the remaining actions are forced. If the only unknown slot is B1 and must differ from its original halt, a table with no other halt cannot halt. Unknown slots are otherwise treated as failures by the invariants. All pruning is independent of the choice of unused actions.
+2. Among 8,325,994 recursion nodes, direct halts by step 4,096 account for 31,157,707 full tables. Their largest time and score are 4,013 and 90. Cycles, translated repetitions, state reachability and saturated finite local stacks prove 132,857,066 infinite. The remaining 10,344 families have weight 214,347. The independently implemented [tree search](tree.cpp) agrees on the total and early halts, with weaker pruning for infinite computations.
+3. The coverage pass relabels just the instructions actually executed by the unfinished runs, optionally reflecting the tape, and replaces all missing actions by a halt. [residual.py](residual.py) checks the resulting map back into each partial table. If this projection runs forever, it never uses any of these missing actions, so every completion runs forever. The 9,694 distinct projected tables include 9,662 proved by saturating stack or automaton certificates from scratch and two by [positive-duration returns](RETURNS.md) with [standalone Lean proofs](Returns.lean). These 9,664 cover 214,132 full tables. Parameters in the certificate file are only hints and may be replaced by any others that pass the independent check.
+4. For the other 215 full tables [shellfour.py](shellfour.py) expands the missing instructions and checks each completed table itself. Of these, 162 lack a reachable halt, nine have translated cycles, 43 have ordinary finite executions, and one is the unique winner. No halting result is transferred just because a projection halts. The next three times and scores are as follows.
+
+| Actual table from A | Transitions | Ones |
+|---|---:|---:|
+| `1RB1RZ_1RE1RB_1LD0RF_1RA0LE_0LD1RC_1RA0RB` | 28,733,857,691 | 235,447 |
+| `1RC1RA_1RC1RZ_1LD0RF_1RA0LC_1RB1RC_1LC0RE` | 20,454,715 | 6,912 |
+| `1RE0LA_1RC1RZ_1LD0RF_1RA1LD_1RB1RC_1RA0RE` | 211,566 | 544 |
+
+The first two are renamings of BusyCoq IndHaltv1.tm102 and tm8696. [rays.py](rays.py) accelerates the first by symbolically replaying an observed sequence of run changes over an integer parameter range. [Literal replay](direct102.log) also executed all 28,733,857,691 instructions on the renamed table. This slower independent check can be reproduced with the following command.
+
+```sh
+echo '1RB1RZ_1RC1RB_0LD1RE_1RA0LC_1LD0RF_1RA0RB A 28733857691' | ./literal
+```
+
+See [OVERFLOW.md](OVERFLOW.md) for the proof comparing the winner to both the smaller halters and mxdys. The exact residues are T₄ ≡ 55,600,528 and N₄ ≡ 4,711 modulo 2⁶⁴. The first complete expanding round was checked at t = 52,171,735. The arguments for the two infinite returns, decimal counter and weighted winner are required alongside the computed checks.
+
+### Working formal results
+
+[Decimal.lean](Decimal.lean) is a standalone Lean 4.19 proof of exact times for every checkpoint and nonhalting of the predicted decimal and octal counters. Run `./lean.sh Decimal` and `python3 digits.py`. On the full-zero side to the left, after exactly 72 transitions, each has the following form with n = 2 and D reading the first 0.
+
+    D 000 (1100)^n 00 w
+
+For the table `1RB0RD_1RC1RZ_1LD0RF_1RA0LE_0LD1RC_0RE1RA`, read w in seven-bit groups, little-endian by group, using the ten words in [digits.py](digits.py). The first digit is four and all higher digits equal three, coded as 0000000. For `1RB0RD_1RC1RZ_1LD0RF_1RA0LE_0LD1RC_1LE1RA`, use four-bit groups with first digit two and all higher digits one, coded as 0000. A checkpoint increments n and performs a carry increment of w. This needs 24n + 31 steps plus the carry costs in the digit table. This invariant excludes halting on all intermediate steps by determinism and the absence of successors of Z. The octal status also has a previous regular certificate in BusyCoq, CPS_LRU_v4.nonhalt64264.
+
+### Inverting the counter with bounded tail workspace
+
+[Search](synth.cpp), [patterns](synth5.out), [counts](synth5.log), [first-exit replay](tables.py). To regenerate run the following here.
+
+```sh
+../../build-cxx synth.cpp -o synth
+./synth 5 6 >replay.out 2>replay.log
+diff -u synth5.out replay.out
+diff -u synth5.log replay.log
+python3 tables.py
+```
+
+Let u be k ones, 1 ≤ k ≤ 5. Allow any k-bit v other than u, β in {0,1}, and any sweep states L and R, including L = R. The head indices are zero-based. Every computation below must reach its first exit from its input word at the indicated side with exactly the indicated state and contents. No exterior cell is read.
+
+| Input | Start | Output | Exit |
+|---|---|---|---|
+| 10 | L at 0 | 01 | L left |
+| βu | R at 1 | vβ | R right |
+| v0 | L at k−1 | uβ | R right |
+| βu00 u^j 0^(k+6) | R at 1 | 0u00 u^(j+1) 0^6 | L left |
+
+The last row is tested separately for j = 0,1,2. These support conditions are explicit hypotheses. Three tests do not establish the recurrence for arbitrary j. Every machine implementing the recurrence with these supports has to pass all three. Auxiliary states are named in order of first use, with multiplicity equal to the number of available state names at each introduction. A newly read slot is tried with every nonhalting action up to that symmetry. The final slot must remain free for a halt. Exhaustion or a local repeated configuration rules out the branch. There is no time cutoff. The first R exit fixes v uniquely. Ordered labels L=E,R=C yield 216 labelled solutions forming nine patterns, all with one forced remaining halt. Equal sweep states yield none. Retesting each solution in absolute coordinates and each blank start gives eight alternatives whose runs are infinite or halt within 15 steps. In particular a six-step flip in place of the champion’s four-step flip fails to initialize a long run. The ninth pattern is exactly the record table after renaming states in the order DFCAEB. Relative times from its alternate starts are also the subject of [the central family proof](../../champion/ChampionFamily.lean).
+
+## An exact gate for a genuine related holdout
+
+[Line 14 derivation](LINE14.md) · [weighted evaluator](weighted14.py) · [unweighted arithmetic](map14.py) · [compressed long run](long14.stat).
+
+The machine `1RB0RE_0RC0RF_1LD1RA_1RE0LD_0LB1RC_1LE---` is a hit of the unrestricted three-rule search on the snapshot. The only unresolved condition in my return proof is an equality on its actual arithmetic orbit. Start with d = 12, x = 1,620 at time 70,717. If x = 2^(d−1), the remaining time is 84·2^(d−1) + 8d − 64 and the score is 6d+1, counting a write-one halt. Otherwise the carry map gives the next d and x in positive finite time. [The domain proof](LINE14.md#preserving-a-domain-with-one-remaining-test) excludes the other potentially unaligned exits on this orbit. A million returns on the arithmetic map do not hit the equality. This is a necessary and sufficient recurrence, with no classification claimed for the blank run.

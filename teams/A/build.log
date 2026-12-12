@@ -1,0 +1,43 @@
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+33 1RB1RA_0LC1LE_1LD1LC_1LA0LB_1LF1RE_---0RA
+446 1RB1RC_1LC1LC_1RE0LD_1LB1RF_---1RA_0RD1RD
+468 1RB1RB_1LC0RE_---1LD_0RA1LB_1RA1LF_0LE1LE
+8c63b40166f1a82d26e2c557ce83a44e773331582cdf8781b1fd7d9830f9a6ac Machine.lean
+7f4d9456239961e5011c9e1601315d5c598a9ceec52040986a0f95546f42cc0e Sweeps.lean
+b46900a7e16155bffab657c9d695314fa228d56a52a262a5257b906dbcbb326b Pair.lean
+c0ad10b79ba2941afa136de7e5a4d102d8f177d99a2d918a20f6cb9188e09bc9 Line446.lean
+8cb87ccc78966603954f2bd7977ab1b7fc1875a7a79d64d1aaf9fb4b8a846d72 Line468.lean
+'Ternary.Line446.line446' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ternary.Line468.line468' depends on axioms: [propext, Classical.choice, Quot.sound]
+74ce437e93c7cce7faa66e98ef714856c0d97df8efe8a2195d9660f1022e6968 Vertical.lean
+'Ternary.Vertical.vertical_halts' depends on axioms: [propext, Classical.choice, Quot.sound]
+08f8b42703995b279392302a0e7892df58ffb3d785e213788ac56359528d119b Quadrant.lean
+'Ternary.Grid.dependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+fd86ba82a2065742cbf830be3e5b8493a72aceee19199b684cb7b970e3ea53f8 Narrow.lean
+4dd556225ed18f21985cc6156ff46080d5ddab3b55f41998c5753a333dd46973 Invariant.lean
+'Ternary.no_semilinear_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ternary.no_local_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+0affc94d0b5c2e73b74441a36ff683bb228a88a04f31f3aa86a107a7782afbe5 Antihydra.lean
+'Antihydra.sign_counterexample' does not depend on any axioms
+'Antihydra.first_failure' depends on axioms: [propext, Quot.sound]
+'Antihydra.nonhalt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Antihydra.halt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Antihydra.paired_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+9596863bd8ec79bce2ed9237cf9c9ec212adc0b7a5b8946be51557fb948e2b2b Snapshot.lean
+0c3e5d2d1245bc6dc30363b056c613c5025c5b376e4ce8d1fdc0ae7ab35563b0 Raw.lean
+'RawReview.start33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawReview.exact33' depends on axioms: [propext, Quot.sound]
+'RawReview.start446' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawReview.start468' depends on axioms: [propext, Classical.choice, Quot.sound]
+680c1ebe19ef6e2c36fe269c1ae582eae6d131e1bbfcb1e4a6174b51f0c70b52 Samples.lean
+'RawReview.stop446' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawReview.stop468' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawReview.sampled446' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawReview.sampled468' depends on axioms: [propext, Classical.choice, Quot.sound]
+f73a05679c87a3edd12c79ecd5e66b90fd3cb83d2ea6993298aeb1585e0669be Gaps.lean
+'GapReview.no_thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GapReview.gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+e9c982bc2bbe86ad2badf65490249b1f89bb0c01ede4415b193b087ad5c0173b Checkpoints.lean
+'GapReview.miss446' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GapReview.miss468' depends on axioms: [propext, Classical.choice, Quot.sound]
+Clean build passed

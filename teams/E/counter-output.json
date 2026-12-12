@@ -1,0 +1,70 @@
+{
+  "K": 33,
+  "M": 22,
+  "width": 25,
+  "certificates": [
+    {
+      "word": "000",
+      "M": 22,
+      "D": 695520,
+      "intervals": 829,
+      "previous_depth_passes": false
+    },
+    {
+      "word": "001",
+      "M": 11,
+      "D": 48,
+      "intervals": 70,
+      "previous_depth_passes": true
+    },
+    {
+      "word": "010",
+      "M": 10,
+      "D": 240,
+      "intervals": 49,
+      "previous_depth_passes": false
+    },
+    {
+      "word": "011",
+      "M": 11,
+      "D": 384,
+      "intervals": 131,
+      "previous_depth_passes": true
+    },
+    {
+      "word": "100",
+      "M": 11,
+      "D": 384,
+      "intervals": 131,
+      "previous_depth_passes": true
+    },
+    {
+      "word": "101",
+      "M": 10,
+      "D": 240,
+      "intervals": 49,
+      "previous_depth_passes": false
+    },
+    {
+      "word": "110",
+      "M": 11,
+      "D": 48,
+      "intervals": 70,
+      "previous_depth_passes": true
+    },
+    {
+      "word": "111",
+      "M": 22,
+      "D": 695520,
+      "intervals": 829,
+      "previous_depth_passes": false
+    }
+  ],
+  "orbit": {
+    "recurrence_steps": 184320,
+    "missing_in_nearby_rows": 8108,
+    "forced_zero_digits": 8041,
+    "windows": 10496,
+    "latest_row_offset_observed": 5
+  }
+}

@@ -1,0 +1,6 @@
+# states 1 limit 1 collapsed 25 literal 64
+# maxTimeSeen 1 1RZ--- maxScoreSeen 1 1RZ---
+class,t,queried,leaves,collapsed,literal
+halt,1,1,1,5,32
+cycle_or_translate,1,1,1,10,16
+fresh_ray,1,1,1,10,16
