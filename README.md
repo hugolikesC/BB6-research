@@ -13,7 +13,7 @@ The main case study uses a queue of integers encoded in repeating tape words. On
 | [Line 400](teams/D/Classification400.md) | Never halts. The proof covers every natural step count on a blank integer tape. | [Lean package](certificates/BB6-400-proof.zip) and [fresh verification](review/clean400.log) |
 | [Line 135](proof295/variants/phase135/SUPER.md) | Halts after more than $2^{2^{2^{1048576}}}$ transitions. This computer-assisted proof allows for an earlier halt than the selected gate. | [Proof and high-precision calculation](proof295/variants/phase135/ANALYSIS.md) |
 | [mxdys record holder](champion/PROOF.md) | Exact runtime and score, including tower bounds. | [Lean proof](champion/Champion.lean) |
-| [Antihydra](dynamics/README.md) | Exact equivalence to a parity balance condition. The sign in a proposed acceleration needed correction. | [Lean reduction](dynamics/Antihydra.lean) |
+| [Antihydra](dynamics/README.md) | Exact equivalence to a parity balance condition. For the arithmetic orbit starting at 8 the number of distinct length-$k$ parity strings grows faster than every constant times $k$. The balance question stays open. | [Lean reduction](dynamics/Antihydra.lean) and [paper proof of the pattern bound](dynamics/blocks.md) |
 
 Numbers refer to one-based rows of the [29 November 2026 holdout list](sources/515.txt). See [source notes](frontier/README.md) for citations, pinned versions and the limits of this cross-reference. These are local results relative to those inputs. No claim of publication priority is intended.
 

@@ -1,0 +1,15 @@
+Binary word and length pairs checked for interval coverage 18434
+Rational weights checked, including composite q 2010
+Floor and ceiling complementary bits checked 16384
+k 8 different 256 covered positions 16331 copies 2047
+k 12 different 4022 covered positions 15719 copies 1383
+k 16 different 14531 covered positions 9411 copies 750
+k 20 different 16257 covered positions 1239 copies 81
+k 24 different 16352 covered positions 78 copies 5
+k 32 different 16353 covered positions 0 copies 0
+k 64 different 16321 covered positions 0 copies 0
+Rows 4 columns 4096 rank modulo constants over F_101 4
+Rows 8 columns 2048 rank modulo constants over F_101 8
+Rows 16 columns 1024 rank modulo constants over F_101 16
+Rows 32 columns 512 rank modulo constants over F_101 32
+Passed finite checks only

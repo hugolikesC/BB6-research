@@ -86,6 +86,8 @@ diff -u reduction_results.json reproduced.json
 python3 check_horizon.py
 python3 -B check_overlap.py
 python3 -B check_fourier.py
+python3 -B check_blocks.py
+python3 -B check_scales.py
 ```
 
 The Lean check here succeeded. [lean-check.txt](lean-check.txt) gives the exact axiom report. The proof uses two infinite stacks around a moving cut, so absolute displacements and final tape counts above are separately derived and tested. The kernel checks the table, startup, round times and configurations in relative coordinates, the first halt time conditional on a failing prefix, the exact reduction, and the paired-run lemma under the displayed odd-factor decompositions. It does not prove the inequality along the whole infinite orbit or the separate Subspace Theorem argument in [horizon.md](horizon.md).
@@ -96,6 +98,29 @@ For a separate finite prefix check, the divide-and-conquer implementation follow
 
 
 ### Further results
+
+[Superlinear factor complexity](blocks.md) concerns the single orbit
+of 8 continued arithmetically regardless of balance. Its number of
+distinct length-\(k\) parity strings, divided by \(k\), tends to
+infinity. For each fixed \(C>1\), among the first \(N=\lceil Ck\rceil\)
+bits there are at least \(\min(N-k+1,(\log_3 2-o(1))N)\) different
+length-\(k\) strings. The proof bounds the number of positions covered
+by repeated substrings by using the Subspace Theorem at several
+absolute values. It applies to every unbounded integer orbit satisfying
+\(q x_{j+1}=p x_j+a_j\) for coprime \(p>q\ge 2\) and bounded integer
+errors \(a_j\), with the corresponding coefficient \(\log_p q\).
+The [finite checks](blocks.log) cover interval selection and weight
+identities. Neither high factor complexity nor these finite checks
+give a guarantee for the sign of the balance.
+
+[An explicit count of exceptional scales](scales.md) yields a
+quantitative factor bound outside a sparse set of length bands, uniform
+over many translated windows. For all sufficiently large \(n\) every
+length-\(n\) window beginning within the first \(\sqrt n\) positions
+of the orbit of 8 needs at least \(g(n)\log_2 n\) literal or copy
+phrases, with \(g(n)\to\infty\) as specified there. A copy must
+start from an earlier position in that window and may overlap.
+[Exact checks](scales.log) cover prefix-weight identities and constants.
 
 [Fourier projections](fourier.md) improve the typical-seed horizon
 from [2.645](overlap.md) to 2.942 times the initial bit scale.
