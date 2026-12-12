@@ -2,7 +2,7 @@
 
 **Three halting results and one nonhalting proof on the 515-machine list, a verified reconstruction of the record holder, and work on the remaining cases.** The exact values of both BB(6) and Σ(6) remain open in this investigation.
 
-[Thirteen summaries](summaries/README.md) · [Mathematical report](REPORT.md) · [Proof package for line 295](certificates/BB6-295-proof.zip) · [Machine ledger](frontier/ledger.csv) · [Research index](INDEX.md)
+[Research summaries](summaries/README.md) · [Mathematical report](REPORT.md) · [Proof package for line 295](certificates/BB6-295-proof.zip) · [Machine ledger](frontier/ledger.csv) · [Research index](INDEX.md)
 
 The main case study uses a queue of integers encoded in repeating tape words. One part of the computation writes entries. Another consumes them in order. We prove which entries can be skipped without changing the first successful halt test, then connect that test to the literal six-state transition table. The [joint derivation](review/family/README.md) explains why a different blank start on the same graph needs a different calculation.
 
@@ -18,6 +18,8 @@ The main case study uses a queue of integers encoded in repeating tape words. On
 Numbers refer to one-based rows of the [29 November 2026 holdout list](sources/515.txt). See [source notes](frontier/README.md) for citations, pinned versions and the limits of this cross-reference. These are local results relative to those inputs. No claim of publication priority is intended.
 
 ## Accelerated simulator
+
+The [cached tape simulator](tiles/README.md) reproduces all 515 ten-million-step prefixes at four block sizes. Each matched the complete final tape of a separate ordinary interpreter.
 
 On [three further starts](bell136/README.md) the same list of positive integers represents words on both sides of the head. Passing a long list from one side to the other takes a single splice. The time for all the skipped steps follows from the length and sum of the labels. A second shortcut batches whole round trips. [Direct measurements](bell136/timing.txt) compare the full resulting tapes on roughly 190 million literal steps per case. The simulator has reached over 479 billion transitions on each machine without deciding whether any of the three eventually halt.
 

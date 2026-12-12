@@ -1,0 +1,16 @@
+Depth 2
+Groups 334 requests 515 completed 515 matched against raw ledger 515 seconds 4.0189
+Counters {'calls': 173081088, 'literal_ticks': 637796, 'cache_hits': 165451930, 'cached_steps': 5149362204, 'cycle_steps': 0, 'cross_hits': 49887717, 'cross_steps': 1545930225}
+Resource cutoff 0 []
+Depth 3
+Groups 334 requests 515 completed 515 matched against raw ledger 515 seconds 3.4802
+Counters {'calls': 114929861, 'literal_ticks': 637796, 'cache_hits': 94365817, 'cached_steps': 5149362204, 'cycle_steps': 0, 'cross_hits': 26390796, 'cross_steps': 1464772541}
+Resource cutoff 0 []
+Depth 1
+Groups 334 requests 515 completed 515 matched against raw ledger 515 seconds 9.5027
+Counters {'calls': 327888089, 'literal_ticks': 637796, 'cache_hits': 327068935, 'cached_steps': 5149362204, 'cycle_steps': 0, 'cross_hits': 106949294, 'cross_steps': 1681574677}
+Resource cutoff 0 []
+Depth 0
+Groups 334 requests 515 completed 515 matched against raw ledger 515 seconds 12.3373
+Counters {'calls': 646969999, 'literal_ticks': 637796, 'cache_hits': 646889135, 'cached_steps': 5149362204, 'cycle_steps': 0, 'cross_hits': 225064763, 'cross_steps': 1786678181}
+Resource cutoff 0 []

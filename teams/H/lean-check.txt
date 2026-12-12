@@ -1,3 +1,4 @@
+Optional project inputs matched tables, holdout row, frontier row
 All raw tape checks match
 All independent arithmetic checks match
 All three target implementations match through 100 decimal digits

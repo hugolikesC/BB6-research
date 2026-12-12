@@ -49,7 +49,7 @@ struct Tape {
   }
 };
 int main(int argc,char**argv){
- if(argc<2 || argc>4)throw invalid_argument("run limit [edge|trace|check] [stride]");
+ if(argc<2 || argc>4)throw invalid_argument("run limit [edge|trace|check|full] [stride]");
  uint64_t limit=stoull(argv[1]);if(limit>1000000000) throw invalid_argument("cap <= 1e9");
  string mode=argc>=3?argv[2]:"check";
  int stride=argc>=4?stoi(argv[3]):1; if(stride<1)throw invalid_argument("positive stride");
@@ -69,7 +69,7 @@ int main(int argc,char**argv){
     if(mode=="edge"&&old%stride==0)show();
    }
   }
-  if(mode!="check")show();
-  else cout<<code<<"\t"<<x.n<<"\t"<<char(x.q==6?'Z':'A'+x.q)<<"\t"<<x.pos<<"\t"<<x.lo<<"\t"<<x.hi<<"\t"<<x.ones<<"\t"<<lastL<<"\t"<<lastR<<"\t"<<switches<<"\t"<<visited<<"\t"<<x.sample()<<"\n";
+  if(mode!="check" && mode!="full")show();
+  else cout<<code<<"\t"<<x.n<<"\t"<<char(x.q==6?'Z':'A'+x.q)<<"\t"<<x.pos<<"\t"<<x.lo<<"\t"<<x.hi<<"\t"<<x.ones<<"\t"<<lastL<<"\t"<<lastR<<"\t"<<switches<<"\t"<<visited<<"\t"<<(mode=="full"?x.bits(x.lo,x.hi):x.sample())<<"\n";
  }
 }

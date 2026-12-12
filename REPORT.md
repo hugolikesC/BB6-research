@@ -113,6 +113,10 @@ The [reference simulator and ledger](frontier/README.md) record 10 million direc
 
 For grouping only, [a second index](frontier/graphs.csv) forgets the start state. The [algorithm](frontier/graphs.py) assigns canonical states by traversing successors in bit order, tries each possible start and both orientations, and retains entire six-state traversals. Every input has at least one. The lexicographically first encoding is invariant under relabelling and reflection. Conversely equality of encodings gives a bijection, checked on all 12 actions for every row. We get 334 graphs with multiplicities 223 singles, 57 pairs, 40 triples, 12 quadruples and 2 quintuples. The resulting start state is retained as an explicit column. Each distinct start requires its own verdict.
 
+### Reusing local tape computations
+
+We implemented two [interval simulators](tiles/README.md). The bounded version uses exact cached results for subwords of 8, 16, 32 and 64 cells. It executed 637,796 transitions literally while accounting for 5,150,000,000 transitions across all 515 starts. This count excludes the work of 114,929,861 calls to evaluate intervals at the 64-cell setting. At each of the four widths a [separate comparison](tiles/verification.txt) checked every cell in the final visited ranges, totaling 2,315,080 positions per width. A second implementation interns recursively paired words and can skip larger repeating regions. It reached its default memory or work limit on 190 of the 515 starts. All these experiments concern finite prefixes.
+
 ### Whole-sweep simulation on lines 136, 472 and 481
 
 [The transition proof](bell136/README.md) gives 12 exhaustive raw rules and nine derived word rules. The [C++ accelerator](bell136/fast.cpp) transfers entire sequences of unequal blocks and charges their exact time by length and sum. On a complete round trip it can remove $3m$ unit tokens in one action of cost $m(12S+19)+12m(m-1)$. The [Lean batch proof](bell136/Round136.lean) verifies the clock for every positive label list, every batch length and arbitrary unobserved tape tails. Three direct comparisons at 20,000 turns matched all tape cells and the head, state and transition count. A million turns per machine then yielded finite runs of 483,458,779,369 steps on 136, 479,994,402,890 on 472 and 484,028,151,245 on 481. All three remain unclassified.
@@ -150,7 +154,7 @@ python3 review/test_archive.py 125
 
 ## 7. Formal verification
 
-A [fresh Lean build](review/champion-full.log) verified exactResult, towerBounds and bitResidues. The exponent-size warnings on bitResidues are expected. The proof manipulates the symbolic power rather than expanding its digits. The printed dependencies are Lean's standard propositional extensionality, classical choice and quotient soundness.
+A [fresh Lean build](review/champion-total.log) verified all 15 modules, including exactResult, towerBounds, bitResidues, the alternative starts and absolutePosition. The exponent-size warnings on bitResidues are expected. The proof manipulates the symbolic power rather than expanding its digits. The printed dependencies are Lean's standard propositional extensionality, classical choice and quotient soundness.
 
 For line 295 the full [first-halt proof](proof295/Solved295.lean) takes no mathematical premises. The model, startup and conditional path were rebuilt in a [fresh 22-module run](review/rebuild295.log). The [writer](teams/G/writer/Certificate.lean) verifies 3,421 compressed producer rows. The [warm reader](proof295/warm/Reader295.lean) verifies the first 3,076 entries. The [comparison theorem](review/orbit295/Compare295.lean) and [196 linked replay sections](proof295/jumps/Full295.lean) verify the rest. The integrated theorem and the arithmetic witness have only the three standard dependencies in the [axiom log](review/Solved295.log). A clean replay including the numerical calculation and additional conclusions is in progress.
 

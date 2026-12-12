@@ -1,0 +1,3 @@
+Groups 334 requests 515 completed 325 matched against raw ledger 325 seconds 7.5959
+Counters {'calls': 20324130, 'literal_ticks': 355109, 'cache_hits': 10028175, 'cached_steps': 3249644891, 'cycle_steps': 0, 'cross_hits': 1609995, 'cross_steps': 827322008}
+Resource cutoff 190 [2, 4, 6, 7, 8, 12, 289, 17, 18, 500, 21, 184, 242, 426, 22, 284, 24, 25, 26, 144]

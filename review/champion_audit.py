@@ -13,12 +13,13 @@ assert target=='1RB1RA_1RC1RZ_1LD0RF_1RA0LE_0LD1RC_1RA0RE'
 print('Exact table match',target,flush=True)
 with tempfile.TemporaryDirectory() as td:
  subprocess.run([lean,'--version'],check=True)
- for name in ['ChampionCore','ChampionCounters','ChampionMacros','ChampionStages','Champion','ChampionHeight','ChampionBounds','ChampionSums','ChampionTime','ChampionModulo','ChampionBits','ChampionDecimal','ChampionC','ChampionFamily']:
+ for name in ['ChampionCore','ChampionCounters','ChampionMacros','ChampionStages','Champion','ChampionHeight','ChampionBounds','ChampionSums','ChampionTime','ChampionModulo','ChampionBits','ChampionDecimal','ChampionC','ChampionFamily','ChampionSurvey']:
   f=name+'.lean'
   shutil.copy(c/f,td)
   print('Checking',name,flush=True)
   p=subprocess.run([lean,'-j1','-o',name+'.olean',f],cwd=td,env={**os.environ,'LEAN_PATH':td},check=True,stdout=subprocess.PIPE,text=True)
   assert 'sorryAx' not in p.stdout and 'declaration uses' not in p.stdout,p.stdout
-  for thm in {'Champion':'exactResult','ChampionBounds':'towerBounds','ChampionBits':'bitResidues','ChampionDecimal':'decimalBounds','ChampionFamily':'Short.otherStarts'}.get(name,'').split():
-   print(p.stdout,flush=True)
+  for thm in {'Champion':'exactResult','ChampionBounds':'towerBounds','ChampionBits':'bitResidues','ChampionDecimal':'decimalBounds','ChampionFamily':'Short.otherStarts','ChampionSurvey':'Survey.track Survey.pads Survey.padded Survey.absolutePosition Survey.positionResidues'}.get(name,'').split():
+   if thm.startswith("Survey.") and thm!="Survey.track":pass
+   else:print(p.stdout,flush=True)
    assert 'Champion.'+thm in p.stdout

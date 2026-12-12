@@ -1,8 +1,8 @@
 # Six-state Busy Beaver findings
 
-**13 summaries of 4,000 characters each.** The count includes each title, spaces and internal line breaks. Every individual UTF-8 text file has exactly 4,000 Unicode code points and 4,000 UTF-16 code units. Each file ends on its final punctuation. The combined file inserts two line breaks between entries.
+**14 summaries of 4,000 characters each.** The count includes each title, spaces and internal line breaks. Every individual UTF-8 text file has exactly 4,000 Unicode code points and 4,000 UTF-16 code units. Each file ends on its final punctuation. The combined file inserts two line breaks between entries.
 
-[All thirteen in one text file](all.txt) · [Download individual files in a ZIP](BB6-summaries.zip) · [Standalone reader source](reader.html) · [Research report](../REPORT.md)
+[All summaries in one text file](all.txt) · [Download individual files in a ZIP](BB6-summaries.zip) · [Standalone reader source](reader.html) · [Research report](../REPORT.md)
 
 The evidence ranges from formal blank-tape verdicts to finite searches and working mathematical arguments. Exact BB(6) and the maximum score remain unresolved. These summaries describe local results relative to the November list. They make no claim of publication priority.
 
@@ -21,5 +21,6 @@ The evidence ranges from formal blank-tape verdicts to finite searches and worki
 | 11 | [Trillion-return searches](11-late-halters.txt) | Finite searches |
 | 12 | [Accounting for the machine space](12-covering-the-search.txt) | Coverage |
 | 13 | [The hidden binary countdown](13-binary-countdown.txt) | Acceleration |
+| 14 | [Reusing tape calculations](14-reusing-tape.txt) | Acceleration |
 
 Run `python3 summaries/build.py` from the repository root to check the lengths and reproduce the reader and bundles. The reader works offline. Open the saved HTML file in a browser to select or copy one entry at a time.

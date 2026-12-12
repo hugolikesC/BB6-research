@@ -1,0 +1,23 @@
+14. Reusing tape calculations across 515 machines
+
+It took 637,796 individual transitions to account for 5,150,000,000 steps in a test of all 515 machines. The simulator stored short pieces of work, then applied them again whenever exactly the same local problem returned. An independent interpreter executed every transition directly. Both methods agreed on every visited cell of every final tape.
+
+Imagine covering the tape with strips of paper, each 64 squares wide. When the head enters a strip, write down its state, its direction of entry and all 64 bits. Until it leaves, the computation has no way to read a single bit outside the strip. The recorded information suffices to predict exactly what will happen inside it. That remains true if the tape a million cells away is entirely different.
+
+The simulator saves the output word, the exit position and state, the time spent inside, the leftmost and rightmost positions reached and a list of instructions used. A halt inside the strip is saved as a halt. If a stored journey would take longer than the remaining time, the simulator opens the strip and computes the shorter journey. Stopping at the requested instant is essential for comparing two methods.
+
+A 64-bit word need never have occurred before for this to help. Its left or right half might be familiar. When the whole word is new, the simulator splits it into two 32-bit words and follows the head as it crosses between them. It can split again at 16 bits and again at eight. At the bottom there are only 256 possible words, six states and two entry sides, for a total of 3,072 possible starting situations per table.
+
+This also works across machines. If we temporarily set aside the choice of initial state and allow state renaming and tape reflection, the 515 tables fit into 334 groups. We verify the change of names against all twelve instructions before sharing any results. Each machine still starts on its own blank tape with its transformed starting state. Two machines in the same group can have different fates.
+
+In the 64-cell trial, 1,464,772,541 transitions were covered by results saved during earlier runs on the same transition graph. These are already included in the 5.15 billion steps. Other hits came from earlier parts of the current run. A hash collision can evict useful information, but every lookup checks the exact word, state and side before it can change the simulated tape.
+
+The speed gain is smaller than the ratio of steps to individual transitions suggests. The 64-cell run still needed more than 114 million calls to process the strips. A full tape comparison took about three seconds for the accelerated run and fifty seconds for direct execution on the same computer under varying load. The times are examples. The exact step counts and tape contents can be checked on another computer.
+
+For a separate test, the five-state time record holder stopped after 47,176,870 transitions. The 32-cell simulator started with an empty cache and executed just 446 transitions individually. It reproduced the exact time and the final score of 4,098 ones. We also checked the smaller records and 5,561 examples that include both directions of motion, early halts, short time limits and different starting states.
+
+The result has a precise limit. All 515 machines ran for ten million steps in this experiment. A finite prefix alone cannot decide which of them eventually halt. A proof still has to expose some structure that continues forever or identify a particular transition into the halting state. The point of this simulator is to make the evidence for such proofs faster to find and easier to check.
+
+The runs compared 2,315,080 cells at each width. The checks included the head position, internal state, score, tape boundaries and the set of instructions read.
+
+The code, complete test instructions and output tables are in tiles. The file flat64.csv gives one row per machine. The file verification.txt records the comparisons at all four strip widths.

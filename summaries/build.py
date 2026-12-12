@@ -10,8 +10,8 @@ titles=[
 'A halting proof for line 135','Canceling whole tape sweeps','The record holder’s exact clock',
 'Antihydra and the parity balance','Counting the final ones','Searching near the record holder',
 'Two-counter machines','Trillion-return searches','Accounting for the machine space',
-'The hidden binary countdown']
-tags=['Halting proof','Halting proof','Nonhalting proof','Computer-assisted proof','Acceleration','Record analysis','Arithmetic','Score analysis','Enumeration','Obstruction','Finite searches','Coverage','Acceleration']
+'The hidden binary countdown','Reusing tape calculations']
+tags=['Halting proof','Halting proof','Nonhalting proof','Computer-assisted proof','Acceleration','Record analysis','Arithmetic','Score analysis','Enumeration','Obstruction','Finite searches','Coverage','Acceleration','Acceleration']
 assert len(paths)==len(titles)==len(tags)
 rows=[];digest=[]
 for i,(p,title,tag) in enumerate(zip(paths,titles,tags),1):
@@ -25,8 +25,8 @@ for i,(p,title,tag) in enumerate(zip(paths,titles,tags),1):
 (root/'checksums.sha256').write_text('\n'.join(digest)+'\n')
 (root/'all.txt').write_text('\n\n'.join(s for s,*_ in rows))
 toc=['# Six-state Busy Beaver findings','',
-     '**13 summaries of 4,000 characters each.** The count includes each title, spaces and internal line breaks. Every individual UTF-8 text file has exactly 4,000 Unicode code points and 4,000 UTF-16 code units. Each file ends on its final punctuation. The combined file inserts two line breaks between entries.','',
-     '[All thirteen in one text file](all.txt) · [Download individual files in a ZIP](BB6-summaries.zip) · [Standalone reader source](reader.html) · [Research report](../REPORT.md)','',
+     f'**{len(rows)} summaries of 4,000 characters each.** The count includes each title, spaces and internal line breaks. Every individual UTF-8 text file has exactly 4,000 Unicode code points and 4,000 UTF-16 code units. Each file ends on its final punctuation. The combined file inserts two line breaks between entries.','',
+     '[All summaries in one text file](all.txt) · [Download individual files in a ZIP](BB6-summaries.zip) · [Standalone reader source](reader.html) · [Research report](../REPORT.md)','',
      'The evidence ranges from formal blank-tape verdicts to finite searches and working mathematical arguments. Exact BB(6) and the maximum score remain unresolved. These summaries describe local results relative to the November list. They make no claim of publication priority.','',
      '| No. | Topic | Type |','|---:|---|---|']
 toc += [f'| {i:02d} | [{t}]({p}) | {tag} |' for i,(_,t,tag,p) in enumerate(rows,1)]

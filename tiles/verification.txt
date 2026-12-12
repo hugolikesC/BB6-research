@@ -1,0 +1,12 @@
+Full literal matches 5561 depth None
+Full literal matches 5561 depth 0
+Full literal matches 5561 depth 1
+Full literal matches 5561 depth 2
+Full literal matches 5561 depth 3
+Matched records BB(1) through BB(5) and both 3-state objectives
+2^60-step cycle, one-way writes and resource cutoffs passed
+Raw full-output SHA256 27341d2e4daa69b35f3eb0ca7ea66e3223785bc7bddd23da6dbadbf21c915d41
+Matched whole tapes 515 cells 2315080 depth 3 seconds 3.0702
+Matched whole tapes 515 cells 2315080 depth 2 seconds 3.5735
+Matched whole tapes 515 cells 2315080 depth 1 seconds 5.7541
+Matched whole tapes 515 cells 2315080 depth 0 seconds 8.491
