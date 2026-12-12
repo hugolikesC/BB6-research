@@ -42,11 +42,25 @@ First witness (m,skip,r,x,y,z,w,support): (2, 0, 2, 1, 1, 1, 6, (0,))
 Invalid unrestricted shift rejected for T=n=2m, m=4..18
 Fixed-class frequency tests: 2004
 Growing prefixes, seeds, failures in extra time, conditional collisions: 3038 34777 724 15898
+Upper bound on dyadic blocks: 4418869467740608331566927529370082678412066787689629440000000000000000000
+All cyclic strips and skipped tails through 40: 68880
+Valuation checks, including leading merges and discarded zeros: 57615 15300 8463
+Overlap review, strict credit bounds in millionths: 449024 303425 221265 152
+Recursive entropy lower bounds in ten-thousandths: 1892 2365 2837 3308 3777 4242 4702 5156 5603 6041 6469 6884 7285 7670 8036 8380 8701 4149 8836
+Credit lower bounds in millionths: 253681 1150
+35-interval projection, exceptional dyadic blocks < 10^970
+Reveal shapes, wraparound arcs, split arcs: 69120 7423 10164
+Entropy test populations, repeated initial words, reveals: 128 113 440
+Admitted projections, nontrivial projections, rejected hypotheses: 425 59 1239
 Least-period checks: 2080
 Full B periods at all x residues for M=1..64: 3457332 output residues
 Independent matrix checks of arbitrary B targets and lower bounds: 5220
 Strict cone rays (3 valid samples + last invalid sample each): 725 maximum word length 4391
 Scaled inverse products, all nonempty words through length 12: 8190
 Live steps, switches and same-ray returns: 52830 30730 1234
+Pair comparisons including half turns and ties: 9409
+Rational box comparisons, boundary boxes, ties: 14406 8054 2976
+Irrational slope reductions and nested floors: 14580 36
+Three printed IDs agree with the 515-row source and Lean.
 Complete raw endpoints by snapshot line: {33: 799, 446: 2441, 468: 1331}
 Steps including final Z moves: 2863398

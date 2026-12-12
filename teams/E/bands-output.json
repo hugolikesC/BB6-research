@@ -1,0 +1,35 @@
+{
+  "geometry": {
+    "strips": 98,
+    "cells": 56448,
+    "active": 49126,
+    "labels": 467,
+    "ties": 40,
+    "nonempty_cores": 148,
+    "core_cells": 6803,
+    "swept_intervals": 4147
+  },
+  "large_intervals_and_long_gaps": [
+    [
+      4276,
+      4275
+    ],
+    [
+      4276,
+      4274
+    ],
+    [
+      4276,
+      4269
+    ],
+    [
+      4276,
+      4265
+    ],
+    [
+      4276,
+      4265
+    ]
+  ],
+  "constant_checks": 100
+}

@@ -19,7 +19,7 @@ for shared in Trace Aging Discount Unique Residues; do
   fi
 done
 if [ "$#" -eq 0 ]; then
-  set -- SumPlan Tail Last125 LowMass125 LowTail125 LowCheck125 LowProof125 Both125
+  set -- SumPlan Tail Last125 Formula125 LowMass125 LowTail125 Period125 LowCheck125 LowProof125 Both125 Exact125
 fi
 for mod in "$@"; do
   echo "Building $mod"

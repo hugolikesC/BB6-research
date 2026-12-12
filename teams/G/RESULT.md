@@ -199,7 +199,9 @@ These strengthen the unconditional halting result. See [CLOSED.md](CLOSED.md) an
 | [Aging.lean](gscore/Aging.lean), [Discount.lean](gscore/Discount.lean), [Leading.lean](gscore/Leading.lean) | Kernel checked as separate modules. All further gates from the anchor have a common leading score block of 3,048 bits, with exact length determined by the total row weight. |
 | [Replay.lean](gscore/Replay.lean), [Gate.lean](gscore/Gate.lean) | Kernel checked. Theorems `Check295.Exact.witnessed` and `Check295.Exact.exact_gate` locate the first gate at the stated index and level, unconditionally. |
 | [Digits.lean](gscore/Digits.lean) | Kernel checked. `Check295.Exact.first_halt_digits` exhibits one raw first halt with the claimed witness and 3,048 leading score bits. |
-| [LowScore.lean](gscore/LowScore.lean), [FullScore.lean](gscore/FullScore.lean) | Draft extensions. The modular calculations and combined score theorem are still under test. |
+| [Tail.lean](gscore/Tail.lean), [Cutoff.lean](gscore/Cutoff.lean) | Kernel checked. The register forces a run of 1,024 pairs at the preceding level and fixes the sum residue. |
+| [Residues.lean](gscore/Residues.lean), [SumResidue.lean](gscore/SumResidue.lean), [LowCheck.lean](gscore/LowCheck.lean), [LowScore.lean](gscore/LowScore.lean) | Kernel checked. `Witness.score_low` gives the 3,072 trailing score bits. `Witness.power_low` gives the bottom 3,071 bits of the total row weight. |
+| [FullScore.lean](gscore/FullScore.lean) | Draft wrapper combining both ends of the score with the binary scale. |
 
 ### Attempts to falsify the conclusion
 

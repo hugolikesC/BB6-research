@@ -1,0 +1,31 @@
+{
+  "gate_forced": true,
+  "gate_margin_millionths_floor": -715202,
+  "input_index": 272334777,
+  "integer_output": {
+    "D": [
+      408502139,
+      "c687d6343b1f17aa"
+    ],
+    "E-E0": [
+      408502139,
+      "d294ca657cfc9e60"
+    ],
+    "F": [
+      408502140,
+      "52eb07cd5a7261d8"
+    ],
+    "agm_iterations": [
+      54,
+      54
+    ],
+    "log2_proxy_low64": "c35910bac8385b01",
+    "phase128": "0x2dc1ebf412c4d52eecb891b4b248a6444"
+  },
+  "log_precision_bits": 408502400,
+  "phase_millionths_floor": 2859844,
+  "producer_level": 588414686,
+  "terminal_delay": 1,
+  "terminal_window_pairs": 320,
+  "window_items": 643
+}

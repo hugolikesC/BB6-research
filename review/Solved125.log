@@ -1,0 +1,5 @@
+Verifying blocks/Beginning
+'Check295.Pieces.beginning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check295.Pieces.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verifying Solved125
+'Bell295.solved125' depends on axioms: [propext, Classical.choice, Quot.sound]

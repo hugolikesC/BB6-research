@@ -1,8 +1,10 @@
-# The phase test for snapshot line 135
+# Snapshot line 135 halts from blank
 
-**This is a conditional reduction.** The literal start, finite prefix and final interval tests are separately checkable. A proof of halting by this method would also need the actual high-precision phase to pass the test. Failure at the selected item would leave the machine unresolved, since an earlier exceptional input might halt it.
+**Theorem.** The six-state binary machine `1RB1LC_1LA1LD_1LD0LC_0LE0RD_1RA1LF_1RC---` halts from the blank tape. Its first halting transition occurs after strictly more than \(2^{2^{2^{1048576}}}\) raw transitions have been executed. The proof below establishes eventual halting. A separate [uniform strip exclusion](SUPER.md), building on a [shorter finite prefix](LARGE.md), proves the duration bound independently.
 
-A separate [uniform strip exclusion](SUPER.md) proves more than \(2^{2^{2^{1048576}}}\) executed transitions unconditionally. It builds on a [shorter independent finite prefix](LARGE.md).
+A particular multiplier-seven entry forces a halt if reached. This proof allows a halt before that entry. It therefore classifies the machine without identifying its precise stopping point. The proof combines Lean-verified local machine lemmas, mathematical estimates and exact integer computations. The full argument has not been formalized in a proof assistant.
+
+**Checkpoint for verification.** [The recorded full computation](evaluation.log) gives the integer `phase128 = 0x2dc1ebf412c4d52eecb891b4b248a6444`. From this directory, `python3 -B phase_report.py evaluation.log` verifies the small transcript and replays the 643-entry terminal window with that input. Section 7 explains how to compute the large phase from scratch. Section 8 combines its error bound with the final comparisons.
 
 The table `1RB1LC_1LA1LD_1LD0LC_0LE0RD_1RA1LF_1RC---` has the [reflected start](../Mirror.lean) D of the [common literal machine](../../RAW.md). [Link.lean](../Link.lean) verifies the exact checkpoint at step 60,454 with level 1, oldest-first entries \([3,6,12,28]\) and register \(x=5\). Its conditional halting theorem uses the ordinary six-row reader. The ordinary reader omits some exceptional inputs. Section 4 gives further Lean-checked local rules and a separate paper argument for grouping those inputs.
 
@@ -218,7 +220,7 @@ The intervals come from the proxy map and serve only as a guide. The certificate
 
 ## 7. A high-precision phase using only integers
 
-[phase.c](phase.c) computes the one outstanding phase, with arbitrary-size integer operations supplied by GMP. Its full evaluation is a substantial resource commitment. It limits live allocations requested through GMP to 580,000,000 bytes, in addition to program overhead and at most two temporary files totaling approximately 102 MB. The cap fails closed on an excess. A benchmark can be run at smaller precisions. With 64-bit C and the GMP headers and library available, run from this directory
+[phase.c](phase.c) computes the phase, with arbitrary-size integer operations supplied by GMP. Its full evaluation is a substantial resource commitment. It limits live allocations requested through GMP to 580,000,000 bytes, in addition to program overhead and at most two temporary files totaling approximately 102 MB. The cap fails closed on an excess. A benchmark can be run at smaller precisions. With 64-bit C and the GMP headers and library available, run from this directory
 
 ```sh
 python3 -B formula.py --header > program135.h
@@ -276,3 +278,39 @@ For the ratio, \((a-b)/a=(Y-X)/Y>1/(3m)>2^{-31}\), since \(Y<m\) and \(m<2^{29}\
 
 Finally the exact exponent routine verifies \(0<E-4599<2^{408502200}\). The phase computed by multiplying by \(A\), shifting right by \(n-128\) and reducing modulo \(6\cdot 2^{128}\) has circular error less than two units of \(2^{-128}\). Only this small value is used by the terminal verifier. All decimal bounds above are terminating rationals.
 
+## 8. Computed phase and conclusion
+
+The 408,502,400-bit calculation completed. [evaluation.log](evaluation.log) records the exact C output, including the following checks.
+
+| Quantity | Bit length | Low 64 bits, hexadecimal |
+|---|---:|---|
+| \(D\) | 408502139 | `c687d6343b1f17aa` |
+| \(F_{588414690}\) | 408502140 | `52eb07cd5a7261d8` |
+| \(E-4599\) | 408502139 | `d294ca657cfc9e60` |
+
+Both integer means stopped after 54 updates. The phase output was
+\[
+  H=973154540924090144049968078515623060548 .
+\]
+Section 7 gives circular distance below \(2\cdot 2^{-128}\) between \(H/2^{128}\) and the true phase \(h\). In particular
+\[
+                    2.859844<h<2.859845 .
+\]
+The integer run used about 1,907 CPU seconds and a maximum of 527,131,824 bytes of simultaneous GMP allocations. Timing and peak usage can vary. These resource measurements have no role in the proof.
+
+Using the full \(H\) above, the [terminal check](tail.py) starts with **64** possible incoming levels modulo the common multiple of six. It verifies that the necessary cuts before the window are separated. It then propagates all possibilities through 320 pairs, one up emission and two preparatory emissions. The smallest cut separation in the 643 entries exceeds \(0.00008657747\), far above the tolerance. All choices coalesce with delay 1. The signed gate margin in the scaled proxy is between \(-0.715202\) and \(-0.715201\). Section 6 bounds the error by far less than this margin. Hence the actual multiplier-seven entry meets the ordinary halting gate at the first pending test, provided the machine has continued until this point.
+
+By section 4 every earlier test in the relevant prefix either progresses or halts. Section 5 bounds the incoming states for all such continuations. Consequently any run still active when it reaches this terminal test must halt there. Each alternative is a finite raw halt. The proof does not require the exact gate to be the first one, and it does not yield an exact raw transition count.
+
+### Reproduction and scope
+
+After compiling as in section 7, run
+
+```sh
+./phase --evaluate > fresh.log
+python3 -B phase_report.py fresh.log
+```
+
+[phase_report.py](phase_report.py) checks the three low words independently using arithmetic modulo \(2^{65}\), verifies the terminal comparisons and compares the result with [phase_result.json](phase_result.json). Checking the distributed log alone treats the phase value as input. Running `./phase --evaluate` reproduces the large arithmetic that establishes it. The initial local evaluation used the same C function via a small dynamic loader and a separate memory watchdog. The standalone executable calls the same function with identical parameters.
+
+The [independent audit](../../../review/orbit135/README.md) checks the short prefix, the exponent formula, the cycle calculations and the final window by a separate implementation. [Additional event locations](FUTURE.md) include the nine other nearby and later large rows for comparison. None of those auxiliary locations is needed to infer halting from the selected test.

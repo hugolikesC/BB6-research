@@ -1,0 +1,7 @@
+# First halt verified
+
+[The full theorem](Solved295.lean) for line 295 is unconditional. [Lean 4.19 accepted it](../review/Solved295.log) with propext, Classical.choice and Quot.sound. The bounded prefix and conditional transfer described here are intermediate results.
+
+[RAW.md](RAW.md) describes the checked table, packed startup, row reductions, finite transfer and initial reader scan. Lean 4.19 with Std accepts all these components. `Bell295.from_queue` takes a `Writes seed E s` witness and `Gate s` to a first halt from blank, including the terminal step. Its axiom list is propext, Classical.choice and Quot.sound. The 53,561-step startup alone uses propext and Quot.sound. `Bell295.warm_reader` checks the first 3,076 reader entries and accepts a continuation at level 7,558 with delay 2.
+
+[The alternate starts](variants/PROOF.md) use the same six-row queue. For snapshot line 125, separate finite integer replay locates the gate item at producer level 18,614. The remaining arithmetic for its halting claim uses the Python proof described there. For line 135 the [high-precision phase proof](variants/phase135/ANALYSIS.md) now establishes a finite halt, and [a separate duration bound](variants/phase135/SUPER.md) proves more than \(2^{2^{2^{1048576}}}\) raw transitions before any possible halt. This argument combines local Lean machine proofs with a mathematical argument and integer verification.

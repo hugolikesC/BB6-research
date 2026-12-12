@@ -18,6 +18,7 @@ private theorem prev_bound (n : Nat) (hn : 3 ≤ n) :
   cases n with
   | zero => omega
   | succ m =>
+    change 3*fib (m+5) ≤ 8*fib (m+3)
     have h : fib m ≤ fib (m+1) := by
       cases m with
       | zero => decide

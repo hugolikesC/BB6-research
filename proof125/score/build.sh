@@ -10,9 +10,9 @@ else
   lean=lean
 fi
 # Lean resolves a whole package from the first root containing its name.
-# Reuse only the six queue-only modules, which have no writer or geometry
+# Reuse only the queue-only modules, which have no writer or geometry
 # imports. The prefix and arithmetic proofs must use local parameters.
-for shared in Ledger295 Score295 Growth295 Envelope295 Magnitude295 Ratios295; do
+for shared in Ledger295 Score295 Growth295 Envelope295 Magnitude295 Ratios295 Value295; do
   if [ -f "../proof295/score/$shared.olean" ] && [ ! -e "score/$shared.olean" ]; then
     ln -s "../../proof295/score/$shared.olean" "score/$shared.olean"
   fi

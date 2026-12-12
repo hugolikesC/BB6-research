@@ -148,3 +148,85 @@ length and second decimal length. `Result125.lean` supplies the exact
 trajectory. The two second lengths appear in [scales.json](scales.json).
 See the [mixed-base checks](../../proof295/score/README.md) for the
 arithmetic certificate and independent Python verification.
+
+## Recovering the consumed sum and the low bits
+
+The marker count \(C\) includes two unread outputs of the last four-output
+row. The earlier complete packets describe 55,461 compressed producer
+steps after the warm interval. This exact row count
+can be reproduced with `low125.py`. The Lean equality uses the mark count
+and a decreasing measure in `Formula125.lean`. It does not require a
+numerical assumption about the number of packets.
+
+For each step, `gscore.SumPlan` gives a packet that computes the new
+live sum by a power of two, an affine expression and division by 49.
+A packet also specifies the total value of its newly issued entries.
+Call the sum of these issued values \(D_1\), and call the final live
+sum before the four-output row \(q_0\). That row contributes
+\(3q_0-B_{18614}-1\) to the consumed prefix. The sum through the warm
+interval, including the four original entries, is \(q+6059\). Thus
+
+\[
+ D=q+6059+D_1+3q_0-B_{18614}-1.
+\]
+
+In `Formula125.lean`, `packetSum` stops after \(C-4\) complete packet
+outputs and then adds the two entries needed from the next row.
+`BeforePairs.value` identifies this compressed calculation with the
+consumed sum of the actual halting run by determinism of the queue
+rows. Inserting this expression for \(D\) in the formula for \(w\)
+gives the binary length without storing an expanded queue.
+
+The low bits admit a much shorter calculation. The first 47 rows of the
+last block are replayed in `Both125.lean`.
+The remaining rows consist of a long run of ordinary pairs at level
+18,613, an advance, and the final four-output row at level 18,614.
+Write \(a=B_{18612}\), \(b=B_{18613}\) and
+\(M=2^{3072}\). The pair count is at least 1,024. Each pair multiplies
+the quantity
+
+\[
+ 49\sum Q + 7(2b+a+3x-4)+6
+\]
+
+by eight, where \(x\) is the register before the pair. The running
+quantity after all the pairs is therefore zero modulo \(M\).
+Applying the advance and the potential identity then gives
+
+\[
+ \begin{aligned}
+ 49q_0+21b+14a &\equiv 9\pmod M,\\
+ 4q_0+b &= D+K+8626,\\
+ 49D+49(K+8626)+35b+56a &\equiv36\pmod M .
+ \end{aligned}
+\]
+
+In particular the last equation recovers \(D\bmod M\) using only the
+count and two labels. Every original entry consumed by the gate is at
+most \(2q_0\). Using the ratios and \(3F_{N+4}\le8F_{N+2}\), this
+bound forces another run of at least 1,024 ordinary pairs immediately
+before the gate's last advance. `LowTail125.lean` applies the invariant
+from `gscore.Tail` to that run. Substituting the resulting residue in
+the tape count yields
+
+\[
+ 49\sigma+49D+98K+336F_{N+2}+322F_{N+1}
+    \equiv2048+49(N+(N\bmod2))\pmod M .
+\]
+
+The remaining Fibonacci residues use fast doubling after reduction of
+the index modulo \(3\cdot2^{3071}\), proved in `Period125.lean`. Since
+49 has an inverse modulo \(M\), these congruences determine 3,072 low
+score bits and 3,071 low bits of \(w\). The residues are recorded in
+[low125.json](low125.json).
+
+Run `python3 -B low125.py` from this directory to check both the short
+formula and a replay of all packets retaining the live and issued sums
+modulo \(M\). The `--write` option regenerates `LowCheck125.lean` and
+`low125.json`. The script `emit_gate.py` also generates `Both125.lean`.
+After the main score build use `./score/build_low.sh` from `proof125`,
+with `gscore.Trace`, `gscore.Aging`, `gscore.Discount`, `gscore.Unique`
+and `gscore.Residues` already built in `teams/G`. The script isolates
+the two shared sources that depend on the chosen writer, recompiling
+`gscore.SumPlan` and `gscore.Tail` against line 125 in a separate
+module root.

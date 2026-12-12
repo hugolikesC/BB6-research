@@ -38,30 +38,49 @@ private theorem tower_bounds {z g k : Nat}
     exact Nat.le_trans (Nat.pow_le_pow_right (by decide) (by omega)) bits.2.1
   · exact Nat.lt_of_lt_of_le bits.2.2 (Nat.pow_le_pow_right (by decide) (Nat.le_of_lt sc.2.2))
 
+private theorem aligned_bounds {z g r : Nat}
+    (bits : IsLength z (g+10)) (scale : BinaryScale z (r+4605))
+    (low : g%2^3071 = powerLow) :
+    IsLength (g+10) (r+4605) ∧
+      2^(2^(r+4604)) ≤ z ∧ z < 2^(2^(r+4605)) := by
+  have h := tower_bounds (k:=r+4604) bits scale low (by omega)
+  rw [show r+4604+1=r+4605 by omega] at h
+  exact h
+
 /-- An exact expression for the bit count uses 3,420 compressed packets,
 the final two earlier entries, Fibonacci numbers and integer arithmetic. -/
-structure ScoreFacts (z : Nat) : Prop where
-  high : HasTop z scoreBits
+structure ScoreData (z r g : Nat) : Prop where
+  high : HasTop z (g+10)
   low : z % 2^3072 = scoreLow
-  shift_low : totalPower % 2^3071 = powerLow
-  scale : IsLength scoreBits (hitExponent+4605)
-  lower : 2^(2^(hitExponent+4604)) ≤ z
-  upper : z < 2^(2^(hitExponent+4605))
+  shift_low : g % 2^3071 = powerLow
+  scale : IsLength (g+10) (r+4605)
+  lower : 2^(2^(r+4604)) ≤ z
+  upper : z < 2^(2^(r+4605))
 
-theorem Witness.score {s : Queue} {E past vs : List Nat} (h : Witness s E past vs) :
-    ScoreFacts (queueScore s) := by
+def ScoreFacts (z : Nat) : Prop := ScoreData z hitExponent totalPower
+
+private theorem pack_score {z r g : Nat}
+    (a : HasTop z (g+10)) (b : z % 2^3072 = scoreLow)
+    (c : g % 2^3071 = powerLow) (d : BinaryScale z (r+4603+2)) : ScoreData z r g := by
+  rw [show r+4603+2=r+4605 by omega] at d
+  have bounds := aligned_bounds (g:=g) (r:=r) a.1 d c
+  exact ⟨a,b,c,bounds.1,bounds.2.1,bounds.2.2⟩
+
+private theorem material {s : Queue} {E past vs : List Nat} (h : Witness s E past vs) :
+    ScoreData (queueScore s) hitExponent (powerAt hitLevel (hitIndex+4) past.sum) := by
   have a := h.digits
-  rw [h.total] at a
-  have top : HasTop (queueScore s) scoreBits := a.2.1
-  have g : totalPower % 2^3071 = powerLow := h.power_low a.1
   have ratio : Ratios295 s past (hitExponent+4603) (q*2^hitExponent) := by
     rw [h.prior]
     exact Scale295.ratios h.level h.marks
   have sc := scale295 h.written h.gate h.history ratio
     (show NearScore s (queueScore s) by unfold NearScore; omega)
-  have bounds := tower_bounds (g:=totalPower) (k:=hitExponent+4604) top.1 sc g
-    (by decide +kernel)
-  exact ⟨top,h.score_low,g,bounds.1,bounds.2.1,bounds.2.2⟩
+  exact pack_score (r:=hitExponent) a.2.1 h.score_low (h.power_low a.1) sc
+
+theorem Witness.score {s : Queue} {E past vs : List Nat} (h : Witness s E past vs) :
+    ScoreFacts (queueScore s) := by
+  have data := material h
+  rw [h.total] at data
+  exact data
 
 theorem scored295 :
     ∃ time tape z, 53561 < time ∧ FirstHalt time ∧ ReachesIn tm time blank tape ∧

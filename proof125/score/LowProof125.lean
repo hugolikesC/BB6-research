@@ -1,4 +1,5 @@
 import score.LowTail125
+import score.Formula125
 import score.LowCheck125
 import score.Details125
 
@@ -67,9 +68,9 @@ theorem low_facts {s : Queue} {E past : List Nat} {w r z : Nat}
     rw [Nat.one_mul] at inv
     exact (h.trans inv).symm
 
-def ScoreDigits : Prop :=
-  ∃ n d s E (past : List Nat),
-    let w := weightAt hitLevel (hitCount+20482) past.sum
+def ScoreDigits (D : Nat) : Prop :=
+  ∃ n d s E, ∃ past : List Nat,
+    let w := weightAt hitLevel (hitCount+20482) D
     Variants.First Variants.tab125 n ∧
     ReachesIn (Variants.jump Variants.tab125) n blank d ∧ d.q = .Z ∧
     HasScore d (queueScore s) ∧ queueScore s ≤ n ∧
@@ -78,18 +79,20 @@ def ScoreDigits : Prop :=
     2^(2^(10^3890)) < queueScore s ∧
     Weighted seed125 E s w ∧ Gate s ∧ s.n = hitLevel ∧
     seed125.Q ++ E = past ++ s.Q ∧ past.length = hitCount+20482 ∧
-    HasTop (queueScore s) (w+11) ∧ LowFacts (queueScore s) w past.sum
+    past.sum = D ∧ HasTop (queueScore s) (w+11) ∧ LowFacts (queueScore s) w D
 
 theorem digits {p : Point} {old : List Nat}
     (hint : BeforePairs p old hitCount 1024 lastLabel)
     (init : p.s.n=18 ∧ p.s.x=8850 ∧ p.i=0 ∧ p.s.front=[])
     (beginning : Represents baseSum 0 (fill p.s old) anchor.cfg.Q)
-    (len : old.length=8615) (witness : Witness) : ScoreDigits := by
+    (len : old.length=8615) (witness : Witness) :
+    ScoreDigits (consumedSum (fill p.s old) hitCount) := by
   obtain ⟨E,s,vs,ms,path,gate,hist,lvl,cnt,m⟩ := witness
   have size : (seed125.Q ++ warmOutputs ++ vs).length = hitCount+20482 := by
     rw [List.length_append,List.length_append,anchor_facts.2.2.2.2,← cnt]
     change 4+20480+vs.length = vs.length+2+20482
     omega
+  have total := hint.value init beginning path hist cnt
   have mass := hint.mass init beginning len path hist cnt
   obtain ⟨n,d,first,raw,z,score,le,scale,lower⟩ := raw_score path gate hist lvl cnt m
   have dec := decimal path gate hist lvl cnt m scale
@@ -97,8 +100,9 @@ theorem digits {p : Point} {old : List Nat}
   dsimp only at top
   rw [lvl,size] at top
   have low := low_facts top.1 gate hist mass size lvl (ratios lvl cnt m)
+  rw [total] at low top
   exact ⟨n,d,s,E,seed125.Q++warmOutputs++vs,first,raw,z,score,le,scale,dec,lower,
-    top.1,gate,lvl,hist,size,top.2.1,low⟩
+    top.1,gate,lvl,hist,size,total,top.2.1,low⟩
 
 #print axioms low_facts
 #print axioms digits

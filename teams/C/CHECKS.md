@@ -1,10 +1,10 @@
 # Verification record for lines 447 and 32
 
-The [reproduction section](RESULT.md#reproduction) gives the commands. These checks concern the timed rules, the blank-tape equivalences, the modular lemma and the finite calculations. Neither machine has a halting or nonhalting certificate for its complete blank-tape orbit here.
+The [reproduction section](RESULT.md#reproduction) gives the commands. These checks concern the timed rules, the blank-tape equivalences, the modular lemmas and the finite calculations. Neither machine has a halting or nonhalting certificate for its complete blank-tape orbit here.
 
 ## Lean 4.19.0 with Std
 
-All three files checked. The first two reports certify the blank-tape equivalences. The next two certify gate recognition. The last is the congruence result for 447. Lean printed the following axiom dependencies.
+All three files checked. The first two reports certify the blank-tape equivalences. The next two certify gate recognition. The next two certify congruence results for 447 and 32. Lean printed the following axiom dependencies.
 
 ```text
 'Late.M32.classification' depends on axioms: [propext, Quot.sound]
@@ -12,6 +12,7 @@ All three files checked. The first two reports certify the blank-tape equivalenc
 'Late.M32.gate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Late.M447.gate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Late.Residues.right447' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.Residues.right32' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 ## Standalone numerical checks
@@ -28,6 +29,7 @@ raw blank 447 220 (135, 418, 0) 2265779 -211
 C++ matching 447 1000000 (614503, 1720792, 0) steps 151549172519859749 head -886189
 C++ matching 32 1000000 (1616132, 383570, 0) steps 166630464016601100 head 366416
 333567 comparisons passed, including 19 forced internal gates (widths 11 and 6)
+signed exit averages verified through depths 9 and 6
 forward-verified inverse tree through depth 12 [447, 12, 4096, 769, 2731, 4096]
 forward-verified inverse tree through depth 6 [32, 6, 4096, 508, 2048, 4096]
 At n=301, threshold slack = 13770121114385160942104693515392394276609595896432715520373025645353148766382838455532757905799279416529264843754762098559046438342307713529899413609773397712738806665561023917776

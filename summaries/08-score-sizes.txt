@@ -14,8 +14,8 @@ For line 295 the first 3,072 generated entries already determine the first 3,048
 
 The decimal conversion uses exact comparisons of integer powers. A small error in an ordinary floating-point logarithm would lose thousands of digits of the answer. Lean checks an upper and a lower bound for a large power of ten against powers of two, then proves that both bounds force the same digit count. The separate script proof295/score/verify_scales.py checks both sets of numerals using repeated integer squaring.
 
-For line 295 the proof in proof295/score/Result295.lean connects the exact counts to the first halt on the actual tape. The leading bits are certified in teams/G/gscore/Digits.lean. For line 125 the corresponding calculation in proof125/score/Details125.lean takes the exact stopping point as input. Its independent replay is the remaining step in the Lean assembly.
+For line 295 the proof in proof295/score/Result295.lean connects the exact counts to the first halt on the actual tape. The leading bits are certified in teams/G/gscore/Digits.lean. For line 125 the corresponding proof in proof125/score/Result125.lean combines the independently verified stopping point with the same calculation. Both results passed the Lean kernel.
 
-A separate calculation for line 125 works from the other end of the number. It recovers the last 3,072 score bits by keeping remainders after division by 2^3072. The script proof125/score/low125.py checks the result in two ways. One uses 55,462 groups of tape operations.
+Lean also checks the final 3,072 bits of the line 125 score in proof125/score/Both125.lean. The calculation keeps only remainders after division by 2^3072. The script proof125/score/low125.py independently checks it in two ways. One uses 55,462 groups of tape operations.
 
 These scores give lower bounds on running time too. One step adds at most one marked cell. The scores exceed 2^(2^(10^250)) and 2^(2^(10^3890)), respectively. This says nothing about whether another machine can run longer or leave more ones. The maxima over all six-state machines remain separate questions.

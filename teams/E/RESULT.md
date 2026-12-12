@@ -95,12 +95,21 @@ and \(J(N)\) for the number of changes between adjacent bits.
   the dimension of a residual set forces many cells outside those
   triangles. The finite test above sends these cells to word
   occurrences with bounded multiplicity.
+* **A general count in other bases.** [Theorem B1](bands.md)
+  works in the leading \(N\) digits of \(N\) consecutive states.
+  In any base sharing a prime with 6 the occurrence count is
+  \(\Omega_{B,w}(N^{1+1/(8192\lceil\log_2 B\rceil)})\).
+  In every base coprime to 6 the lower bound is
+  \(\Omega_{B,w}(N\exp(\sqrt{\log(5/4)\log N}))\), with natural
+  logarithms. The proof sweeps through intervals of nearest
+  integers row by row. Nonzero slopes force gaps, which require
+  many additional intervals or many active cells.
 
 ## Excluded safety certificates
 
 For every safe relation on \((a,x)\), no fixed-credit slice can contain
 a whole 2-adic ball in its closure. [Theorem S and Lemma S1](certificates.md)
-use this to prove two additional restrictions.
+prove the first two restrictions below.
 
 1. In an odd base, no infinite context-free language of canonical
    \(x\)-digits can belong to a fixed safe slice. A context-free
@@ -115,7 +124,6 @@ use this to prove two additional restrictions.
    for some \(\delta>0\). A common forbidden high word limits leading
    prefixes. Approximation to the logarithmic rotation then counts
    possible hits. An elementary logarithmic saving also follows.
-
 3. [Theorem R](asynchronous.md) treats **asynchronous** finite-state
    relations. The tapes can pause separately and the auxiliary
    word may name credit by any fixed function. With \(O(\log(t+2))\)
@@ -124,9 +132,10 @@ use this to prove two additional restrictions.
    one, each capped at \(N\), is \(\Omega(N^{\log_2 3})\) over any
    \(N\) consecutive states. A digit word missing from all paths
    silent on the auxiliary tape charges every occurrence in the
-   counter to a bounded number of auxiliary symbols. A clock
-   started separately for each digit band gives a uniform bound
-   for every base.
+   counter to a bounded number of auxiliary symbols. The preceding
+   sweep argument gives a power bound on required auxiliary lengths
+   for every even base. In odd bases they grow at least linearly
+   in the time, even on individual hits.
 
 The relations need not be inductive. The context-free digit result
 in item 1 requires an odd base for \(x\). The asynchronous result
@@ -188,6 +197,7 @@ Without that optional file it warns and skips only that lookup.
 | Graph decomposition, periodic endpoints on cuts, joint heights, shift spaces and both rank cases | [check_effective.py](check_effective.py) and [output](effective-output.json). 1,861 words and 3,319 cuts. |
 | Triangle counts and geometry including threshold ties and a clipped final piece, orbit maps and trigram witnesses | [check_packing.py](check_packing.py) and [output](packing-output.json). 260,960 strip cells, 92,388 inputs with binary witnesses and 3,864 map checks in six bases. |
 | Silent paths, variable-credit refinements, predecessor carries and translated clocks | [check_asynchronous.py](check_asynchronous.py) and [output](asynchronous-output.json). All 4,096 two-state binary graphs with empty moves, 89,040 carry checks and 94,054 reset steps. |
+| Interval shapes, active cells and the count of consecutive pairs in a sweep | [check_bands.py](check_bands.py) and [output](bands-output.json). 98 strips in 14 bases and five large-scale samples. |
 
 Only the stated Lean portions are kernel-checked. The asymptotic
 arguments are written proofs. The finite scripts test identities,

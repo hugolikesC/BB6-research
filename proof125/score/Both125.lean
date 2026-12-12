@@ -367,7 +367,11 @@ end Check295.Pieces
 namespace Check295.Scale125
 open Check295.Pieces
 
-theorem score_digits : ScoreDigits :=
+def originalTotal : Nat := consumedSum (fill first.s input) hitCount
+
+def scoreBits : Nat := Bell295.Leading125.weightAt hitLevel (hitCount+20482) originalTotal + 11
+
+theorem score_digits : ScoreDigits originalTotal :=
   digits beforePairs ⟨rfl,rfl,rfl,rfl⟩ beginning retained_length terminal_witness
 
 #print axioms score_digits

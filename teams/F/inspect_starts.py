@@ -11,7 +11,7 @@ def simulate(s=M, init='A', left='', right='', stop=200000):
     p=0
     for t in range(stop+1):
         yield t,q,p,tape
-        if q=='Z': break
+        if q=='Z' or t==stop: break
         w,d,q=states[q+str(int(p in tape))]
         if w=='0': tape.discard(p)
         else: tape.add(p)

@@ -1,6 +1,6 @@
 # Team A · Adversarial proof review
 
-12 December 2026 UTC · [The longer window](window.md) · [The two-counter bound](rays.md) · [Reproduction](#proof-engineering-and-independent-replay)
+12 December 2026 UTC · [The 2.721 window](entropy.md) · [Projection proof](window.md) · [The two-counter bound](rays.md) · [Reproduction](#proof-engineering-and-independent-replay)
 
 **Review outcome.** No counterexample or missing hypothesis was found for either the [signed-difference theorem](../../dynamics/horizon.md) or the [semilinear obstruction](../../deciders/ternary/obstruction.md). The precise rational version of the Subspace Theorem applies. Both versions of the modular argument work. Lean checks the three reductions via a translation from a tape indexed by the integers. It also checks the bounded-gap obstruction and its consequences for the two counter machines. Two errors outside the main statements are discussed below.
 
@@ -14,17 +14,20 @@ Machine names are one-based rows in [mxdys’s 515-machine snapshot of 29 Novemb
 
 **Open cases.** This review settles none of those three blank-tape outcomes. No exact value or improved bound for $S(6)$ or $\Sigma(6)$ follows.
 
-**Review status.** These are research drafts. The written extensions below await independent review. The portable replay that checks the printed strings is undergoing a full rebuild. The saved logs are for the earlier replay until this rebuild completes.
+**Review status.** These are research drafts. The written extensions below await independent review. The 15-module replay passed with the literal identifiers, and the sixteenth module passed against that build. The saved Lean log covers the first 15 modules pending the fresh combined replay. All finite Python checks passed, including the new entropy bounds.
 
 ## Independent results
 
 ### Lean 4.19.0
+
+* **[Literal machine identifiers and absolute invariants](Literal.lean)**. A step-by-step string interpreter gives all three blank-tape criteria. For 446 and 468, no predicate on absolute configurations can contain blank, be preserved by each step, exclude state Z and have semilinear existential projections at both checkpoint flags. There is no translation-invariance hypothesis.
 
 * **[Arbitrarily long gaps](Gaps.lean) and [missing checkpoints](Checkpoints.lean)**. Every safe semilinear set misses arbitrarily long blocks on every positive infinite guarded orbit, even without inductivity. For each of 446 and 468, every safe pair of semilinear sections, one per flag, omits a checkpoint actually reached from blank. The latter two statements are unconditional. See the [formal proof and dependencies](#formal-proof-of-the-sampling-obstruction).
 * **[Absolute tape model](Raw.lean) and [sampling proof](Samples.lean)**. These check both directions of all three blank-tape criteria, exact first stopping in the terminal rows, and the arithmetic sampling bound for the two-counter machines. [Snapshot.lean](Snapshot.lean) additionally checks all 36 transitions against the literal identifiers.
 
 ### Written proofs
 
+* **[Credit through 2.72 and survival through 2.721](entropy.md)**. Outside $O(X^{1-10^{-7}})$ positive seeds up to $X$, all credits at $m<t\le2.72m$ are at least $.00115m$, where $m=\lfloor\log_2 X\rfloor$. This pays for extra time up to $2.721m$. For a surviving prefix of length $D\le(1-\delta)m$ the survival estimate below extends through $m+\lfloor1.721k\rfloor+u$ with $k=m-D$, $u=B_D$. The proof conditions two independent samples on the same later word. High disagreement of their input bits helps the signed projection. Low disagreement reveals information about individual bits and permits another application after a block is exposed. It uses the weighting idea from [the 2.645 proof](../../dynamics/overlap.md). For $D\le k$ a separate argument gives the explicit factor 6 outside fewer than $10^{970}$ dyadic blocks of lengths. The starting size is still ineffective.
 * **[A 2.58 window](window.md)**. With $m=\lfloor\log_2 X\rfloor$, at most $O(X^{1-10^{-7}})$ positive seeds $x\le X$ have $B_t(x)<0$ at any time $m<t\le2.58m$. This extends 2.34 in the reviewed note. Most seeds have credit at least $.5131m$ at $m+\lceil .35m\rceil$. Restart there, retaining a rotating strip of the original $m$ digits. The projection proof handles short ratios, a vanishing leading coordinate and skipped digits. The external Subspace Theorem still leaves the cutoff ineffective.
 * **[Growing prescribed prefixes](window.md#4-uniformity-for-a-growing-prescribed-prefix)**. For any prescribed $D\le(1-\delta)m$ parities with a surviving prefix and credit $u=B_D$, put $k=m-D$. At every horizon from $m$ to $m+\lfloor1.58k\rfloor+u$ the conditional survival proportion is $1-\rho^{u+1}+O_\delta(2^{-10^{-7}k})$ with $\rho=(\sqrt5-1)/2$. This is uniform over those prefixes for fixed $\delta>0$.
 * **[Counting exceptional scales](scales.md)**. With $D\le k$, the number of seeds in a surviving prefix class with negative credit after $m$ through the same horizon is at most $6\cdot2^{(1-10^{-7})k}$ outside fewer than $10^{73}$ dyadic blocks of lengths $k$. This uses [Evertse–Ferretti, Theorem 1.2 and (1.7)](https://annals.math.princeton.edu/wp-content/uploads/annals-v177-n2-p04-p.pdf#page=4). The coordinate valuations rule out every nonempty vanishing subsum. The count of exceptional blocks is explicit but their locations remain unknown.
@@ -55,6 +58,12 @@ Line numbers below refer to [horizon.md](../../dynamics/horizon.md).
 
 The analytic proof needs elementary counting, logarithmic entropy bounds, Cauchy–Schwarz, Hölder, the cited rational $p$-adic Subspace Theorem, and for the limit the independence of a fair walk restarted at its first crossings. The older [Yi Yu preprint](https://aixiv.online/abs/2612.02187) is background. None of its estimates is assumed.
 
+### Check of the overlapping windows
+
+The later [2.645 argument](../../dynamics/overlap.md) also survives. Lines 31–51 use the shifted projection with the skipped part fully erased. In lines 63–79 both endpoint roundings cost only a bounded amount and the real word costs satisfy the stated Kraft inequality. Each cost must be fixed before examining the seed. Lines 81–105 allow dependence on the chosen terminal time and other deterministic windows. Summing bit costs uses $\sum_{I\ni j} w_I/g_j=1$ even at a rounded split. In lines 127–164 the two fixed-weight intervals meet after rounding and the prefix penalties have bounded total rounding error. The affine dependence of $\theta$ on $T$ and the displayed sign of $F''$ justify testing endpoints. The extension in lines 180–199 concerns a **fraction** within each large class. The final $u$ tests use only the deterministic bound on credit lost in one step.
+
+The [original checker](../../dynamics/check_overlap.py) prints lower bounds and asserts looser positive margins. [check_entropy.py](check_entropy.py) independently verifies all four strict bounds as written, in millionths of $m$, namely 449024, 303425, 221265 and 152. The new argument in [entropy.md](entropy.md) uses a separate set of interval estimates and an entropy inequality in place of per-word exceptional sets.
+
 ## Review of the obstruction and raw correspondence
 
 Line numbers refer to the revised [obstruction.md](../../deciders/ternary/obstruction.md). I also read the earlier 77-line version with prime-power lifting.
@@ -78,6 +87,10 @@ Line numbers refer to the revised [obstruction.md](../../deciders/ternary/obstru
 * Lines 282–335 pull a sampled strip back through A or B. The new direction is $(3a+b,b)$ or $(a,a+3b)$, respectively. Both width and direction sum are bounded by $3N$ even with the translation. If every block of $L+1$ steps in a tail met $S$, the entire tail would have a finite strip cover with bound $3^L N$, a contradiction.
 
 **`GapReview.miss446` and `GapReview.miss468`** in [Checkpoints.lean](Checkpoints.lean), lines 150–188, quantify over **every** pair $U$ of semilinear sections. `Sound` means each included label represents a nonhalting configuration of that machine. `Seen` means that the integer-tape execution from blank at a specific raw time translates to that label's configuration. The conclusion supplies a time and label with `Seen` and failed membership. If the initial checkpoint is absent, take time 127 or 76. Otherwise soundness there implies nonhalting. Lines 9–59 turn the sentinel run into a strict path. Lines 60–146 map the two flags to one safe set by swapping, translating and taking a union. The gaps theorem gives two consecutive missing arithmetic indices. [Samples.lean](Samples.lean) supplies a reached checkpoint at one of those indices, so its label is outside $U$.
+
+**Absolute invariants and the printed inputs.** [Literal.lean](Literal.lean), lines 12–63, defines the optional one-step decoder and its iterates from a string. The theorem `RawReview.Printed.trace` uses no axioms. It relates every run from every world to the corresponding table whenever the decoder matches. The three particular matches in [Snapshot.lean](Snapshot.lean) also use no axioms. Thus `line33`, `first33`, `line446` and `line468` take the printed strings as their inputs. At a time after reaching Z the state remains Z. The separate first-failure theorem gives the earliest transition count for 33.
+
+Lines 66–102 project any predicate $S$ on absolute worlds to labels by asking whether **some** world in $S$ has the checkpoint encoding. If every world in $S$ avoids halting, the one-step correspondence makes every projected label sound. For either identifier, if each flag projection is semilinear, `outside446` or `outside468` gives a raw time from blank and a reached label with no representative in $S$. Lines 105–142 derive the purely local impossibility theorems `noInvariant446` and `noInvariant468` by closing $S$ under individual steps. This excludes even predicates that depend on the absolute head position, the full tape or the previous direction, provided the two projections have the stated form. It places no restriction on a predicate whose projections lie outside that class.
 
 The $O_S(\sqrt N)$ count, balanced modular period, analytic window, interval count, phase argument and context-free language corollary are written proofs. The Lean results above do not need these strengthenings or Parikh's theorem.
 
@@ -107,8 +120,11 @@ python3 -B dynamics/check_horizon.py
 | [Parity](test_words.py) | Bijections through length 10, 706,323 ordered collisions, 6,709,220 difference comparisons of which 32,628 had $D=0$, 2,004 class-frequency checks |
 | [Growing prefixes](test_classes.py) | 3,038 classes, 34,777 seed cases, 724 cases negative during the extra time, including earlier failures, 15,898 conditional collisions |
 | [Interval estimate](scale_check.py) | 68,880 cyclic strip and tail shapes, 57,615 valuation tests including 15,300 leading merges, integer bound on the block count |
+| [Conditional entropy](check_entropy.py) | All four earlier overlap comparisons, 19 recursive bounds, both credit inequalities and the exceptional block count |
+| [Exposures](test_entropy.py) | 69,120 block shapes, 128 populations, 440 exposures, 425 admitted projections including 59 with both erasures and positive disagreement, 1,239 rejected projection hypotheses |
 | [Modular lifting and rays](test_pairs.py) | All first residues for moduli 1–64 over complete periods, 3,457,332 outputs, 2,080 least-period checks, 5,220 independent matrix checks, 725 strict rays including narrow cones near the axes and at the tie |
 | [Rational returns](test_pairs.py) | All 8,190 nonempty words through length 12, 52,830 live arithmetic steps, 30,730 switches and 1,234 same-ray returns |
+| [Phase comparisons](test_phases.py) | 9,409 order tests, 14,406 box tests including 2,976 ties, 14,580 irrational-slope reductions and 36 nested floors |
 | [Raw tape](test_raw.py) | 799 endpoints for 33, 2,441 for 446, 1,331 for 468, totaling 2,863,398 transitions including final actions |
 
 These are finite attempts at falsification. The proofs, including the external theorem in the window argument, are necessary for the universal claims.
@@ -127,6 +143,7 @@ These SHA-256 prefixes identify the versions used for line references at review 
 |---|---|
 | [515-machine list](https://wiki.bbchallenge.org/w/images/0/07/BB6_holdouts_515.txt) | 7f61ecb4e75fc8f5 |
 | [horizon.md](../../dynamics/horizon.md) | 45cffb848ded6426 |
+| [overlap.md](../../dynamics/overlap.md) | f9fac45f6f84cec2 |
 | [obstruction.md](../../deciders/ternary/obstruction.md) | f62677c47dedff69 |
 | [phase.md](../../cones/phase.md) | bcb1bc1a7ce22a4a before correction, fe8c2140e517710d after |
 | [rotations.md](../../dynamics/rotations.md) | b14b79699a95f036 |

@@ -1,0 +1,26 @@
+begin CPU=0.08 peak=0 live=0 maxrss=11812864
+D bits=408502139 low=c687d6343b1f17aa
+sparse sum CPU=0.20 peak=100659008 live=51062776 maxrss=111624192
+F bits=408502140 low=52eb07cd5a7261d8
+E-E0 bits=408502139 low=d294ca657cfc9e60
+exponent CPU=4.76 peak=325740112 live=51062776 maxrss=303071232
+iteration CPU=25.15 peak=527131824 live=204251352 maxrss=480935936
+iteration CPU=187.77 peak=527131824 live=204251352 maxrss=520536064
+iteration CPU=359.79 peak=527131824 live=204251352 maxrss=520536064
+iteration CPU=532.09 peak=527131824 live=204251352 maxrss=520536064
+iteration CPU=720.33 peak=527131824 live=204251352 maxrss=526270464
+iteration CPU=919.08 peak=527131824 live=204251352 maxrss=526270464
+AGM 1 iterations=54
+first mean CPU=973.46 peak=527131824 live=51062840 maxrss=526270464
+iteration CPU=1008.28 peak=527131824 live=204251352 maxrss=526270464
+iteration CPU=1207.07 peak=527131824 live=204251352 maxrss=526270464
+iteration CPU=1390.74 peak=527131824 live=204251352 maxrss=526270464
+iteration CPU=1564.87 peak=527131824 live=204251352 maxrss=526270464
+iteration CPU=1707.65 peak=527131824 live=204251352 maxrss=526270464
+iteration CPU=1830.28 peak=527131824 live=204251352 maxrss=528564224
+AGM 2 iterations=54
+second mean CPU=1868.51 peak=527131824 live=51062840 maxrss=530743296
+scaled L floor proxy low=c35910bac8385b01
+division CPU=1903.57 peak=527131824 live=51062816 maxrss=530743296
+phase128=0x2dc1ebf412c4d52eecb891b4b248a6444
+end CPU=1906.89 peak=527131824 live=0 maxrss=530743296

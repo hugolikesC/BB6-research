@@ -12,7 +12,7 @@ fi
 if [ "$#" -eq 0 ]; then
   set -- Ledger295 Score295 Growth295 Envelope295 Magnitude295 Ratios295
 elif [ "$1" = "--all" ]; then
-  set -- Ledger295 Score295 Growth295 Envelope295 Magnitude295 Ratios295 \
+  set -- Ledger295 Score295 Growth295 Envelope295 Magnitude295 Ratios295 Value295 \
     Lower295 Prefix295 Enclose295 Numeric295 Decimal295 DecimalCert295 Final295 Result295
 fi
 for module in "$@"; do

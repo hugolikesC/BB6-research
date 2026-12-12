@@ -11,8 +11,9 @@ first two entries of the final large row.
 namespace Check295.Pieces
 open Bell295 Bell295.Writer Bell295.ExactSum Bell295.Leading125
 set_option autoImplicit false
+set_option maxRecDepth 50000
+set_option exponentiation.threshold 20000
 set_option maxHeartbeats 2200000
-set_option maxRecDepth 20000
 
 /-- m counts whole-packet outputs remaining before the final large row.
 At zero the two outputs still needed have sum 3q − b − 1. -/
@@ -21,7 +22,7 @@ def packetSum (m : Nat) (s : Control) (q : Nat) : Nat :=
   else match choose s with
     | none => 0
     | some (t,p) =>
-      if pos : 0 < p.count then
+      if _pos : 0 < p.count then
         let r := p.next q
         r+p.removed-q-p.raised + packetSum (m-p.count) t r
       else 0
@@ -53,11 +54,11 @@ private theorem packet_of_next {s t : Control} {a : List Batch}
     omega
   simp only [Control.next] at h
   split at h
-  case isFalse => contradiction
+  case isFalse => cases h
   split at h
   next up =>
     cases h
-    exact ⟨oneUp x,by simp only [noParity,choose,if_pos up.1],rfl,by decide⟩
+    exact ⟨oneUp x,by simp only [noParity,choose,if_pos up.1],rfl,Nat.zero_lt_succ _⟩
   split at h
   next pair =>
     cases h
@@ -68,7 +69,7 @@ private theorem packet_of_next {s t : Control} {a : List Batch}
     · simp only [ordinary,countMarks,sizeOfBatch]; omega
     · simp only [ordinary]; omega
   cases f with
-  | nil => contradiction
+  | nil => cases h
   | cons v vs =>
     simp only [List.headD_cons,List.tail_cons] at h
     split at h
@@ -76,9 +77,9 @@ private theorem packet_of_next {s t : Control} {a : List Batch}
       cases h
       exact ⟨oneTake (2*b+a+4) v,by
         simp only [noParity,choose,if_neg (by omega : ¬ b+2 ≤ x),
-          if_neg (by omega : ¬ (2≤x ∧ x≤b)),if_pos take.1],rfl,by decide⟩
+          if_neg (by omega : ¬ (2≤x ∧ x≤b)),if_pos take.1],rfl,Nat.zero_lt_succ _⟩
     split at h
-    case isFalse => contradiction
+    case isFalse => cases h
     subst x
     have neq : ¬ 1=b+1 := by omega
     have low : ¬ b+2≤1 := by omega
@@ -87,22 +88,22 @@ private theorem packet_of_next {s t : Control} {a : List Batch}
       cases h
       exact ⟨oneSmall a b v,by
         simp only [noParity,choose,if_neg low,if_neg (by omega : ¬ (2≤1 ∧ 1≤b)),
-          if_neg neq,if_pos rfl,if_pos small],rfl,by decide⟩
+          if_neg neq,if_pos rfl,if_pos trivial,if_pos small],rfl,Nat.zero_lt_succ _⟩
     next noSmall =>
       split at h
       next mid =>
         cases h
         exact ⟨oneMid a v,by
           simp only [noParity,choose,if_neg low,if_neg (by omega : ¬ (2≤1 ∧ 1≤b)),
-            if_neg neq,if_pos rfl,if_neg noSmall,if_pos mid],rfl,by decide⟩
+            if_neg neq,if_pos rfl,if_pos trivial,if_neg noSmall,if_pos mid],rfl,Nat.zero_lt_succ _⟩
       next noMid =>
         split at h
         next large =>
           cases h
           exact ⟨oneLarge a b v,by
             simp only [noParity,choose,if_neg low,if_neg (by omega : ¬ (2≤1 ∧ 1≤b)),
-              if_neg neq,if_pos rfl,if_neg noSmall,if_neg noMid,if_pos large],rfl,by decide⟩
-        contradiction
+              if_neg neq,if_pos rfl,if_pos trivial,if_neg noSmall,if_neg noMid,if_pos large],rfl,Nat.zero_lt_succ _⟩
+        cases h
 
 theorem Flow.packet_sum {s t : Control} {a : List Batch} {Q : List Nat}
     (f : Flow s t a) (h : Aligned s Q) :
@@ -115,9 +116,9 @@ theorem Flow.packet_sum {s t : Control} {a : List Batch} {Q : List Nat}
     refine ⟨[],Q,.done _,h,rfl,?_⟩
     intro m
     simp [countMarks]
-  | next step _ ih =>
+  | @next s t u a b step _ ih =>
     obtain ⟨p,hc,sz,pos⟩ := packet_of_next step ⟨h.1,h.2.1,h.2.2.1⟩
-    obtain ⟨E,R,path,acc,aligned⟩ := choose_ok h hc
+    obtain ⟨E,R,path,acc,aligned⟩ := choose_ok (s:=noParity s) (Q:=Q) h hc
     obtain ⟨F,U,rest,final,len,eq⟩ := ih aligned
     obtain ⟨q,emit⟩ := acc.update
     refine ⟨_,U,path.trans rest,final,?_,?_⟩
@@ -172,8 +173,78 @@ private theorem last_packets {s : Control} {i c k value : Nat}
   · change 0<2*j; omega
   · have nonempty : s.front ≠ [] := by intro e; simp [e] at len
     simp only [LargeReady,t,u,noParity]
-    exact ⟨rfl,nonempty,by omega,by omega⟩
+    exact ⟨trivial,nonempty,by omega,by omega⟩
+
+
+private theorem from_packets {s u t : Control} {p q : Packet} {Q : List Nat}
+    (aligned : Aligned s Q) (a : choose s=some (u,p)) (b : choose u=some (t,q))
+    (pos : 0<p.count) (size : q.count=1) (last : LargeReady t) :
+    ∃ X Y z, Writes ⟨s.n,Q,s.x⟩ (X++Y) z ∧ X.length=p.count+3 ∧ Y.length=2 ∧
+      X.sum=packetSum (p.count+1) s Q.sum := by
+  obtain ⟨E,R,w,acc,h⟩ := choose_ok aligned a
+  obtain ⟨F,U,w',acct,h'⟩ := choose_ok h b
+  obtain ⟨X,Y,z,final,xl,yl,xs⟩ := finish_packet h' last
+  have path := (w.trans w').trans final
+  rw [← List.append_assoc (E++F) X Y] at path
+  refine ⟨_,_,_,path,?_,yl,?_⟩
+  · rw [List.length_append,List.length_append,acc.len,acct.len,size,xl]
+  · have edge := packet_step b (by omega) 0 R.sum
+    rw [size,Nat.add_zero,acct.update.1,acct.update.2] at edge
+    rw [packet_step a pos,acc.update.1,acc.update.2,edge,
+      raw_sum_append,raw_sum_append,xs,Nat.add_assoc]
+
+private theorem BeforePairs.outputs {p : Point} {old : List Nat} {c k value : Nat}
+    (h : BeforePairs p old c k value)
+    (init : p.s.n=18 ∧ p.s.x=8850 ∧ p.i=0 ∧ p.s.front=[])
+    (beginning : Represents baseSum 0 (fill p.s old) anchor.cfg.Q) :
+    ∃ X Y z, Writes Bell295.Leading125.checkpoint (X++Y) z ∧ X.length+2=c ∧ Y.length=2 ∧
+      X.sum=packetSum (c-4) (noParity (fill p.s old)) baseSum := by
+  obtain ⟨t,a,f,ready⟩ := h
+  rw [init.2.2.1,Nat.zero_add] at ready
+  obtain ⟨hn,ha,hb,_,_,align⟩ := beginning
+  obtain ⟨E,Q,w,ht,le,eq⟩ := f.packet_sum (Q:=anchor.cfg.Q) ⟨hn,ha,hb,align⟩
+  change Writes ⟨p.s.n,anchor.cfg.Q,p.s.x⟩ E _ at w
+  rw [init.1,init.2.1] at w
+  obtain ⟨u,v,r,_,hc,hz,pos,size,total,large⟩ := last_packets ready
+  obtain ⟨X,Y,z,tail,lx,ly,xs⟩ := from_packets (s:=noParity t) (Q:=Q) ht hc hz pos size large
+  have path := w.trans tail
+  rw [← List.append_assoc] at path
+  refine ⟨_,_,_,path,?_,ly,?_⟩
+  · rw [List.length_append,le,lx]
+    omega
+  · rw [show c-4=countMarks a+(r.count+1) by omega,← setup.2,eq,raw_sum_append,xs]
+
+private theorem warm_value {s : Queue} {out : List Nat} {q : Nat}
+    (w : Writes seed125 out s) (count : out.length=20480)
+    (len : s.Q.length=20476) (sum : s.Q.sum=q) (reg : fibB (s.n+1)+s.x=26559) :
+    (seed125.Q++out).sum=q+6059 := by
+  have h := w.ledger
+  rw [show potential seed125=107 by rfl,potential,reg,sum,len,count] at h
+  rw [raw_sum_append,show seed125.Q.sum=91 by rfl]
+  omega
+
+theorem warm_total : (seed125.Q++warmOutputs).sum = baseSum+6059 :=
+  warm_value (s:=Bell295.Leading125.checkpoint) setup.1 anchor_facts.2.2.2.2
+    checkpoint_length setup.2 (by decide +kernel)
+
+def consumedSum (s : Control) (c : Nat) :=
+  baseSum+6059 + packetSum (c-4) (noParity s) baseSum
+
+theorem BeforePairs.value {p : Point} {old E vs : List Nat} {s : Queue} {c k value : Nat}
+    (h : BeforePairs p old c k value)
+    (init : p.s.n=18 ∧ p.s.x=8850 ∧ p.i=0 ∧ p.s.front=[])
+    (beginning : Represents baseSum 0 (fill p.s old) anchor.cfg.Q)
+    (full : Writes seed125 E s)
+    (hist : seed125.Q++E=(seed125.Q++warmOutputs++vs)++s.Q)
+    (size : vs.length+2=c) :
+    (seed125.Q++warmOutputs++vs).sum=consumedSum (fill p.s old) c := by
+  obtain ⟨X,Y,t,short,len,ly,xs⟩ := h.outputs init beginning
+  have valid : Valid s := full.valid (by simp [Valid,seed125] <;> omega)
+  have back : Y.length ≤ s.Q.length := Nat.le_trans (by omega : Y.length ≤ 4) valid.2.2.2.1
+  have eq := writes_agree short (post_anchor full hist) (by omega) back
+  rw [← eq,raw_sum_append,warm_total,xs]
+  rfl
 
 #print axioms Flow.packet_sum
-#print axioms last_packets
+#print axioms BeforePairs.value
 end Check295.Pieces

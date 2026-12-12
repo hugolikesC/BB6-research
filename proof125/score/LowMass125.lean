@@ -12,6 +12,8 @@ large row.
 namespace Bell295.Low125
 open Bell295.Writer Bell295.ExactSum Bell295.Leading125
 set_option autoImplicit false
+set_option maxRecDepth 50000
+set_option exponentiation.threshold 20000
 set_option maxHeartbeats 2000000
 
 structure Past (X : List Nat) (k value : Nat) : Prop where
@@ -41,7 +43,7 @@ theorem final_pairs {n x j k v : Nat} (R : List Nat) (hn : 3 ≤ n)
     (lo : 2 ≤ x) (exactEnd : x+2*j = fibB n+2) (enough : k ≤ j) :
     ∃ F, Writes ⟨n,v::R,x⟩ F ⟨n+1,v::(R++F),1⟩ ∧ F.length=2*j+1 ∧
       residueAt ⟨n+1,v::(R++F),1⟩ k := by
-  obtain ⟨E,w,data⟩ := many j (v::R) (by omega : 2 ≤ n) lo (Nat.le_of_eq exactEnd)
+  obtain ⟨E,w,data⟩ := Bell295.ExactSum.many j (v::R) (by omega : 2 ≤ n) lo (Nat.le_of_eq exactEnd)
   rw [exactEnd] at w
   let Q := (v::R)++E
   let y := upV Q (fibB n+2)
@@ -51,8 +53,7 @@ theorem final_pairs {n x j k v : Nat} (R : List Nat) (hn : 3 ≤ n)
   refine ⟨E++[y],?_,?_,?_⟩
   · rw [eq]
     exact w.trans up
-  · rw [List.length_append,data.len]
-    rfl
+  · rw [List.length_append,data.len] <;> rfl
   · rw [eq]
     have div : 2^(3*k) ∣ 49*Q.sum + (fee (fibB (n-1)) (fibB n) x + 42*j) := by
       let u := 49*(v::R).sum + fee (fibB (n-1)) (fibB n) x
@@ -90,18 +91,17 @@ theorem last_large {n k v c value : Nat} {Q E : List Nat}
     have step : fibB (n+1+1) = fibB (n+1)+fibB n+2 := rfl
     have mass : D.sum = 91+ (E.sum+(x+y)) := by
       unfold D X
-      rw [raw_sum_append,raw_sum_append,List.sum_cons,List.sum_cons,List.sum_nil,Nat.add_zero]
-      rfl
-    have len : D.length=4+X.length := by unfold D; rw [List.length_append]; rfl
+      rw [raw_sum_append,raw_sum_append,List.sum_cons,List.sum_cons,List.sum_nil,Nat.add_zero] <;> rfl
+    have len : D.length=4+X.length := by unfold D; rw [List.length_append] <;> rfl
     simp only [x,y,enter1,enter2,List.sum_cons] at mass ledger ⊢
     omega
   refine ⟨X,_,_,path,cnt,rfl,?_,?_⟩
   · intro z hz
     have bot : z ≤ 2*(v::Q).sum := by
       rcases List.mem_append.mp hz with initial|later
-      · exact Nat.le_trans (le_sum initial) (Nat.le_trans w.sum_monotone (by omega))
+      · exact Nat.le_trans (le_sum initial) (Nat.le_trans w.sum_monotone (by change (v::Q).sum ≤ 2*(v::Q).sum; omega))
       rcases List.mem_append.mp later with prev|last
-      · exact Nat.le_trans (issued w _ prev) (by omega)
+      · exact Nat.le_trans (issued w _ prev) (by change (v::Q).sum ≤ 2*(v::Q).sum; omega)
       simp only [List.mem_cons,List.not_mem_nil,or_false] at last
       simp only [x,y,enter1,enter2,List.sum_cons] at last ⊢
       omega
@@ -142,11 +142,13 @@ end Bell295.Low125
 namespace Check295.Pieces
 open Bell295 Bell295.Leading125 Bell295.Low125 Bell295.Writer
 set_option autoImplicit false
+set_option maxRecDepth 50000
+set_option exponentiation.threshold 20000
 set_option maxHeartbeats 2000000
 
 private theorem from_front {t : Control} {R G : List Nat} {c k value : Nat}
     (len : R.length=11861) (start : labels t)
-    (path : Writes checkpoint G (concrete t (R++G)))
+    (path : Writes Bell295.Leading125.checkpoint G (concrete t (R++G)))
     (ready : LastPairs t G.length c k value) :
     ∃ X Y u, Writes seed125 (X++Y) u ∧ X.length=c+20478 ∧ Y.length=2 ∧
       Past (seed125.Q++X) k value := by
@@ -160,7 +162,10 @@ private theorem from_front {t : Control} {R G : List Nat} {c k value : Nat}
   | cons v vs =>
     simp only [LastPairs,List.length_cons,List.headD_cons] at ready
     obtain ⟨lo,eq,bound,num,single,low,high,sig⟩ := ready
-    have : vs=[] := List.eq_nil_of_length_eq_zero (by omega)
+    have : vs=[] := by
+      cases vs with
+      | nil => rfl
+      | cons _ _ => simp only [List.length_cons] at single; omega
     subst vs
     have nz : fibB (n+3)=3*fibB n+2*fibB (n-1)+8 := by
       have a := nextF hn
@@ -169,8 +174,8 @@ private theorem from_front {t : Control} {R G : List Nat} {c k value : Nat}
       omega
     rw [← nz] at low high
     obtain ⟨F,w,size,res⟩ := final_pairs (v:=v) (R++G) hn lo eq bound
-    have prefix : Writes seed125 warmOutputs checkpoint := setup.1
-    apply last_large hn low high sig ((prefix.trans path).trans w) res
+    have warmPath : Writes seed125 warmOutputs Bell295.Leading125.checkpoint := setup.1
+    apply last_large hn low high sig ((warmPath.trans path).trans w) res
     · rw [List.length_append,List.length_append,anchor_facts.2.2.2.2]
       omega
     · rw [List.length_cons,List.length_append,List.length_append]
@@ -191,10 +196,9 @@ theorem BeforePairs.mass {p : Point} {old E vs : List Nat} {s : Queue} {c k valu
     simp only [fill,init.2.2.2,List.nil_append,len] at w
     omega
   obtain ⟨last,G,path,count⟩ := f.concrete_path ⟨hn,ha,hb⟩ R
-  have beg : concrete (fill p.s old) R = checkpoint := by
+  have beg : concrete (fill p.s old) R = Bell295.Leading125.checkpoint := by
     change Queue.mk p.s.n ((fill p.s old).front++R) p.s.x = _
-    rw [← eq,init.1,init.2.1]
-    rfl
+    rw [← eq,init.1,init.2.1] <;> rfl
   rw [beg] at path
   rw [init.2.2.1,Nat.zero_add,← count] at ready
   obtain ⟨X,Y,u,short,cnt,back,past⟩ := from_front rlen last path ready

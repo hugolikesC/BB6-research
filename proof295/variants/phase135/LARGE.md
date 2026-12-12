@@ -50,4 +50,4 @@ Finally the script brackets the base-two logarithm of \(3F/2\). It takes the quo
 \]
 The fractional part of this proxy is between 0.505 and 0.506. The log rounding changes the quotient by less than \(2^{-1100}\), since \(N<2^{840}\) and \(L>1\). Binet's correction is smaller still. In particular, the same integer part holds for \(\log_2(E+8)\). Hence \(\lambda(\lambda(M))\) equals the 252-digit integer `binary_length_of_binary_length_of_marks` in [the transcript](large_prefix.json). That integer exceeds \(10^{251}+1\). A transition adds at most one 1 from a blank start, proving the claimed duration.
 
-This is a lower bound on the observed prefix of an unresolved table. A Busy Beaver lower bound also requires a proof of eventual halting.
+This argument only bounds the finite prefix. The separate [phase calculation](ANALYSIS.md) proves eventual halting, and the [uniform extension](SUPER.md) gives a substantially larger lower bound.

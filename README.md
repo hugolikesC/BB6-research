@@ -1,6 +1,6 @@
 # Six-state Busy Beaver research
 
-**Two halting results and one nonhalting proof on the 515-machine list, a verified reconstruction of the record holder, and work on the remaining cases.** The exact values of both BB(6) and Σ(6) remain open in this investigation.
+**Three halting results and one nonhalting proof on the 515-machine list, a verified reconstruction of the record holder, and work on the remaining cases.** The exact values of both BB(6) and Σ(6) remain open in this investigation.
 
 [Thirteen summaries](summaries/README.md) · [Mathematical report](REPORT.md) · [Proof package for line 295](certificates/BB6-295-proof.zip) · [Machine ledger](frontier/ledger.csv) · [Research index](INDEX.md)
 
@@ -9,9 +9,9 @@ The main case study uses a queue of integers encoded in repeating tape words. On
 | Machine | Main result | Where to check |
 |---|---|---|
 | [Line 295](proof295/Solved295.lean) | Halts. Lean 4.19 verifies the first halt and [bounds the final population](proof295/score/Result295.lean). | [Verification instructions](review/readme295.md) and [first-halt build log](review/Solved295.log) |
-| [Line 125](proof295/variants/PROOF.md) | Halts by two computer-assisted arithmetic arguments. The full formal replay is in progress. | [Arithmetic cross-check](review/family/crosscheck.py) |
+| [Line 125](proof295/variants/PROOF.md) | Halts. Lean 4.19 verified [the complete blank-tape theorem](proof125/Solved125.lean). | [Lean package](certificates/BB6-125-proof.zip) and [build log](review/Solved125.log) |
 | [Line 400](teams/D/Classification400.md) | Never halts. The proof covers every natural step count on a blank integer tape. | [Lean package](certificates/BB6-400-proof.zip) and [fresh verification](review/clean400.log) |
-| [Line 135](proof295/variants/phase135/SUPER.md) | Finite prefix longer than $2^{2^{2^{1048576}}}$ transitions. Ultimate behavior unknown. | [Integer verifier](proof295/variants/phase135/super_prefix.py) |
+| [Line 135](proof295/variants/phase135/SUPER.md) | Halts after more than $2^{2^{2^{1048576}}}$ transitions. This computer-assisted proof allows for an earlier halt than the selected gate. | [Proof and high-precision calculation](proof295/variants/phase135/ANALYSIS.md) |
 | [mxdys record holder](champion/PROOF.md) | Exact runtime and score, including tower bounds. | [Lean proof](champion/Champion.lean) |
 | [Antihydra](dynamics/README.md) | Exact equivalence to a parity balance condition. The sign in a proposed acceleration needed correction. | [Lean reduction](dynamics/Antihydra.lean) |
 

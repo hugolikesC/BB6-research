@@ -5,9 +5,9 @@
 
 ## 1. Result
 
-**Machines 125 and 295 halt. Machine 400 never halts.** All three are from the November 515-machine snapshot. For 400 a [separate clean verification](review/clean400.log) checked both the recurrence and the final theorem on an integer-indexed tape. Our [joint proof](review/family/README.md) gives the transition tables, the initial tape words, two independently calculated terminal events and the sizes of the final scores. The machines have different blank starts on the same transition graph. An equivalent version of 295 also halts with one fewer 1 on its tape. **Lean 4.19 has accepted the complete blank-tape theorem for 295**, including its long arithmetic computation. See [Solved295.lean](proof295/Solved295.lean) and the [kernel output](review/Solved295.log). The 125 arithmetic currently has a computer-assisted mathematical proof. Lean has checked the first 20,480 outputs of its numerical replay. The remaining batches are in progress.
+**Machines 125, 135 and 295 halt. Machine 400 never halts.** All four are from the November 515-machine snapshot. For 400 a [separate clean verification](review/clean400.log) checked both the recurrence and the final theorem on an integer-indexed tape. Our [joint proof](review/family/README.md) gives the transition tables, the initial tape words, two independently calculated terminal events and the sizes of the final scores. The machines have different blank starts on the same transition graph. An equivalent version of 295 also halts with one fewer 1 on its tape. **Lean 4.19 has accepted the complete blank-tape theorem for 295**, including its long arithmetic computation. See [Solved295.lean](proof295/Solved295.lean) and the [kernel output](review/Solved295.log). Lean has also verified the [complete first-halt proof for 125](proof125/Solved125.lean), as shown in the [kernel log](review/Solved125.log). For 135 the [computer-assisted halting proof](proof295/variants/phase135/ANALYSIS.md) combines a paper argument, Lean-checked local rules and a 408-million-bit calculation. The terminal window has a separate check. A second, independent calculation of the large phase is pending.
 
-**Neither $S(6)$ nor $\Sigma(6)$ has been determined.** We found no evidence that either halting case improves the record. The exact time and score of the known record holder have been independently reconstructed and checked in Lean. We have no useful finite proven upper bound for the entire six-state class. Antihydra is also still open.
+**Neither $S(6)$ nor $\Sigma(6)$ has been determined.** We found no evidence that any of these halting cases improves the record. The exact time and score of the known record holder have been independently reconstructed and checked in Lean. We have no useful finite proven upper bound for the entire six-state class. Antihydra is also still open.
 
 The [public snapshot](https://wiki.bbchallenge.org/wiki/Holdouts_lists) dates from 29 November. The [DeepMind source](https://github.com/google-deepmind/cryptids/blob/9d864aa4dff943bd9f1265c2a1aae7835745a6d8/BusyBeaver/BB6/Accelerations/WordRunReduction/M_1RB0RA_0RC0LB_1LD1RF_1LE1RA_1RD1RB_1LAHHH.lean) already supplies a reduction for 295. A [second file](https://github.com/google-deepmind/cryptids/blob/9d864aa4dff943bd9f1265c2a1aae7835745a6d8/BusyBeaver/BB6/Accelerations/WordRunReduction/M_1RB1LF_1RC1LD_1LB1LE_1LE0LD_0LA0RE_1RDHHH.lean) covers 125. [BusyCoq TM226](https://github.com/ccz181078/busycoq/blob/b1156eacb98f0459a08bc48fb7f4505cd5a46afb/verify/Eqv_v3.v#L4651-L4667) already supplies the equivalence. We found no direct verdict for these identifiers in the examined sources. That search cannot establish publication priority or rule out a result in a discussion or under another identifier.
 
@@ -77,9 +77,14 @@ $$
 $$
 The [derivation and finite expression](review/twin295/magnitude.md) and the [two-start extension](review/family/README.md) give exact binary lengths of the binary lengths. For $\lambda(k)=1+\lfloor\log_2 k\rfloor$ and the exponents $e$ measured in the two linked JSON files, these are $e_{125}+30714$ and $e_{295}+4605$. Both scores are below the champion's. Indeed both $e$ have fewer than 4,000 decimal digits, so the scores are below $2^{2^{10^{4001}}}$.
 
-### A finite prefix for line 135
+### A third halting start on line 135
 
-The [third start](proof295/variants/Link.lean) runs for more than $2^{2^{2^{1048576}}}$ transitions. The [longer prefix proof](proof295/variants/phase135/SUPER.md) excludes all dangerous equality strips on a finite range using integer bounds for two logarithmic distances. Its [certificate](proof295/variants/phase135/super_prefix.json) builds on the earlier $2^{2^{10^{251}}}$ bound. The [proof](proof295/variants/phase135/LARGE.md) checks the 12 early multiplier-seven events and bounds the number of marks already present at a specified queue checkpoint. The [integer replay](proof295/variants/phase135/large_prefix.py) uses no information from the later high-precision test. We have no halting verdict for this start. A duration bound by itself gives no lower bound for the Busy Beaver maximum.
+The [third start](proof295/variants/Link.lean) runs for more than $2^{2^{2^{1048576}}}$ transitions. The [longer prefix proof](proof295/variants/phase135/SUPER.md) excludes all dangerous equality strips on a finite range using integer bounds for two logarithmic distances. Its [certificate](proof295/variants/phase135/super_prefix.json) builds on the earlier $2^{2^{10^{251}}}$ bound. The [proof](proof295/variants/phase135/LARGE.md) checks the 12 early multiplier-seven events and bounds the number of marks already present at a specified queue checkpoint. The [integer replay](proof295/variants/phase135/large_prefix.py) uses no information from the later high-precision test. The halting proof uses an additional argument. At the gate generated at level 588,414,686, either the run has halted earlier or every possible incoming value considered below leads to a halt. This proves eventual halting without specifying the earliest gate.
+
+1. The special [word rules](proof295/variants/Exceptional135.lean) handle near equalities by allowing two original entries to be processed together. They restore the parity calculation at a group boundary, or give a genuine earlier halt. The [proof](proof295/variants/phase135/ANALYSIS.md) treats the merged crossings and bounds the displacement even in these cases.
+2. A long sequence of even-parity pairs reduces the uncertainty in the reader level. The final two runs contain more than $0.123F$ pairs for $F=F_{588414690}$. The growth estimate for earlier adverse runs is smaller than the guaranteed contraction because $1.68\cdot0.091/4<0.32\cdot0.123$. This confines the incoming displacement to the interval $[0,64]$.
+3. The exact exponent has 408,502,139 bits. Two scaled arithmetic-geometric means, each taking 54 iterations, bound the logarithm at 408,502,400-bit working precision. The [full transcript](proof295/variants/phase135/evaluation.log) reports the phase in units of $2^{-128}$ as 0x2dc1ebf412c4d52eecb891b4b248a6444. The [window replay](proof295/variants/phase135/phase_report.py) checks 64 admissible representatives through 643 items. All converge to delay one with signed gate margin below $-0.715201$.
+4. A [second implementation](review/orbit135/README.md) allowed 95 incoming possibilities. Its [result](review/orbit135/actual.log) gives the same delay and a strictly negative margin. These two replays use the same high-precision phase input. The proof is separate from the complete Lean checks for 125, 295 and 400.
 
 ### Antihydra and other proofs
 
@@ -93,17 +98,18 @@ For lines 446 and 468, the [reduction and obstruction](deciders/ternary/obstruct
 
 | Table | Result here | Evidence |
 |---|---|---|
-| 1RB1LF_1RC1LD_1LB1LE_1LE0LD_0LA0RE_1RD1LZ | Halts, snapshot line 125 | [Two numerical certificates](review/family/README.md) |
+| 1RB1LF_1RC1LD_1LB1LE_1LE0LD_0LA0RE_1RD1LZ | Halts, snapshot line 125 | [Lean proof](proof125/Solved125.lean) and [source archive](certificates/BB6-125-proof.zip) |
+| 1RB1LC_1LA1LD_1LD0LC_0LE0RD_1RA1LF_1RC1LZ | Halts, snapshot line 135 | [Computer-assisted proof](proof295/variants/phase135/ANALYSIS.md) |
 | 1RB0RA_0RC0LB_1LD1RF_1LE1RA_1RD1RB_1LA1RZ | Halts, snapshot line 295 | [Lean first halt](proof295/Solved295.lean) |
 | 1RB0RA_0RC0LB_1LD0RF_1LE1RA_1RD1RB_0RA1RZ | Halts, equivalent table | [Lean comparison](review/twin295/Final.lean) |
 | 1RB0LC_1RC0RA_1LD1LA_1RE1LD_1RZ1RF_0RD1RA | Never halts, snapshot line 400 | [Integer-tape proof](teams/D/Audit400.lean) |
 | 1RB1RA_1RC1RZ_1LD0RF_1RA0LE_0LD1RC_1RA0RE | Known halter, exact $T,N$ reconstructed | [Exact theorem](champion/Champion.lean) |
 
-The first three tables represent two distinct snapshot rows. The second and third tables represent the same row. Changing the write or direction of the last stop does not change halting or time.
+The four numbered contributions concern four distinct snapshot rows. The equivalent table for 295 is counted only once. Changing the write or direction of the last stop does not change halting or time.
 
 ## 6. Computational artifacts
 
-The [reference simulator and ledger](frontier/README.md) record 10 million direct transitions on each of 515 rows. All were still running. Cross-referencing exact IDs gives 30 public outcome claims in the pinned inputs and leaves 485 without an indexed direct claim, including 125, 295 and 400 before this work. The ledger preserves those external statuses and adds a separate local verdict. Of the 485 rows, 482 have neither kind of verdict in this ledger. External claims are not accepted by name alone.
+The [reference simulator and ledger](frontier/README.md) record 10 million direct transitions on each of 515 rows. All were still running. Cross-referencing exact IDs gives 30 public outcome claims in the pinned inputs and leaves 485 without an indexed direct claim, including 125, 135, 295 and 400 before this work. The ledger preserves those external statuses and adds a separate local verdict. Of the 485 rows, 481 have neither kind of verdict in this ledger. External claims are not accepted by name alone.
 
 For grouping only, [a second index](frontier/graphs.csv) forgets the start state. The [algorithm](frontier/graphs.py) assigns canonical states by traversing successors in bit order, tries each possible start and both orientations, and retains entire six-state traversals. Every input has at least one. The lexicographically first encoding is invariant under relabelling and reflection. Conversely equality of encodings gives a bijection, checked on all 12 actions for every row. We get 334 graphs with multiplicities 223 singles, 57 pairs, 40 triples, 12 quadruples and 2 quintuples. The resulting start state is retained as an explicit column. Each distinct start requires its own verdict.
 
@@ -138,6 +144,8 @@ python3 review/family/crosscheck.py
 python3 review/champion_audit.py
 python3 review/line400/package.py
 python3 review/test_archive.py 295
+python3 review/test_archive.py 125
+(cd proof295/variants/phase135 && python3 -B phase_report.py evaluation.log)
 ~~~
 
 ## 7. Formal verification
@@ -148,7 +156,7 @@ For line 295 the full [first-halt proof](proof295/Solved295.lean) takes no mathe
 
 For 400, the [rebuild](review/clean400.log) matched the table against the frozen list, extracted and compiled its three Lean sources in a clean directory, and checked the reported dependencies of both nonhalting theorems.
 
-For 125 and 135 the [separate startup proof](proof295/variants/Link.lean) transfers the two reflected histories to their literal blank starts. The numerical premises are different. The line 135 premise has no proof so far.
+For 125 and 135 the [separate startup proof](proof295/variants/Link.lean) transfers the two reflected histories to their literal blank starts. For 125 all 43 packed modules and the 28 old-input batches passed, as did the final join. For 135 the ordinary six-row reader is insufficient on its own. The proof above includes exceptional branches and uses a separate mathematical argument.
 
 ## 8. Adversarial review
 
@@ -165,6 +173,6 @@ A proof of maximality must show that every relevant completed table halts no lat
 
 ## 10. Continuation checkpoint
 
-Start with the [project overview](README.md), [snapshot evidence](sources/evidence.json), [two arithmetic replays](review/orbit295/README.md) and [queue interface](proof295/reader/Queue295.lean). The next formal step is the independent clean build on 295 and the 1,030-piece verification on 125. For the two halters the next mathematical task is to audit the [proposed raw cost formula](teams/G/COST.md) and extend it to 125. A third initial state, line 135, has the same graph. Its next critical events are far beyond the precision used here. Additional active work is listed in the project overview.
+Start with the [project overview](README.md), [snapshot evidence](sources/evidence.json), [two arithmetic replays](review/orbit295/README.md) and [queue interface](proof295/reader/Queue295.lean). Current formal checks include fresh builds from the portable 295 and 125 archives. The next mathematical tasks are to audit the [proposed raw cost formula](teams/G/COST.md), extend it to 125 and verify the independent high-precision phase on 135. A bound for 135 must allow for a possible earlier halt. Additional active work is listed in the project overview.
 
 This checkpoint is a research result with explicit dependencies. It makes no claim of resolving the sixth Busy Beaver maximum.

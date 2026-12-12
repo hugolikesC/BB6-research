@@ -82,6 +82,10 @@ for i,m in enumerate(H,1):
         verdict='halts, computer-assisted proof'
         evidence=f'review/family/{i}.json review/family/README.md '+ ('proof295/variants/PROOF.md' if i==125 else 'teams/G/RESULT.md')
         note='Compare raw time to champion and validate formal proof chain'
+    if i==125:
+        verdict='halts, kernel-checked first halt'
+        evidence+=' proof125/Solved125.lean review/Solved125.log'
+        note='Verify the time and score comparisons to the champion'
     if i==295:
         verdict='halts, kernel-checked first halt'
         evidence+=' proof295/Solved295.lean review/Solved295.log'
@@ -95,8 +99,10 @@ for i,m in enumerate(H,1):
         note='Prove perpetual avoidance of D scanning 0010 or find first encounter'
         evidence='bell136/README.md bell136/Round136.lean'
     if i==135:
-        evidence='proof295/variants/phase135/SUPER.md'
-    if i==135:note='Determine whether a multiplier-7 output reaches the gate or prove avoidance'
+        assert not flags
+        verdict='halts, computer-assisted proof'
+        evidence='proof295/variants/phase135/ANALYSIS.md proof295/variants/phase135/phase_result.json proof295/variants/phase135/SUPER.md review/orbit135/actual.log'
+        note='Bound raw time and score. Resolve possible earlier first halt. Recheck the phase independently.'
     raw=obs[i-1]
     assert raw[1]=='10000000' and raw[2]!='Z'
     out.append([i,m,m.count('---'),v['label'],v['description'],' '.join(v['prior_numbers']),family,state,note,

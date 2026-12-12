@@ -31,14 +31,15 @@ For each \(t\), let \(l(t)\) be the shortest length of \(z\)
 accepted with \(x_t\), taking \(+\infty\) if none exists. The
 credit in this minimum need not be the actual credit at time \(t\).
 
-**Theorem R.** Uniformly in \(S\ge0\), for all sufficiently large
+**Theorem R.** Put \(m=\lceil\log_2 B\rceil\). Uniformly in
+\(S\ge0\), for all sufficiently large
 \(N\) depending only on the relation and base,
 \[
   \sum_{S\le t<S+N}\min\{N,1+l(t)\}\gg
    \begin{cases}
      N^2 & \text{for odd }B,\\
      N^{\log_2 3} & \text{for }B=2^a3^d,\ a\ge1,\ d\ge0,\\
-     N\log N\log\log N & \text{for every }B .
+     N^{1+1/(8192m)} & \text{for every }B .
    \end{cases} \tag{51}
 \]
 The implicit constants are positive and independent of \(S,N\).
@@ -50,7 +51,9 @@ auxiliary words first if the counter directions differ.
 
 In particular **no safe asynchronous graph can certify the whole
 orbit using \(O(\log(t+2))\) auxiliary symbols at time \(t\)**.
-This rules out a safe invariant containing the blank seed and
+More generally, \(O(t^\gamma)\) symbols cannot suffice for all
+times if \(\gamma<1/(8192m)\), or if \(\gamma<\log_2(3/2)\)
+for binary counters. This rules out a safe invariant containing the blank seed and
 preserved by successful steps on ordinary positional credit and
 counter tapes, since the actual credit is at most \(2t\). The
 same exclusion holds at checkpoints with bounded time gaps.
@@ -136,15 +139,21 @@ ordinary unpadded digits
 \]
 No synchronization between the tapes was used.
 
-## 2. Many hits in a linear number of leading positions, in every base
+## 2. Two ways to count leading occurrences
 
-Here is a consequence of [Lemma D](digits.md) and
-[the finite test (31)](counter.md), independent of the graph.
 Fix any base \(B\ge2\) and nonempty word \(w\) of length \(\ell\).
 For an interval \(I=[S,S+N)\) of times, let \(C_w(I)\) count its
 occurrences wholly in the first \(N\) **most significant** digits
 of the unpadded states, or in the entire state if shorter.
-Overlaps count, but words may not cross between rows. Put
+Overlaps count, but words may not cross between rows.
+[Theorem B1](bands.md) proves \(C_w(I)\gg_{B,w} N^{1+1/(8192m)}\)
+in all even bases by a sweep of intervals of near-integer cells.
+This is enough for (51), without using the Subspace Theorem.
+
+For comparison, here is an independent lower bound in every base
+using [Lemma D](digits.md) and [the finite test (31)](counter.md).
+It also supplies a count for each individual band after the
+scaled counter first reaches its top index. Put
 \(\theta=\log_B(3/2)\) and let \(D,M,K\) be the constants of (31)
 and its rounding argument. Then
 \[
@@ -209,7 +218,9 @@ restriction to the leading \(N\) positions in (53), note that
 there \(p=P_0-t+k\), \(k>W+K+bt-W\), so \(p\ge P_0\), where
 \(P_0=\lfloor\log_B g_S\rfloor\). Every resulting occurrence thus
 lies within the leading \(\theta N+O_{B,w}(1)\) digits, exactly as
-above. Use (53) itself for general \(B\).
+above. Use [Theorem B1](bands.md) for the remaining even bases.
+In all bases the independent argument in (53) would already
+exclude bounded-gap use with logarithmic auxiliary length.
 
 In either case the number of hits counted in one row is at most
 \(N\) and, by (52), at most \(h_0 l(t)\) when finite. This proves
@@ -223,7 +234,7 @@ Let \(C>0\) and \(G\ge0\) be fixed, \(G\) integral. Call a time
 cheap if \(l(t)\le C\log(t+2)\). Count times \(t\in[S,S+N)\)
 for which **none** of \(t,t+1,\ldots,t+G\) is cheap. Write
 \(f_B(N)=N\) for odd \(B\), \(N^{\log_2 3-1}\) for even
-\(B=2^a3^d\), and \(\log N\log\log N\) otherwise.
+\(B=2^a3^d\), and \(N^{1/(8192m)}\) otherwise.
 
 **Corollary.** The number of these times is at least
 \[
@@ -236,7 +247,7 @@ has no prime factor other than 2 and 3, every interval starting
 at a sufficiently large \(S\) of length at least
 \(C'(\log S)^{1/\log_2(3/2)}\) contains such a time, for a suitable
 fixed \(C'\). In any base, length
-\(\lceil S^{C''/\log\log S}\rceil\) suffices for a suitable
+\(\lceil C''(\log S)^{8192m}\rceil\) suffices for a suitable
 fixed \(C''\). In an odd base all sufficiently late times already
 fail to be cheap.
 
@@ -284,3 +295,18 @@ own safety guarantee. Formula (54) excludes even the weaker
 bounded-gap use of these short certificates. It leaves open the
 sign of the actual credit and the possibility of other kinds of
 certificate.
+
+## Finite tests
+
+[The script](check_asynchronous.py) checks the charging implication
+on all two-state binary graphs of silent edges, including empty
+moves. Paid edges may write any digit and jump to any state in
+this test. It also constructs losing extensions with different
+credits for the possible completions, tests the carry relation
+in six bases and checks translated clocks and their local hits in
+three sample intervals. The finite endpoint \(x_E(2/3)^E\) serves
+as an exact rational substitute for \(\beta\) through time \(E\),
+as in [the packing tests](packing.md). Run
+`python3 -B check_asynchronous.py` for [the counts](asynchronous-output.json).
+The implementation tests the finite ingredients, with the universal
+claims depending on the proofs.

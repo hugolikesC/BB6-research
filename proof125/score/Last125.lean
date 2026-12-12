@@ -10,6 +10,8 @@ bounds are not needed here.
 namespace Check295.Pieces
 open Bell295 Bell295.Writer Bell295.ExactSum
 set_option autoImplicit false
+set_option maxRecDepth 50000
+set_option exponentiation.threshold 20000
 set_option maxHeartbeats 1500000
 
 def labels (s : Control) : Prop :=
@@ -26,7 +28,7 @@ private theorem one_row {s t : Control} {a : List Batch} (h : s.next=some (t,a))
   obtain ⟨hn,rfl,rfl⟩ := hs
   simp only [Control.next] at h
   split at h
-  case isFalse => contradiction
+  case isFalse => cases h
   split at h
   next up =>
     cases h
@@ -46,7 +48,7 @@ private theorem one_row {s t : Control} {a : List Batch} (h : s.next=some (t,a))
     simp only [countMarks,sizeOfBatch,ordinary]
     omega
   cases f with
-  | nil => contradiction
+  | nil => cases h
   | cons v vs =>
     simp only [← nextZ hn] at h
     split at h
@@ -57,7 +59,7 @@ private theorem one_row {s t : Control} {a : List Batch} (h : s.next=some (t,a))
       rw [List.append_assoc] at w
       exact ⟨⟨hn,rfl,rfl⟩,_,w,rfl⟩
     split at h
-    case isFalse => contradiction
+    case isFalse => cases h
     subst x
     split at h
     next small =>
@@ -77,7 +79,7 @@ private theorem one_row {s t : Control} {a : List Batch} (h : s.next=some (t,a))
       have w := writeOne (.large n v (vs++R) hn large.1 large.2)
       rw [List.append_assoc] at w
       exact ⟨⟨hn,rfl,rfl⟩,_,w,rfl⟩
-    contradiction
+    cases h
 
 theorem Flow.concrete_path {s t : Control} {a : List Batch} (h : Flow s t a)
     (hs : labels s) (R : List Nat) :

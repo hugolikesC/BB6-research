@@ -30,7 +30,7 @@ To make that conclusion exact, the producer has to show that every entry it need
 
 There was a useful trap in the independent checks. One calculation counted the first appended value as part of the initial queue. The other counted it as an output. Their event indices consequently differed by one before conversion. Their powers of two also had different reference points. Reconciliation aligned those conventions and compared the complete integers. Both the terminal index and the reader level have 3,891 digits, yet they represent different quantities. Neither is the clock of the original Turing machine.
 
-The arithmetic proof and the raw tape reduction are documented in proof295/variants/PROOF.md and review/family/README.md. The two numerical paths can be rerun with proof295/variants/verify125.py and review/family/replay.py 125. Run review/family/crosscheck.py to compare the saved receipts. The Lean proof is organized around proof125/Solved125.lean. Its separate checks cover the startup, the first 20,480 outputs from the four-entry seed and the old values consumed later.
+The arithmetic proof and the raw tape reduction are documented in proof295/variants/PROOF.md and review/family/README.md. The two numerical paths can be rerun with proof295/variants/verify125.py and review/family/replay.py 125. Run review/family/crosscheck.py to compare the saved receipts. Lean 4.19 checked proof125/Solved125.lean from the blank tape. All 43 primary batches passed, connecting 1,030 sections to the startup and to the final transition into the halt state.
 
 This resolves a second listed table and shows why sharing a reduction across starts can be productive. It does not establish which machine runs longest among all six-state machines. That requires an exhaustive comparison and a proof that every eligible table has been accounted for.
 
@@ -76,33 +76,31 @@ Lean 4.19.0 checks the complete argument with Std. From the repository root run 
 
 This resolves one machine. It leaves the exact value of BB(6) open.
 
-04. A verified run beyond an enormous finite threshold
+04. A halting proof for line 135
 
-Line 135 of the 515-machine snapshot starts on a blank tape and executes strictly more than
+The six-state machine
 
-2^(2^(2^1048576))
+1RB1LC_1LA1LD_1LD0LC_0LE0RD_1RA1LF_1RC---
 
-ordinary Turing machine transitions before it can possibly halt. This is an unconditional finite result about the machine
+halts from a blank tape after strictly more than 2^(2^(2^1048576)) ordinary transitions. This is line 135 of the 515-machine snapshot. Its six groups give the actions in states A through F on zero and one. The final three dashes mark the halting instruction. Even the binary length of the binary length of its runtime exceeds 2^1048576, an integer with more than 315,000 decimal digits.
 
-1RB1LC_1LA1LD_1LD0LC_0LE0RD_1RA1LF_1RC---.
+The proof separates two questions. How long must the machine keep running? Why must it eventually stop? We can answer both even though we do not know the precise stopping time. The result classifies one machine. It leaves the maximum over all six-state machines open.
 
-The six groups give the actions for states A through F on zero and one. The final three dashes denote the halting action. There is no assumption here that the machine ever reaches it. A long computation by itself supplies no Busy Beaver lower bound. That would also require a proof that the machine eventually stops.
+Reflect the tape, rename the states and start the shared machine of line 295 in D. This reproduces line 135 one transition at a time. After 60,454 steps the tape encodes a queue with entries 3, 6, 12 and 28, oldest first. Its level is 1 and its working register is 5. Lean verifies the symmetry and this exact starting point.
 
-To appreciate the scale, imagine recording only the number of binary digits needed to write the duration. Then record only the number of binary digits needed to write that first count. Even the second count exceeds 2^1048576, an integer with more than 315,000 decimal digits.
+The machine writes entries at the back faster than it consumes them at the front. A reader can follow the oldest entries while postponing calculations about later writes. Its control numbers are a level and a delay counting pending tests. The thresholds come from the Fibonacci sequence, in which each term after 0 and 1 is the sum of the preceding two.
 
-The first simplification is a symmetry. Reflect the tape, rename the states and start the shared machine of line 295 in D. This reproduces line 135 one transition at a time. After 60,454 steps the tape can be read as a queue of four positive integers, oldest first, with values 3, 6, 12 and 28. Its level is 1 and its working register is 5. Lean verifies both the reflection and this exact starting point.
+In the ordinary rules each emitted entry is 1, 3 or 7 times the current queue sum plus a correction. Factoring powers of two out of the growing sum keeps the accumulated relative error small. Entries of multiplier 7 can reach the main halting test. The first twelve of these pass safely. The next one is written at level 588,414,656. This is a production level, distinct from the later level at which that entry reaches the front.
 
-The queue is useful because the machine produces data much faster than it consumes it. Each update writes new entries at the back. A reader can follow the oldest entries and ignore subsequent writes while a known prefix remains available. Its two control numbers are a level and a delay counting pending tests. The tested thresholds are given by Fibonacci numbers. Starting with F(0) = 0 and F(1) = 1, each new Fibonacci number is the sum of the preceding two. The basic threshold at level r is F(r+3)−2.
+For the duration bound, the verifier excludes exact equalities near Fibonacci thresholds through the first 2^1048586 original entries. A single rational approximation supplies a candidate certificate for two families of logarithmic comparisons. Direct integer checks with 2,097,440 bits of precision give a margin over 106,000 times the required error. Counting register changes then proves that the tape already contains more ones than the stated time bound. Each raw transition adds at most one.
 
-A newly written entry is close to 1, 3 or 7 times the current sum of the queue. The next sum is correspondingly close to 2, 4 or 8 times the previous sum. Factoring out powers of two therefore leaves a small, explicitly bounded error. Entries of multiplier 7 need special attention because they can reach a halting comparison. The initial calculation checks all twelve such entries written through level 1,200. The next one is written at level 588,414,656. Counting how many entries must already have been produced by then gives a very long interval with only multipliers 1 and 3.
+The eventual halt requires a different argument. The ordinary queue table omits several exact boundary cases. Seven additional Lean proofs describe how these cases return or halt. A successful return can merge two old entries or shift one unit between them. Grouping at most two entries preserves the parity information needed by the reader. Long runs of even pairs reduce the possible incoming states enough to test them all.
 
-There is a catch. The ordinary queue rules omit a handful of exact equalities close to Fibonacci thresholds. Even a very accurate decimal approximation could miss one equality in a sufficiently long run. The proof handles all possible positions together. It computes a new reference sum at entry count 750,001. This integer has 1,124,985 binary digits. The question then reduces to how close two families of logarithms can come to integers.
+The decisive calculation concerns a multiplier-seven entry written at level 588,414,686. An exact sum identity reduces its position to a logarithm multiplied by a 408,502,139-bit integer, taken modulo six. Two arithmetic-geometric means of 54 steps apiece and integer square roots enclose the needed logarithm at 408,502,400 bits of precision. The resulting phase is between 2.859844 and 2.859845.
 
-A continued fraction suggests one integer multiplier for both families. The verifier checks the resulting inequalities directly, with integer square roots and arithmetic-geometric means bounding the logarithms at 2,097,440 bits of precision. The smaller of the two distances exceeds the required error allowance by a factor of more than 106,432. That excludes every omitted equality through the first 2^1048586 original entries. The ordinary halting threshold is also unreachable there.
+All 64 possible incoming levels converge through a window of 643 entries. The final delay is one. The signed comparison is below −0.715, safely on the halting side. Thus either the machine has stopped earlier or this test forces it to stop. A separate implementation confirms the window from the reported phase.
 
-Finally, an exact count of register changes bounds the growth of the live queue. At the last certified checkpoint the tape holds more ones than the displayed duration threshold. Each raw transition can add at most one marked cell, so reaching this checkpoint from blank proves the stated time bound.
-
-See proof295/variants/phase135/SUPER.md for the entire argument. In that directory run python3 -B super_prefix.py with assertions enabled. With gmpy2 installed, set BB6_USE_GMP=1 to speed up the same integer operations. The final inference combines a paper proof and executable arithmetic with Lean verification of the underlying machine rules.
+See proof295/variants/phase135/ANALYSIS.md for the halting proof and SUPER.md in the same directory for the duration bound. Run python3 -B phase_report.py to replay the final window, and python3 -B super_prefix.py for the lower bound. Recomputing the full phase requires formula.py, phase.c and the GMP integer library. The result combines a mathematical proof, checked integer calculations and Lean proofs of the local machine rules. The complete argument has yet to be formalized in Lean.
 
 05. A simulator that can skip a whole trip across an unequal list of words
 
@@ -194,9 +192,9 @@ For line 295 the first 3,072 generated entries already determine the first 3,048
 
 The decimal conversion uses exact comparisons of integer powers. A small error in an ordinary floating-point logarithm would lose thousands of digits of the answer. Lean checks an upper and a lower bound for a large power of ten against powers of two, then proves that both bounds force the same digit count. The separate script proof295/score/verify_scales.py checks both sets of numerals using repeated integer squaring.
 
-For line 295 the proof in proof295/score/Result295.lean connects the exact counts to the first halt on the actual tape. The leading bits are certified in teams/G/gscore/Digits.lean. For line 125 the corresponding calculation in proof125/score/Details125.lean takes the exact stopping point as input. Its independent replay is the remaining step in the Lean assembly.
+For line 295 the proof in proof295/score/Result295.lean connects the exact counts to the first halt on the actual tape. The leading bits are certified in teams/G/gscore/Digits.lean. For line 125 the corresponding proof in proof125/score/Result125.lean combines the independently verified stopping point with the same calculation. Both results passed the Lean kernel.
 
-A separate calculation for line 125 works from the other end of the number. It recovers the last 3,072 score bits by keeping remainders after division by 2^3072. The script proof125/score/low125.py checks the result in two ways. One uses 55,462 groups of tape operations.
+Lean also checks the final 3,072 bits of the line 125 score in proof125/score/Both125.lean. The calculation keeps only remainders after division by 2^3072. The script proof125/score/low125.py independently checks it in two ways. One uses 55,462 groups of tape operations.
 
 These scores give lower bounds on running time too. One step adds at most one marked cell. The scores exceed 2^(2^(10^250)) and 2^(2^(10^3890)), respectively. This says nothing about whether another machine can run longer or leave more ones. The maxima over all six-state machines remain separate questions.
 
