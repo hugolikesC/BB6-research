@@ -11,7 +11,7 @@ The evidence ranges from formal blank-tape verdicts to finite searches and worki
 | 01 | [The first halt for line 295](01-line-295.txt) | Halting proof |
 | 02 | [A second start on line 125](02-line-125.txt) | Halting proof |
 | 03 | [Line 400 runs forever](03-line-400.txt) | Nonhalting proof |
-| 04 | [A huge finite bound for line 135](04-line-135.txt) | Finite prefix |
+| 04 | [A halting proof for line 135](04-line-135.txt) | Computer-assisted proof |
 | 05 | [Canceling whole tape sweeps](05-sweep-accelerator.txt) | Acceleration |
 | 06 | [The record holder’s exact clock](06-champion.txt) | Record analysis |
 | 07 | [Antihydra and the parity balance](07-antihydra.txt) | Arithmetic |

@@ -7,11 +7,11 @@ if not __debug__:raise SystemExit('Assertions required')
 paths=sorted(root.glob('[0-9][0-9]-*.txt'))
 titles=[
 'The first halt for line 295','A second start on line 125','Line 400 runs forever',
-'A huge finite bound for line 135','Canceling whole tape sweeps','The record holder’s exact clock',
+'A halting proof for line 135','Canceling whole tape sweeps','The record holder’s exact clock',
 'Antihydra and the parity balance','Counting the final ones','Searching near the record holder',
 'Two-counter machines','Trillion-return searches','Accounting for the machine space',
 'The hidden binary countdown']
-tags=['Halting proof','Halting proof','Nonhalting proof','Finite prefix','Acceleration','Record analysis','Arithmetic','Score analysis','Enumeration','Obstruction','Finite searches','Coverage','Acceleration']
+tags=['Halting proof','Halting proof','Nonhalting proof','Computer-assisted proof','Acceleration','Record analysis','Arithmetic','Score analysis','Enumeration','Obstruction','Finite searches','Coverage','Acceleration']
 assert len(paths)==len(titles)==len(tags)
 rows=[];digest=[]
 for i,(p,title,tag) in enumerate(zip(paths,titles,tags),1):
