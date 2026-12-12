@@ -1,6 +1,6 @@
 # How often can a trajectory return to an affine line?
 
-Use the positive-pair map of [the 446 and 468 obstruction](../../deciders/ternary/obstruction.md). Letter A sends $(x,y)$ to $(x-y,3y)$ if $x>y$. Letter B sends it to $(3x+1,y-x)$ if $y>x+1$. The two remaining diagonals stop. Time counts arithmetic steps.
+Use the map on positive integer pairs of [the 446 and 468 obstruction](../../deciders/ternary/obstruction.md). Letter A sends $(x,y)$ to $(x-y,3y)$ if $x>y$. Letter B sends it to $(3x+1,y-x)$ if $y>x+1$. The two remaining diagonals stop. Time counts arithmetic steps.
 
 **Theorem.** For a fixed finite union $S$ of real affine lines, the number of visits to $S$ in any $N\ge1$ consecutive points of a positive trajectory is
 
@@ -12,7 +12,7 @@ The bound is uniform in the start and in the location of the block, including on
 
 The theorem applies to every **safe semilinear set**, including the more general translates of additive submonoids in [the earlier square-root bound](rays.md). The strict halting rays there imply that such a set lies on finitely many lines. It applies also to the two safe checkpoint families there, since the sampling step is at most two in arithmetic time. No bound in elapsed tape transitions is asserted.
 
-The difficult case is a return to a fixed value of the smaller counter. The key is a comparison of six such visits. If they make too few switches, the leading terms force a particular pattern of intervening short words. At the lower powers of 3 that pattern has a nonzero drift. The use of primitive inverse images and separate leading and lower terms was suggested by [Team B's argument for sparse automata](../B/automatic-sparse.md#4-transfer-to-the-next-tie). The proof here works on individual orbit segments and needs no automaton or closure.
+The difficult case is a return to a fixed value of the smaller counter. The key is a comparison of six such visits. If they make too few switches, the leading terms force a particular pattern of intervening short words. The four possible transitions of that pattern give incompatible congruences at lower powers of 3. The use of primitive inverse images and separate leading and lower terms was suggested by [Team B's argument for sparse automata](../B/automatic-sparse.md#4-transfer-to-the-next-tie). The proof here works on individual orbit segments and needs no automaton or closure.
 
 ## 1. Directions away from a tie
 
@@ -54,10 +54,11 @@ $$
  3^r F\ge M/3\qquad\text{on every selected run}.
  \tag{4}
 $$
+This lower bound also applies to any single maximal run with $M$ taken at its own start.
 
 **Six-visit lemma.** Put
 $$
- B_0=10+R+\lceil\log_3(s+1)\rceil+\lceil\log_3(3F)\rceil .
+ B_0=10+R+\lceil\log_3(s+1)\rceil+\lceil\log_3(3F)\rceil+10(F+1)7^R .
 $$
 Then $11^R B_0>s/10$. In particular $R\gg_F\ln s$ for large $s$.
 
@@ -123,23 +124,38 @@ The odd part of $G_{i'}$ divides $t_{i'}$ and is coprime to it. Thus $G_{i'}$ is
 
 Label the six selected runs in order from 1 to 6. Equation (7) is available from 1 to 2, 2 to 3, 3 to 4, and 4 to 5, since run 6 supplies the required later long run. The values of $t$ at selected runs 2, 3 and 4 must all be 4. From 2 to 3 and from 3 to 4 the product in (7) must be exactly $2^l$. Each factor contributes at most one power of 2, so each is 2. This includes the outgoing word of selected run 2 by $t=4$ there and the preceding equation. Consequently all short words between long runs from selected run 2 through selected run 4 have length 2.
 
-In actual letters, after a long A run the short word must therefore be BA, followed by a long B run. After a long B it must be AB, followed by a long A. There is at least one complete pair of long runs between successive selected starts of the same type in this part of the segment.
+There are **four** cases. A long A can lead back to a long A through BB, or to a long B through BA. A long B can lead back to a long B through AA, or to a long A through AB. The length constraint alone does not imply alternation. For example $(38,2)$ follows $\mathrm A^3\mathrm B^2\mathrm A^3$ to $(47,135)$, with B next. The start $(1,27)$ follows $\mathrm B^3\mathrm A^2\mathrm B^3$ to $(121,24)$ with A next.
 
-## 5. Lower terms contradict the pattern
+## 5. Lower terms contradict all four possibilities
 
-Work modulo $3^d$. Division by 2 and 4 is well defined. At a long A start write $U=X+Y/2$. A long A run sends the pair to $(U,0)$ by (3). The two single letters BA then give $(4U-1,3-3U)$. At a long B start write $V=Y+X/2$. A long B run of length $b$ sends the pair to $(0,V+b)$. The two single letters AB then give $(-3(V+b),4(V+b)+1)$. All these statements are congruences.
+Work modulo $3^d$. Define an integer $Z$ at each long start by
+$$
+ Z=4X+2Y\quad\text{at A},\qquad Z=4-4Y-2X\quad\text{at B}.
+$$
+A long A run sends the pair to $(U,0)$ with $U=X+Y/2$ by (3). A long B run of length $b$ sends it to $(0,V)$ with $V=Y+X/2+b$. Division by 2 here is modulo $3^d$. Applying the next two short letters gives the following table. The last column assumes the **next** start is selected.
 
-Thus from one long A start to the next, the intermediate B length $b$ gives
-$$
- V=5/2-U,\qquad U'=1/2-(V+b)=U-b-2 .
-$$
-From one long B start to the next the corresponding update is $V'=V+b+2$. Moreover at any selected A start reached by this pattern, the fixed $Y=F$ implies $U=(3-F)/4$. At a selected B start reached by it, the fixed $X=F$ implies $V=(9-F)/4$.
+| Long types | Short word | Pair at next start | Next $Z$ | Next $Z$ if selected |
+|---|---|---|---|---|
+| A to A | BB | $(9U,2-4U)$ | $7Z+4$ | $18-7F$ |
+| A to B | BA | $(4U-1,3-3U)$ | $Z-6$ | $F-5$ |
+| B to A | AB | $(-3V,4V+1)$ | $Z-4b-2$ | $3-F$ |
+| B to B | AA | $(-4V,9V)$ | $7Z-28b-24$ | $4+7F$ |
 
-Both selected starts 3 and 4 have been reached by this pattern. Their fixed values therefore force
+Every entry for the pair and $Z$ is a congruence. For example with A to A and $Y'=F$, one has $4U\equiv 2-F$ and $Z'\equiv28U+4\equiv18-7F$. In particular the two possible residues for an arrival of each fixed type have integer representatives of **opposite parity** in the table.
+
+Both selected starts 3 and 4 have been reached by this pattern. Beginning at start 3, take the indicated integer in the last column and iterate the fourth column over the **integers** up to start 4. Put $C=20+7F$. The initial and target representatives have absolute value at most $C$. Every intermediate value has absolute value at most
 $$
- \sum (b+2)\equiv0\pmod{3^d}
+ 7^R\big(C+28(s+2R)+24\big),
 $$
-over the complete pairs between them. The sum is positive and at most $R(s+2R+2)<3^d$ by the bounds in §2. This contradiction proves the six-visit lemma. Finally, $R\le(\ln s)/(2\ln 11)$ would give $11^R B_0=O_F(\sqrt s\ln s)\le s/10$ for large $s$, proving its logarithmic consequence. $\square$
+by the geometric sum and $b\le s+2R$. Adding $C$ still gives less than $3^d$. Indeed $7^R\le3^{2R}$, $C\le3^{B_0}$, $s+2R+1\le3^{B_0}$ and $2R+B_0+5<d$. Hence congruence to the target at start 4 means integer equality. Each affine map preserves the parity of this integer lift. As the two selected types are identical, the target representative must be the **same integer** as at start 3.
+
+If there is any transition out of B, consider the first one. Until then the value is at most $7^R(C+1)$ by the two A rows. But
+$$
+ b\ge d\ge100(F+1)7^R>2\cdot 7^R(C+1).
+$$
+Either B row now sends the value below $-C$. Every subsequent row strictly decreases a value this negative, contradicting the target. If no transition leaves B, all the long starts from 3 to 4 must be A, since the two endpoint types agree. A positive number of iterations of $Z\mapsto7Z+4$ has no integer fixed point, since $3Z+2$ is multiplied by 7 at each step. This also contradicts the target.
+
+This proves the six-visit lemma. Finally $R\le(\ln s)/(2\ln77)$ would imply $11^R B_0=O_F(\sqrt s\ln s)\le s/10$ for large $s$, proving its logarithmic consequence. $\square$
 
 ## 6. Counting the visits
 
@@ -159,4 +175,4 @@ Run [test_returns.py](test_returns.py) with Python 3 and assertions enabled.
 python3 -B teams/A/test_returns.py
 ~~~
 
-The tests check short-word inverse matrices and normal arithmetic, enumerate the divisibility alternatives in (7), and compare traces of the two long-run transfers against independent iteration. They check transfer errors on finite trajectories and the separation inequalities on synthetic length lists. The largest number of same-type starts at the same small coordinate found in the trajectory sample was three. The sample did not exercise a full six-visit instance. The integer tests for (7) look up distinct products in a finite set and report both the number of candidates this covers and the number of actual lookups. The proof of (6) and the asymptotic count require the argument above. The logarithmic improvement excludes some increasingly sparse samplings. It gives neither a finite bound on all visits nor a classification of the two starts.
+The tests check short-word inverse matrices and normal arithmetic, enumerate the divisibility alternatives in (7), and compare all four lower-term transfers against independent iteration. They also check integer lifts for all short type sequences in a bounded sample, including consecutive long runs of the same type. They check transfer errors on finite trajectories and the separation inequalities on synthetic length lists. The largest number of same-type starts at the same small coordinate found in the trajectory sample was three. The sample did not exercise a full six-visit instance. The integer tests for (7) look up distinct products in a finite set and report both the number of candidates this covers and the number of actual lookups. The proof of (6) and the asymptotic count require the argument above. The logarithmic improvement excludes some increasingly sparse samplings. It gives neither a finite bound on all visits nor a classification of the two starts.
