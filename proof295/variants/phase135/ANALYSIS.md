@@ -4,6 +4,8 @@
 
 A particular multiplier-seven entry forces a halt if reached. This proof allows a halt before that entry. It therefore classifies the machine without identifying its precise stopping point. The proof combines Lean-verified local machine lemmas, mathematical estimates and exact integer computations. The full argument has not been formalized in a proof assistant.
 
+The [full time and score bounds](UPPER.md) put both the runtime and the final number of ones strictly between \(2^{2^{2^{1048576}}}\) and \(2^{2^{2^{408502139}}}\). They give sharper upper endpoints and show what the leading logarithmic digits would be if the selected test is reached.
+
 **Checkpoint for verification.** [The recorded full computation](evaluation.log) gives the integer `phase128 = 0x2dc1ebf412c4d52eecb891b4b248a6444`. From this directory, `python3 -B phase_report.py evaluation.log` verifies the small transcript and replays the 643-entry terminal window with that input. Section 7 explains how to compute the large phase from scratch. Section 8 combines its error bound with the final comparisons.
 
 The table `1RB1LC_1LA1LD_1LD0LC_0LE0RD_1RA1LF_1RC---` has the [reflected start](../Mirror.lean) D of the [common literal machine](../../RAW.md). [Link.lean](../Link.lean) verifies the exact checkpoint at step 60,454 with level 1, oldest-first entries \([3,6,12,28]\) and register \(x=5\). Its conditional halting theorem uses the ordinary six-row reader. The ordinary reader omits some exceptional inputs. Section 4 gives further Lean-checked local rules and a separate paper argument for grouping those inputs.

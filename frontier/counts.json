@@ -1,14 +1,14 @@
 {
   "snapshot": 515,
   "direct_claims": {
-    "no direct verdict indexed": 485,
+    "no direct verdict indexed": 481,
     "external halt claim": 10,
-    "external nonhalt claim": 20
+    "external nonhalt claim": 24
   },
   "dm_verdict": 4,
   "dm_reduction": 463,
   "busycoq_source_matches": 188,
-  "pull_request_mentions": 56,
+  "pull_request_mentions": 60,
   "tracker_families": {
     "Chaotic Bell Class 2": 6,
     "Chaotic 1dCA-like in bouncer": 13,
@@ -46,5 +46,5 @@
     "halts, computer-assisted proof": 1,
     "never halts, kernel-checked on integer tape": 1
   },
-  "without_external_or_local_verdict": 481
+  "without_external_or_local_verdict": 477
 }

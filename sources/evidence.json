@@ -7,7 +7,8 @@
   "cryptids.json": "28f394cc82e66e9ea05b22ed62b187e5498e9ddbfe75370a284cdc06969a2807",
   "busycoq.json": "869521cb9ccf60e8551c974605b35f13eb64b2939ef155cd73fdea99512fcb39",
   "pulls1.json": "104274434a3d8de1771672fd4a9b67e45ccc3387830816c8a5c3e2db5f0b405f",
-  "pulls2.json": "e02f62110d49f848f1cffc26eba1fd8eb2d6d612536005c0d593c2a59ed15ce5"
+  "pulls2.json": "e02f62110d49f848f1cffc26eba1fd8eb2d6d612536005c0d593c2a59ed15ce5",
+  "pulls3.json": "ff0891a59ce5733eebb062e7df55e130fa84cb5f905f2cb8606d9b62519eac33"
  },
  "evidence": {
   "1RB1RF_1LC1LB_1RD1LD_1RE0RA_---0LB_0LF0RC": {
@@ -1240,7 +1241,14 @@
    "roots": [
     "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1RF_1RC0RF_0RD0LC_1LE1RA_1LCHHH_1RB0RE.lean"
    ],
-   "pr": [],
+   "pr": [
+    [
+     153,
+     "nonhalt",
+     "open",
+     "49645f77f865ee1c68d4d9886a998f74e10ad2af"
+    ]
+   ],
    "rocq": [
     "verify/Eqv_v2.v",
     "verify/Eqv_v3.v"
@@ -4398,7 +4406,20 @@
    "roots": [
     "BusyBeaver/BB6/Accelerations/StackReduction/M_1RBHHH_0LC0RB_1RA1LD_1LE1LF_1LB0LF_0RC0LA.lean"
    ],
-   "pr": [],
+   "pr": [
+    [
+     154,
+     "nonhalt",
+     "open",
+     "d38d7a8b707301e94dfa1cd899eeef66e2dcc3cb"
+    ],
+    [
+     155,
+     "reference",
+     "open",
+     "a26a49c9a1fb3b39ef78746cadd14593b682ac88"
+    ]
+   ],
    "rocq": [],
    "label": "",
    "description": "Shift-overflow counter",
@@ -4468,7 +4489,14 @@
    "roots": [
     "BusyBeaver/BB6/Accelerations/StackReduction/M_1RBHHH_0LC0RB_1RA1LD_0RD1LE_1LF0LA_1LB0LE.lean"
    ],
-   "pr": [],
+   "pr": [
+    [
+     155,
+     "nonhalt",
+     "open",
+     "a26a49c9a1fb3b39ef78746cadd14593b682ac88"
+    ]
+   ],
    "rocq": [],
    "label": "",
    "description": "Shift-overflow counter",
@@ -5454,7 +5482,20 @@
    "roots": [
     "BusyBeaver/BB6/Accelerations/StackReduction/M_1RB1RF_1RC0RF_0RD0LC_1LE1RA_1LCHHH_0LD0RE.lean"
    ],
-   "pr": [],
+   "pr": [
+    [
+     152,
+     "nonhalt",
+     "open",
+     "1f228623aeecac930db4b0046d9790bf26b0a113"
+    ],
+    [
+     153,
+     "reference",
+     "open",
+     "49645f77f865ee1c68d4d9886a998f74e10ad2af"
+    ]
+   ],
    "rocq": [],
    "label": "",
    "description": "Shift-overflow counter",

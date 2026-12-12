@@ -35,10 +35,10 @@ def extract():
         data=p.read_text(errors='ignore').replace('HHH','---')
         for m in set(re.findall('1RB[10LRABCDEF_\\-]{38}',data)).intersection(E):
             E[m]['rocq'].append(str(p.relative_to(aux/'busy')))
-    nh={53,92,122,123,124,125,130,132,133,134,135,138,143,145,146,147,148,149,150,151}
+    nh={53,92,122,123,124,125,130,132,133,134,135,138,143,145,146,147,148,149,150,151,152,153,154,155}
     ht={60,64,66,102,106,108,120,136,137,144}
     # Only count an explicit table in the title for verdicts, both tables for #60.
-    for p in sorted(j('pulls1.json')+j('pulls2.json'),key=lambda r:r['number']):
+    for p in sorted(j('pulls1.json')+j('pulls2.json')+j('pulls3.json'),key=lambda r:r['number']):
         n=p['number']; title=p['title'].replace('HHH','---')
         msg=title+' '+(p['body'] or '').replace('HHH','---')
         for m,d in E.items():
@@ -48,7 +48,7 @@ def extract():
                 tag='halt' if n in ht else 'nonhalt' if n in nh else 'equivalence' if 'equiv' in title.lower() else 'other'
             d['pr'].append([n,tag,'merged' if p['merged_at'] else p['state'],p['head']['sha']])
     for v in E.values():v['rocq'].sort()
-    data={'deepmind':dm['sha'],'busycoq':cq['sha'],'inputs':{f:hashlib.sha256((src/f).read_bytes()).hexdigest() for f in ('515.txt','tracker.csv','cryptids.json','busycoq.json','pulls1.json','pulls2.json')},'evidence':E}
+    data={'deepmind':dm['sha'],'busycoq':cq['sha'],'inputs':{f:hashlib.sha256((src/f).read_bytes()).hexdigest() for f in ('515.txt','tracker.csv','cryptids.json','busycoq.json','pulls1.json','pulls2.json','pulls3.json')},'evidence':E}
     (src/'evidence.json').write_text(json.dumps(data,indent=1)+'\n')
 if '--extract' in sys.argv:extract()
 data=json.loads((src/'evidence.json').read_text())
