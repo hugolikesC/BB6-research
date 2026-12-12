@@ -1,0 +1,3 @@
+136 PASS turns=20000 steps=197934560 head=-13922 marks=8358 raw_seconds=1.75712 fast_seconds= 0.00734837 ratio= 239.1
+472 PASS turns=20000 steps=187712899 head=-11329 marks=7957 raw_seconds=1.97471 fast_seconds= 0.00827771 ratio= 238.6
+481 PASS turns=20000 steps=191483465 head=-8291 marks=8836 raw_seconds=1.707 fast_seconds= 0.0094175 ratio= 181.3

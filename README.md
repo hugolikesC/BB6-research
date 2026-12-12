@@ -16,6 +16,16 @@ The main case study uses a queue of integers encoded in repeating tape words. On
 
 Numbers refer to one-based rows of the [29 November 2026 holdout list](sources/515.txt). See [source notes](frontier/README.md) for citations, pinned versions and the limits of this cross-reference. These are local results relative to those inputs. No claim of publication priority is intended.
 
+## Accelerated simulator
+
+On [three further starts](bell136/README.md) the same list of positive integers represents words on both sides of the head. Passing a long list from one side to the other takes a single splice. The time for all the skipped steps follows from the length and sum of the labels. A second shortcut batches whole round trips. [Direct measurements](bell136/timing.txt) compare the full resulting tapes on roughly 190 million literal steps per case. The simulator has reached over 479 billion transitions on each machine without deciding whether any of the three eventually halt.
+
+~~~sh
+mkdir -p .tools
+./build-cxx bell136/fast.cpp -o .tools/fast136
+.tools/fast136 136 1000000
+~~~
+
 ## Quick checks
 
 Use Python 3.9 or later with assertions on. The first command compares the saved calculations. The next two check the word rules for a different three-start family and reconstruct the grouping by transition graph.

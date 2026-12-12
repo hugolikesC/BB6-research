@@ -1,0 +1,6 @@
+136 PASS raw comparison at 1982 complete configurations through step 2000146
+136  turns=2000  steps=2137802  head=220  marks=1062
+472 PASS raw comparison at 2065 complete configurations through step 2000858
+472  turns=2000  steps=1980470  head=-642  marks=885
+481 PASS raw comparison at 2046 complete configurations through step 2000014
+481  turns=2000  steps=1945996  head=-938  marks=863

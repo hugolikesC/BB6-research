@@ -1,0 +1,9 @@
+136 trace PASS 1001 entire tapes, turns 1000 steps 525327 head -363
+136 sample PASS 1868 entire tapes, turns 2000 steps 2137802 head 220
+136 turns=100000 steps=4817483183 head=-47865 marks=39555 PASS plain and triple batch summaries
+472 trace PASS 1001 entire tapes, turns 1000 steps 479260 head -304
+472 sample PASS 1837 entire tapes, turns 2000 steps 1980470 head -642
+472 turns=100000 steps=4950895844 head=-67842 marks=39818 PASS plain and triple batch summaries
+481 trace PASS 1001 entire tapes, turns 1000 steps 620270 head -212
+481 sample PASS 1861 entire tapes, turns 2000 steps 1945996 head -938
+481 turns=100000 steps=4562180543 head=-65179 marks=40196 PASS plain and triple batch summaries

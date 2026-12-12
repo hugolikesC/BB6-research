@@ -97,6 +97,10 @@ The [reference simulator and ledger](frontier/README.md) record 10 million direc
 
 For grouping only, [a second index](frontier/graphs.csv) forgets the start state. The [algorithm](frontier/graphs.py) assigns canonical states by traversing successors in bit order, tries each possible start and both orientations, and retains entire six-state traversals. Every input has at least one. The lexicographically first encoding is invariant under relabelling and reflection. Conversely equality of encodings gives a bijection, checked on all 12 actions for every row. We get 334 graphs with multiplicities 223 singles, 57 pairs, 40 triples, 12 quadruples and 2 quintuples. The resulting start state is retained as an explicit column. Each distinct start requires its own verdict.
 
+### Whole-sweep simulation on lines 136, 472 and 481
+
+[The transition proof](bell136/README.md) gives 12 exhaustive raw rules and nine derived word rules. The [C++ accelerator](bell136/fast.cpp) transfers entire sequences of unequal blocks and charges their exact time by length and sum. On a complete round trip it can remove $3m$ unit tokens in one action of cost $m(12S+19)+12m(m-1)$. Three independent direct comparisons at 20,000 turns matched all tape cells and the head, state and transition count. A million turns per machine then yielded finite runs of 483,458,779,369 steps on 136, 479,994,402,890 on 472 and 484,028,151,245 on 481. All three remain unclassified.
+
 The [weighted enumeration](coverage/README.md) covers all $25^{12}$ runtime tables and $28^{12}$ literal tables through depth 12. Combined with graph reachability, the verified five-state result and the one-stop reduction it leaves 1,075,243,006,656 labelled-up-to-symmetry candidates for a possible improvement. This early filter has no proven correspondence to the public list of 515.
 
 Run these checks from this folder. Use Python 3.9 or later with assertions enabled, C++17 and Lean 4.19.0 with Std. Detailed rerun commands are in the linked appendices.
@@ -107,6 +111,10 @@ mkdir -p .tools
 python3 frontier/check.py
 python3 frontier/graphs.py
 python3 bell136/basis.py
+./build-cxx bell136/fast.cpp -o .tools/fast136
+./build-cxx bell136/literal.cpp -o .tools/literal136
+python3 bell136/validate.py
+python3 bell136/benchmark.py
 (cd proof295/variants/phase135 && python3 -B large_prefix.py)
 python3 coverage/audit.py
 python3 teams/G/verify.py
