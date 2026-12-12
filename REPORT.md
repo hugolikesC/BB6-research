@@ -1,11 +1,11 @@
 # Six-state Busy Beaver investigation
 
 **Integrated research checkpoint · 12 December 2026**  
-[Project overview](README.md) · [Machine ledger](frontier/ledger.csv) · [All graph groups](frontier/graphs.csv) · [295 proof archive](certificates/BB6-295-proof.zip)
+[Project overview](README.md) · [Machine ledger](frontier/ledger.csv) · [All graph groups](frontier/graphs.csv) · [295 proof archive](certificates/BB6-295-proof.zip) · [400 proof archive](certificates/BB6-400-proof.zip) · [Summaries](summaries/README.md)
 
 ## 1. Result
 
-**Machines 125 and 295 in the November 515-machine snapshot both halt.** Our [joint proof](review/family/README.md) gives the transition tables, the initial tape words, two independently calculated terminal events and the sizes of the final scores. The machines have different blank starts on the same transition graph. An equivalent version of 295 also halts with one fewer 1 on its tape. **Lean 4.19 has accepted the complete blank-tape theorem for 295**, including its long arithmetic computation. See [Solved295.lean](proof295/Solved295.lean) and the [kernel output](review/Solved295.log). The 125 arithmetic currently has a computer-assisted mathematical proof. Lean has checked the first 20,480 outputs of its numerical replay. The remaining batches are in progress.
+**Machines 125 and 295 halt. Machine 400 never halts.** All three are from the November 515-machine snapshot. For 400 a [separate clean verification](review/clean400.log) checked both the recurrence and the final theorem on an integer-indexed tape. Our [joint proof](review/family/README.md) gives the transition tables, the initial tape words, two independently calculated terminal events and the sizes of the final scores. The machines have different blank starts on the same transition graph. An equivalent version of 295 also halts with one fewer 1 on its tape. **Lean 4.19 has accepted the complete blank-tape theorem for 295**, including its long arithmetic computation. See [Solved295.lean](proof295/Solved295.lean) and the [kernel output](review/Solved295.log). The 125 arithmetic currently has a computer-assisted mathematical proof. Lean has checked the first 20,480 outputs of its numerical replay. The remaining batches are in progress.
 
 **Neither $S(6)$ nor $\Sigma(6)$ has been determined.** We found no evidence that either halting case improves the record. The exact time and score of the known record holder have been independently reconstructed and checked in Lean. We have no useful finite proven upper bound for the entire six-state class. Antihydra is also still open.
 
@@ -36,6 +36,7 @@ In the last phase take $T=t+12\ell+12a+60$ and $N=\ell+a+3b+16$. This finite exp
 
 ## 3. Original contributions in this investigation
 
+* Team D found a closed arithmetic invariant for [the shift-overflow counter on line 400](teams/D/Classification400.md). The independent tape encoding verifies the exact table and quantifies over all step counts.
 * Team G found the decisive halt by splitting a Fibonacci queue into its production and consumption, certifying exactly which long stretches can be skipped. [The first proof](teams/G/RESULT.md) and [the separate arithmetic review](review/orbit295/README.md) use distinct anchors, logarithm enclosures, uniform separation arguments and synchronization checks.
 * After identifying the common unpointed graph we adapted the method to 125. An [alternate certificate](proof295/variants/PROOF.md) and a [joint verifier](review/family/replay.py) use different exact prefixes. They agree after a one-entry change of origin. The halt occurs at the 24th special multiplier-7 output for 125 and the tenth for 295.
 * We obtained a local comparison of the two machines' times and final tapes. We reconstructed the known champion with exact time weights, tight tower brackets and [low binary residues](champion/ChampionBits.lean). These are results about the exhibited machines.
@@ -45,6 +46,12 @@ In the last phase take $T=t+12\ell+12a+60$ and $N=\ell+a+3b+16$. This finite exp
 These descriptions identify work done here relative to the cited inputs. They do not assert that no one else has obtained the same mathematical results.
 
 ## 4. Theorems and proofs
+
+### The machine on line 400 never halts
+
+The only possible stop is E reading zero. The [word proof](teams/D/Classification400.md) assigns an integer $A(W)$ to a suffix $W$ built from digits, separators and a terminal word. A regular carry increases $A$ by exactly one. At a separator of order $k$ it invokes $2^k$ carries farther along the tape. Taking the integer part after division by $2^k$ cancels that amplification. Shifted digits require a separate marked-word valuation.
+
+At an ordinary checkpoint with $h\ge1$, put $b=2^{h-1}$. The invariant includes $b-1\le A(W)<3b$, plus a restriction on leading digits of zero-valued words. The [local rules](teams/D/Safe400.lean) establish the initial checkpoint and the finite transformations. The [recurrence](teams/D/Potential400.lean) proves that the full invariant is restored by a positive finite number of raw transitions. Thus for every proposed halting time there is a later live checkpoint. A halt is absorbing, giving a contradiction. The [integer-tape proof](teams/D/Audit400.lean) verifies each of the twelve actions and the initial head at zero. The [source package](certificates/BB6-400-proof.zip) can be extracted and checked with Python and Lean 4.19.
 
 ### The machine on line 295 halts
 
@@ -78,7 +85,7 @@ The [third start](proof295/variants/Link.lean) runs for more than $2^{2^{2^{1048
 
 The [literal reduction](dynamics/README.md) establishes halt iff $D(j)<0$ for some $j$, with $x_0=8$, $x_{i+1}=\lfloor3x_i/2\rfloor$ and $D(j)=2E(j)-O(j)$. The initial path reads $8,12,18,27,40$. An initially proposed odd-run expression predicts two odds at 27, whereas the next value is already even. For odd $y>1$, $f(y)-1=3(y-1)/2$, so $s=v_2(y-1)$ and $z=3^s(y-1)/2^s+1$. The even run of length $r=v_2(x)$ yields $y=3^rx/2^r$. The balance changes by $2r-s$. The odd part at the end of each division proves maximality. See [Lean](dynamics/Antihydra.lean) for the startup and all residue cases.
 
-For $m=\lfloor\log_2 X\rfloor$, the [window proof](dynamics/horizon.md) bounds the number of seeds in $[1,X]$ having negative balance at any $m<j\le2.34m$ by $O(X^{1-10^{-7}})$. It explicitly depends on an external Subspace Theorem. [Team A's extension](teams/A/window.md) reaches $2.58m$ and is recorded for further review. Neither statement controls an individual orbit forever.
+For $m=\lfloor\log_2 X\rfloor$, the [window proof](dynamics/horizon.md) bounds the number of seeds in $[1,X]$ having negative balance at any $m<j\le2.34m$ by $O(X^{1-10^{-7}})$. It explicitly depends on an external Subspace Theorem. [Team A's extension](teams/A/window.md) reaches $2.58m$ and is recorded for further review. A [further counting argument](dynamics/fourier.md) reaches $2.942m$ with a separate [rational check](dynamics/check_fourier.py). None of these estimates controls the individual seed forever.
 
 For lines 446 and 468, the [reduction and obstruction](deciders/ternary/obstruction.md) and [polynomial phase argument](cones/phase.md) describe why safe semilinear sets and a larger class of tests cannot cover infinite paths at bounded gaps. This limits a method, leaving the fate of each start unresolved. Full proofs are in the linked appendices.
 
@@ -89,13 +96,14 @@ For lines 446 and 468, the [reduction and obstruction](deciders/ternary/obstruct
 | 1RB1LF_1RC1LD_1LB1LE_1LE0LD_0LA0RE_1RD1LZ | Halts, snapshot line 125 | [Two numerical certificates](review/family/README.md) |
 | 1RB0RA_0RC0LB_1LD1RF_1LE1RA_1RD1RB_1LA1RZ | Halts, snapshot line 295 | [Lean first halt](proof295/Solved295.lean) |
 | 1RB0RA_0RC0LB_1LD0RF_1LE1RA_1RD1RB_0RA1RZ | Halts, equivalent table | [Lean comparison](review/twin295/Final.lean) |
+| 1RB0LC_1RC0RA_1LD1LA_1RE1LD_1RZ1RF_0RD1RA | Never halts, snapshot line 400 | [Integer-tape proof](teams/D/Audit400.lean) |
 | 1RB1RA_1RC1RZ_1LD0RF_1RA0LE_0LD1RC_1RA0RE | Known halter, exact $T,N$ reconstructed | [Exact theorem](champion/Champion.lean) |
 
 The first three tables represent two distinct snapshot rows. The second and third tables represent the same row. Changing the write or direction of the last stop does not change halting or time.
 
 ## 6. Computational artifacts
 
-The [reference simulator and ledger](frontier/README.md) record 10 million direct transitions on each of 515 rows. All were still running. Cross-referencing exact IDs gives 30 public outcome claims in the pinned inputs and leaves 485 without an indexed direct claim, including 125 and 295 before this work. The ledger preserves those external statuses and adds a separate local verdict. Of the 485 rows, 483 have neither kind of verdict in this ledger. External claims are not accepted by name alone.
+The [reference simulator and ledger](frontier/README.md) record 10 million direct transitions on each of 515 rows. All were still running. Cross-referencing exact IDs gives 30 public outcome claims in the pinned inputs and leaves 485 without an indexed direct claim, including 125, 295 and 400 before this work. The ledger preserves those external statuses and adds a separate local verdict. Of the 485 rows, 482 have neither kind of verdict in this ledger. External claims are not accepted by name alone.
 
 For grouping only, [a second index](frontier/graphs.csv) forgets the start state. The [algorithm](frontier/graphs.py) assigns canonical states by traversing successors in bit order, tries each possible start and both orientations, and retains entire six-state traversals. Every input has at least one. The lexicographically first encoding is invariant under relabelling and reflection. Conversely equality of encodings gives a bijection, checked on all 12 actions for every row. We get 334 graphs with multiplicities 223 singles, 57 pairs, 40 triples, 12 quadruples and 2 quintuples. The resulting start state is retained as an explicit column. Each distinct start requires its own verdict.
 
@@ -128,6 +136,7 @@ python3 proof295/variants/verify125.py
 (cd review/family && python3 replay.py 295 > replay295.json && diff -u 295.json replay295.json)
 python3 review/family/crosscheck.py
 python3 review/champion_audit.py
+python3 review/line400/package.py
 python3 review/test_archive.py 295
 ~~~
 
@@ -136,6 +145,8 @@ python3 review/test_archive.py 295
 A [fresh Lean build](review/champion-full.log) verified exactResult, towerBounds and bitResidues. The exponent-size warnings on bitResidues are expected. The proof manipulates the symbolic power rather than expanding its digits. The printed dependencies are Lean's standard propositional extensionality, classical choice and quotient soundness.
 
 For line 295 the full [first-halt proof](proof295/Solved295.lean) takes no mathematical premises. The model, startup and conditional path were rebuilt in a [fresh 22-module run](review/rebuild295.log). The [writer](teams/G/writer/Certificate.lean) verifies 3,421 compressed producer rows. The [warm reader](proof295/warm/Reader295.lean) verifies the first 3,076 entries. The [comparison theorem](review/orbit295/Compare295.lean) and [196 linked replay sections](proof295/jumps/Full295.lean) verify the rest. The integrated theorem and the arithmetic witness have only the three standard dependencies in the [axiom log](review/Solved295.log). A clean replay including the numerical calculation and additional conclusions is in progress.
+
+For 400, the [rebuild](review/clean400.log) matched the table against the frozen list, extracted and compiled its three Lean sources in a clean directory, and checked the reported dependencies of both nonhalting theorems.
 
 For 125 and 135 the [separate startup proof](proof295/variants/Link.lean) transfers the two reflected histories to their literal blank starts. The numerical premises are different. The line 135 premise has no proof so far.
 

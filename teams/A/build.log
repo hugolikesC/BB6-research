@@ -1,7 +1,4 @@
 Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
-33 1RB1RA_0LC1LE_1LD1LC_1LA0LB_1LF1RE_---0RA
-446 1RB1RC_1LC1LC_1RE0LD_1LB1RF_---1RA_0RD1RD
-468 1RB1RB_1LC0RE_---1LD_0RA1LB_1RA1LF_0LE1LE
 8c63b40166f1a82d26e2c557ce83a44e773331582cdf8781b1fd7d9830f9a6ac Machine.lean
 7f4d9456239961e5011c9e1601315d5c598a9ceec52040986a0f95546f42cc0e Sweeps.lean
 b46900a7e16155bffab657c9d695314fa228d56a52a262a5257b906dbcbb326b Pair.lean
@@ -23,8 +20,11 @@ fd86ba82a2065742cbf830be3e5b8493a72aceee19199b684cb7b970e3ea53f8 Narrow.lean
 'Antihydra.nonhalt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Antihydra.halt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Antihydra.paired_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
-9596863bd8ec79bce2ed9237cf9c9ec212adc0b7a5b8946be51557fb948e2b2b Snapshot.lean
-0c3e5d2d1245bc6dc30363b056c613c5025c5b376e4ce8d1fdc0ae7ab35563b0 Raw.lean
+556fb3e519cd5b28038752045826484eaee158e8892e4925ea6b3419efda7465 Snapshot.lean
+'RawReview.Printed.matches33' does not depend on any axioms
+'RawReview.Printed.matches446' does not depend on any axioms
+'RawReview.Printed.matches468' does not depend on any axioms
+646a9af29c8159dfaea376248437b0b2075ce2db65cdcf4f67afd96a41299fdf Raw.lean
 'RawReview.start33' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RawReview.exact33' depends on axioms: [propext, Quot.sound]
 'RawReview.start446' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -40,4 +40,5 @@ f73a05679c87a3edd12c79ecd5e66b90fd3cb83d2ea6993298aeb1585e0669be Gaps.lean
 e9c982bc2bbe86ad2badf65490249b1f89bb0c01ede4415b193b087ad5c0173b Checkpoints.lean
 'GapReview.miss446' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GapReview.miss468' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 26 required axiom reports.
 Clean build passed

@@ -8,11 +8,11 @@ The one-based line numbers refer to [mxdys’s 515-machine snapshot](https://wik
 
 1. [Sparse gate parameters](INVERSE.md). A count of backward histories shows that on **each** machine the set of possible gate parameters with even logarithmically long histories, allowing arbitrary starts in the stated domain, has upper Banach density zero. No independence assumptions. At modulus 2^24 only 1,932,878 classes survive on 447 and 1,167,028 on 32, out of 16,777,216 each. The finite filters concern n as defined in that note.
 2. [Obstruction on 447](OBSTRUCTION.md). Halting pairs occur in every open cone in every compatible integer residue class, while an infinite orbit must have infinitely many limiting directions. No finite Boolean combination of polynomial sign tests and fixed congruences can give a safety invariant for this orbit. This adapts the coordinator's two-counter method. A parity argument rules out tracking any rational cycle of the tent map.
-3. [Translated rays on 32](RAYS32.md). A safety cover of that same broad type is possible only if an infinite orbit eventually translates along arithmetic rays. I obtain a finite bound on the normalized direction period, h<10^73, by jointly counting direction and offset residues. The complete test through h=24 rules out 1,465,018 primitive direction patterns, leaving the effective but computationally enormous interval 25≤h<10^73. The remaining question includes whether **any** such family exists at larger periods.
+3. [Obstruction on 32](PACKING.md). [RAYS32.md](RAYS32.md) reduces the analogous safety question on 32 to translated arithmetic rays. A finite count of direction and offset residues, weighted by length gains, now **excludes translated families at every period**. Consequently the same polynomial-sign and congruence obstruction holds on 32. A separate checker evaluated 62,615 thresholds in 214 denominator intervals. This is a computer-assisted mathematical proof outside Lean.
 
 [Modular.lean](Modular.lean) additionally proves the universal congruence sublemma for the 447 obstruction. [Block proofs](BLOCKS.md) cover both multi-return jumps, residue compression, and the exact fallback guards.
 
-The reports do not determine BB(6) or Σ(6), give a new record, or remove a holdout. The exact remaining question is whether either specified orbit hits its gate even once. The sparsity theorem alone cannot exclude that.
+The reports do not determine BB(6) or Σ(6), give a new record, or remove a holdout. The exact remaining question is whether either specified orbit hits its gate even once. The sparseness of the candidates and the limits of these nonhalting proof methods leave both outcomes possible.
 
 ## Search checkpoint
 
@@ -20,10 +20,10 @@ The [saved checkpoints](checkpoints.tsv) give completed **grouped returns**. Eac
 
 | Line | Authoritative ID | Completed returns | Parameters in math order |
 |---|---|---:|---|
-| 447 | `1RB1RF_0LC0RF_1RD1LC_---0LE_0RC1LF_1RA0LE` | 1,200,000,000,000 | A(1724116706075,1075881970281) |
+| 447 | `1RB1RF_0LC0RF_1RD1LC_---0LE_0RC1LF_1RA0LE` | 1,600,000,000,000 | A(236271482819,3497059752551) |
 | 32 | `1RB0LE_1LC1RA_1RA1LD_0LC0LA_0RE1RF_0RC---` | 1,020,000,000,000 | C(1693865854930,1,346133310115) |
 
-From these two endpoints the [raw-step lower bound](PREFIX.md) gives respectively at least **813035883843271147863111347519136** and **172134095101168348561896267463200** transitions without halting. The calculation needs no assumptions about how typical the observed sizes are. Recalculate for the published rows with `python3 -B prefix_bound.py`. These are bounds on executed prefixes, without any requirement that the machines eventually halt.
+From these two endpoints the [raw-step lower bound](PREFIX.md) gives respectively at least **1927195653397245508797951138752132** and **172134095101168348561896267463200** transitions without halting. The calculation needs no assumptions about how typical the observed sizes are. Recalculate for the published rows with `python3 -B prefix_bound.py`. These are bounds on executed prefixes, without any requirement that the machines eventually halt.
 
 ## Raw semantics and proof boundary
 
@@ -86,6 +86,9 @@ python3 -B verify.py
 python3 -B inverse.py
 python3 -B bound.py
 .build/rays32 24 | cmp - rays24.txt
+.build/small32
+python3 -B pack32.py
+python3 -B audit32.py
 python3 -B timed.py 447 1000000
 python3 -B timed.py 32 1000000
 python3 -B prefix_bound.py
@@ -93,7 +96,7 @@ python3 -B prefix_bound.py
 
 Raw-tape tests cover 9,684 configurations including 73 deliberately halting inputs. From blank, 190 grouped returns on 32 agree at time 1,642,986, head 116, and 220 on 447 at time 2,265,779, head −211. One million returns take respectively 166,630,464,016,601,100 and 151,549,172,519,859,749 transitions by the timed maps. C++ table tests exercise every record and all positions of a forced internal gate against the direct map. Deliberately placed gates are positive controls only.
 
-[Check output](CHECKS.md) also records independent forward checks of all surviving inverse edges at two representatives of each class through depths 12 and 6 and the exact finite-bound calculation. See [sieve447.txt](sieve447.txt), [sieve32.txt](sieve32.txt) and [rays24.txt](rays24.txt) for the long enumerations.
+[Check output](CHECKS.md) also records independent forward checks of all surviving inverse edges at two representatives of each class through depths 12 and 6 and the exact finite-bound calculation. See [sieve447.txt](sieve447.txt), [sieve32.txt](sieve32.txt) and [rays24.txt](rays24.txt) for the reference tables. The other direction checks and the generated integer certificate are explained in [PACKING.md](PACKING.md#7-reproduction-and-numerical-boundary).
 
 The preceding commands check the small runs and internal consistency of the saved checkpoints. To **recompute** all four long runs from blank, compare every published row and verify the resume point in order, use `nice -n 12 python3 -B prefix_bound.py --replay`. This can take many hours. The individual commands below give the full search targets. A target beyond the table is pending. The number after the target is the output stride. Use smaller targets and strides for quick trials. The optional final arguments give an existing checkpoint in log order. For 447 supply the number of returns, a and b. For 32 supply the number of returns, m, b and k. Only use a checkpoint verified from blank to claim a longer prefix from blank.
 

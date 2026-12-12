@@ -84,8 +84,6 @@ def totalModFor (d : Nat) (p : Control × List Packet) :=
   let y := evalMod d p.2 ((49*baseSum)%2^d)
   (49*(seed.Q.sum + warmOutputs.sum) + (y.2 + addLast d p.1.b y.1))%2^d
 
-def totalMod (d : Nat) := totalModFor d code
-
 private theorem last_cost {s : Control} {Q : List Nat}
     (h : Aligned s Q) (good : FinalPair s) : s.b+1 ≤ 3*Q.sum := by
   obtain ⟨_,_,_,tail,rfl⟩ := h
@@ -125,11 +123,13 @@ private theorem totalModFor_ok (d : Nat) {k : Nat} {p : Control × List Packet}
   have low : s.b+1 ≤ 3*(eval ps baseSum).1 := by rw [eq]; exact safe
   exact combine_last mod low
 
-theorem totalMod_ok (d : Nat) : EqM (2^d) (totalMod d) (49*originalTotal) :=
-  by
-    unfold totalMod originalTotal
-    have h : plan 3420 initial = some code := some_getD (initial,[]) program_checked.1
-    exact totalModFor_ok d (k:=3420) (p:=code) h program_checked.2.2
+theorem checked_code : plan 3420 initial = some code :=
+  some_getD (initial,[]) program_checked.1
 
+theorem totalMod_ok (d : Nat) :
+    EqM (2^d) (totalModFor d code) (49*totalFor code) :=
+  @totalModFor_ok d 3420 code checked_code program_checked.2.2
+
+#print axioms checked_code
 #print axioms totalMod_ok
 end Check295.Exact

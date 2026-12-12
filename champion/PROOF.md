@@ -336,3 +336,30 @@ For \(n=0\), the return is
 For the calculation, a turn and left sweep expose \(L(11 D_\ell(n),11110\,1^{3(b+1)})\) in \(25+9b\) moves. The positive case uses the decrement and a final \(10+3b\) moves. The zero case sweeps \(3\ell\) ones, applies the ten-step boundary turn, converts \(\ell+2\) triples, places one zero digit, converts \(b\) further triples and returns through the seven-step blank turn. The resulting encoded bits are \(1^{\ell+1}0\,1^b\). The positive lengths of all returns give paths of arbitrarily large length. Since no transition leaves Z, this excludes every finite first halt. [ChampionC.lean](ChampionC.lean) proves the return rules and this implication directly.
 
 An exact time and exact score for these choices of starting state cannot establish maximality over all tables.
+
+## 12. Absolute position, space and direction counts
+
+Set \(X=\ell_2+a_2,\ b=W_J\). Start at cell 0. A cell is counted as scanned if the machine takes a transition on it, including the transition to Z. The exact position \(H_f\) after that transition, the scanned interval and the number \(C_f\) of distinct cells in it are
+\[
+ \begin{aligned}
+ H_f&=3X+4,\\
+ \{i:\text{cell }i\text{ was scanned}\}&=[-16,3X+3b+5]\cap\mathbb Z,\\
+ C_f&=3X+3b+22=N+2X+6.
+ \end{aligned}
+\]
+In particular \(2X+6\) of the scanned cells contain zero at the end. The numbers of left and right moves are \((T-H_f)/2\) and \((T+H_f)/2\).
+
+**Recovering absolute coordinates from the two lists.** Let \(k\) count scans in direction L when the left stack is empty. With stack lengths \(l,r\) the current cell is \(l-k\) if direction is R and \(l-k-1\) if direction is L. The cells scanned so far form the interval \([-k,l+r-k)\). Initially the interval is empty. On any step a scanned symbol is popped if present, then the new symbol is pushed on the opposite side from the move. If the scanned side was empty, this extends the stored interval by one cell in that direction. Otherwise its length is unchanged. In each case the new head differs by exactly the signed step. The induction also covers the last move into Z.
+
+To determine \(k\) at the end, run the same computation with 17 explicit blanks initially stored on its left. Any finite run with initial padding \(j\) reproduces the unpadded result with exactly \(\max(0,j-k)\) extra blanks at the left end. This follows by induction, since only a scan of a missing left cell uses one of these blanks. For the actual run the 821-step prefix leaves seven explicit blanks beyond the header. Every decrement preserves them. The 24-step left-end rule consumes exactly two, verified with an arbitrary residual number of padded blanks. After two resets and the halt branch one is left. Hence \(\max(0,17-k)=1\) and \(k=16\).
+
+The final left and right list lengths are \(3X+20\) and \(3b+2\) by the terminal word. Inserting these lengths gives the displayed formulas. The extra padding is used solely to prove the count. The machine still has an infinite blank tape.
+
+The residues in section 8 give two further exact congruences. With \(m=2^{2^{63}-1}\) we have \(b\equiv-1\) and therefore
+\[
+ H_f\bmod m=27670116110564327667,\qquad
+ C_f\bmod m=27670116110564327682.
+\]
+Indeed \(H_f+35+9(b+1)=3N\) and \(C_f+20+6(b+1)=3N\).
+
+[ChampionSurvey.lean](ChampionSurvey.lean) proves the coordinate invariant, padding lemma, padded run, final interval and low residues. The principal theorems are `Champion.Survey.absolutePosition` and `Champion.Survey.positionResidues`. The extra 60 tests in [test_champion.py](test_champion.py) place a small terminal phase at header origin \(-14\), add the already stored interval to the set of literally scanned cells, and check the resulting interval, head position, direction count and final tape.

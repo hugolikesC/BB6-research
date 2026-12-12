@@ -9,6 +9,8 @@ $$
 
 This includes failures following earlier failures. It extends the [reviewed 2.34 argument](../../dynamics/horizon.md). The implied constant remains ineffective. The limiting survival proportions in each **fixed** dyadic class follow just as in that argument. This says nothing decisive about the single seed $8$.
 
+A later [weighted overlap argument](../../dynamics/overlap.md) applies §§1–2 below to reach $2.645m$. [Conditioning on a common word](entropy.md) reuses §1 to get a credit margin through $2.72m$ and a bound on negative credits through $2.721m$. The shorter proof here is independent of both improvements.
+
 The key change is to prove that most seeds still have at least $.5131m$ credit at $m+\lceil .35m\rceil$. We can then restart the test there, charging for the skipped digits in the projection length while counting word pairs only on the first $m$ digits. This needs a version of the projection lemma that works even at short times, where the leading term may vanish or fail to dominate.
 
 ## 1. An interval projection with no lower cutoff on the window ratio

@@ -50,6 +50,34 @@ class ChampionTests(unittest.TestCase):
                             count += 1
         self.assertEqual(count,2950)
 
+    def test_terminal_coordinates(self):
+        # These starts have a stored interval and the header is at -14.
+        # The final zero branch must extend it exactly two cells left.
+        count = 0
+        for width in range(5):
+            for a in (0, 1, 2, 4):
+                for b in (0, 1, 4):
+                    x = width+a
+                    s = S(width,0,3*a,b,-14)
+                    t = s.tape()
+                    dt, end = s.advance()
+                    held = set(range(min(t.cells), max(t.cells)+1))
+                    left = 0
+                    start = t.pos
+                    for _ in range(dt):
+                        held.add(t.pos)
+                        old = t.pos
+                        t.run(1)
+                        self.assertIn(t.pos-old,(-1,1))
+                        left += t.pos < old
+                    self.assertEqual(t,end)
+                    self.assertEqual(t.pos,3*x+4)
+                    self.assertEqual(dt-2*left,t.pos-start)
+                    self.assertEqual(held,set(range(-16,3*x+3*b+6)))
+                    self.assertEqual(len(held),len(t.cells)+2*x+6)
+                    count += 1
+        self.assertEqual(count,60)
+
     def test_bad_time(self):
         for s in (S(0,0,0,0), S(5,16,7,4), S(2,0,10,1)):
             dt,y = s.advance()

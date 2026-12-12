@@ -23,7 +23,7 @@ From `teams/H` in the research checkout run
 ./check.sh
 ```
 
-The full run checks both the independent proofs and their agreement with the reference developments. It compares the output of [audit.py](audit.py) and [literal.cpp](literal.cpp) to [raw.json](raw.json), and [arithmetic.py](arithmetic.py) to [arithmetic.json](arithmetic.json). Then [compare.py](compare.py) checks the champion residues against three other implementations. Finally [build.sh](build.sh) checks the Lean proofs. The clean run passed all 28 Lean modules. The [verification log](lean-check.txt) gives source SHA-256 hashes and 29 dependency reports.
+The full run checks both the independent proofs and their agreement with the reference developments. It compares the output of [audit.py](audit.py) and [literal.cpp](literal.cpp) to [raw.json](raw.json), and [arithmetic.py](arithmetic.py) to [arithmetic.json](arithmetic.json). Then [compare.py](compare.py) checks the champion residues against three other implementations. Finally [build.sh](build.sh) checks the Lean proofs. The clean run passed all 28 Lean modules. A second, standalone run using only the files in this directory passed both finite comparisons and all 14 independent Lean modules. The [verification log](lean-check.txt) gives source SHA-256 hashes and 29 dependency reports.
 
 | Command | Tests | Inputs beyond this directory |
 |---|---|---|

@@ -1,0 +1,26 @@
+ffe7335ae02fa8a365e72ad0a3eb844e9eff387de7b83565b9da511c879fbd9e BB6-400-proof.zip
+Snapshot row 400 and literal Lean table agree. 1RB0LC_1RC0RA_1LD1LA_1RE1LD_1RZ1RF_0RD1RA
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Safe400.lean d1a2d0c318292c63a03ca186db99a23e20b95841c977e5e96bc43529cfe34019
+'D400.safeEra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D400.safeBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D400.clearEra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D400.eventualContact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D400.contactUnique' depends on axioms: [propext, Quot.sound]
+'D400.splitAtPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D400.renew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D400.blankSeed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D400.haltRequiresLate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Potential400.lean 30b438bae0826acd3d3db1c56cc2f2fbdd987c4488ffff0c600b86a3273a1c3a
+'D400.plusValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D400.plusMark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D400.measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D400.clearInvariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D400.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D400.foldExit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D400.budgetBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D400.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D400.nonhalting' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit400.lean 60732a4c178465e52cba0befd9954aa1e0f03bce30461367fbf3864fdb285d4e
+'Audit400.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. Row 400, no finite number of steps reaches H on the blank integer tape.

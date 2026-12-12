@@ -56,14 +56,19 @@ private theorem power_rel {s : Queue} {L A e : Nat}
   rw [h]
   exact EqM.self _ _
 
-private theorem checked_terms :
-    EqM baseMod massLow (49*originalTotal) ∧
+private theorem transport_mass {x u a : Nat}
+    (h : EqM (2^3072) x (49*u)) (checked : x = massLow) (orig : a = u) :
+    EqM baseMod massLow (49*a) := by
+  subst x u
+  exact h
+
+private theorem checked_terms {s : Queue} {E past vs : List Nat} (w : Witness s E past vs) :
+    EqM baseMod massLow (49*past.sum) ∧
     EqM baseMod fibLow1 (fib (hitLevel+1)) ∧ EqM baseMod fibLow2 (fib (hitLevel+2)) := by
-  have old := totalMod_ok 3072
-  rw [mass_checked] at old
   have f := fibPair_ok baseMod 840 (hitLevel+1) (by decide +kernel)
   rw [fib_checked] at f
-  exact ⟨old,f⟩
+  exact ⟨transport_mass (x:=totalModFor 3072 code) (u:=totalFor code)
+    (totalMod_ok 3072) mass_checked w.total,f⟩
 
 private theorem cancel49 {x y : Nat} (h : EqM baseMod (49*x) (49*y)) :
     EqM baseMod x y := by
@@ -79,8 +84,8 @@ theorem Witness.score_low {s : Queue} {E past vs : List Nat} (w : Witness s E pa
   obtain ⟨e,tr⟩ := w.written.weighted
   obtain ⟨f,_,len⟩ := tr.terminal w.gate w.history
   have eq := score_rel (L:=past.length) (A:=past.sum) w.gate w.residue (by omega)
-  rw [w.level,w.total,w.length] at eq
-  obtain ⟨a,b,c⟩ := checked_terms
+  rw [w.level,w.length] at eq
+  obtain ⟨a,b,c⟩ := checked_terms w
   have residue := ((a.add (EqM.self _ (98*(hitIndex+4)))).add ((EqM.self _ 336).mul c)).add
     ((EqM.self _ 322).mul b)
   have goal := ((EqM.self _ (49*queueScore s)).add residue).trans (eq.trans score_check.symm)
@@ -93,8 +98,8 @@ theorem Witness.power_low {s : Queue} {E past vs : List Nat} {e : Nat}
     (w : Witness s E past vs) (tr : Weighted seed E s e) :
     e % 2^3071 = powerLow := by
   have eq := power_rel (s:=s) (tr.terminal w.gate w.history).2.1
-  rw [w.level,w.total,w.length] at eq
-  obtain ⟨a,b,c⟩ := checked_terms
+  rw [w.level,w.length] at eq
+  obtain ⟨a,b,c⟩ := checked_terms w
   have residue := (EqM.self baseMod (49*(hitLevel-1)+196*(hitIndex+4))).add
     ((EqM.self _ 3).mul ((EqM.self _ 392).add a))
   have val := (EqM.self _ 147).mul (((EqM.self _ 2).mul c).add b)

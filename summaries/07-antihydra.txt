@@ -1,0 +1,21 @@
+07. Antihydra, a balance test and a longer survival estimate
+
+A six-state machine called Antihydra turns a blank tape into a concrete arithmetic question. Start with the integer 8 and a balance of zero. At each step earn two credits if the current integer is even or spend one if it is odd. Then multiply the integer by 3/2 and round down. The machine halts exactly when the balance first goes below zero. Whether that ever happens for 8 remains open.
+
+The literal table, in order of states A to F and symbols 0 then 1, is
+
+1RB1RA_0LC1LE_1LD1LC_1LA0LB_1LF1RE_1RZ0RA
+
+Here 1RB writes a one, moves right and enters B. Z denotes halt. After 11 transitions the tape consists of four adjacent ones with E scanning the zero immediately to their right. At later checkpoints the balance a is the length of a left run of ones, separated by a zero from a right run of length b. The current integer is b+4. Each round removes pairs of ones from the right run and builds groups of three on the other side of the head. What happens to the last two or three ones depends on parity. Only the odd case with an empty left run reaches F on a zero.
+
+This yields an exact way to count transitions up to any proposed failure. When b = 2k+2, a round costs 3k²+18k+2a+26 transitions. When b = 2k+3 it costs 3k²+18k+20 if a is positive, or 3k²+15k+12 if a is zero, including the final transition. These formulas and both directions of the halting criterion are checked by Lean 4.19.0 in dynamics/Antihydra.lean.
+
+The odd-run shortcut needs a correction. For odd y, subtracting one after the update gives exactly 3(y−1)/2. Hence the length of a run of odd values starting at y is the number of factors of two in y−1. The first values are 8, 12, 18, 27, 40 and 60. Using y+1 at 27 predicts two odd steps and a return at 62. In fact only 27 is odd and the return is at 40. An independent simulator in dynamics/verify_reduction.py checked 910 rounds or prehalting rounds, 4,420 individual strips and 35 final actions. After 1,048,576 arithmetic steps the balance is 522,584 and its minimum including the start is zero.
+
+What can we prove for many starting integers at once? Let X be the largest seed considered and m the integer part of log₂ X. Start each seed at zero balance and continue the arithmetic even after a failure. Among all positive seeds through X, only O(X^(1−10⁻⁷)) have negative balance at any time strictly after m and through 2.942m. The fraction of seeds surviving every test from the start through that horizon tends to (3−√5)/2, about 38.2 percent. This is also the chance that a fair coin paying two credits for heads and charging one for tails never pushes the balance below zero.
+
+The first m parity bits are easy to count because every possible word corresponds to one residue modulo 2^m. Later bits are harder. The proof counts how many pairs of seeds agree on a later stretch. Taking differences turns their earlier words into strings with symbols −1, 0 and 1. A number theory result called the Subspace Theorem ensures that suitably chosen portions of such strings determine the rest. A second use of that theorem controls the frequencies in a Fourier sum measuring whether the original integers fit below X. Together the bounds force enough even steps in overlapping stretches to keep the balance positive outside the exceptional set.
+
+The proof is in dynamics/fourier.md. Run python3 -B check_fourier.py from dynamics to verify the numerical inequalities by rational arithmetic. This calculation is separate from the Lean proof of the reduction. The hidden constant in the estimate is ineffective, and even a single exceptional seed could be 8.
+
+A complementary result in dynamics/mixed.md rules out certain simple proofs of permanent safety. A safe set described by the stated periodic, digit and polynomial tests cannot cover an orbit at bounded intervals. Such results narrow the search for a proof. They leave open both the individual machine and the exact value of Busy Beaver for six states.

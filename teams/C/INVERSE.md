@@ -53,28 +53,26 @@ In both cases let W be the sum of weights in a residue, initially 1. The average
 
 **Claim.** Given any positive integer K, from any nonempty residue there is a refinement within H(K) further digits, independently of that residue, with W≥K.
 
-It suffices to select one path and force K distinct continuations at a common depth. In the constructions below arithmetic with odd denominators is just arithmetic modulo powers of 2, using the inverses of the odd denominators. Equivalently work in the 2-adic integers. A parameter with odd denominator specifies one compatible sequence of digits. Only finitely many digits are used. The negative values used for the modular constructions need not be real Turing machine states.
+In fact H(K)=4^(K+1) suffices on both lines. Select one path at the given residue. Negative coordinates below are modular representatives. Arithmetic with odd denominators means taking inverses modulo powers of 2. A fixed parameter with odd denominator thus prescribes any desired finite number of remaining digits. No negative tape size is used in the machine proof.
 
-**447.** At the selected node fix the remaining digits to make a=−5. This is possible since a≡3 mod 4 and the slope is 4 times odd. Let b* be the resulting b. Inverse R can be followed forever at this parameter, keeping a=−5 and decreasing b by 1. After i such steps, if b*−i≡0 mod 2^(L+2), take L's even-right-count predecessor (here L in the exponent denotes the *number of further R steps*). The new pair is (b*−i−5,−4). Its first count differs from −5 by a multiple of 2^(L+2). Hence L more R steps pass, since each halves that difference and the pre-step test is congruence to −5 mod 8.
+The argument will vary the **total number D of inverse steps** taken at the chosen parameter. A single recurrent inverse path allows exits at many different times. For each possible remaining length after exit, the average over D can be computed exactly by Section 2. We count all continuations with their weights, including different histories ending at the same node. Averages add without any assumption of independence.
 
-Choose K distinct lengths starting at 0, each next length equal to L+2^(L+2). For the largest length J choose D≥1+J with
+**447.** From the selected node fix the remaining digits to make a=−5. This is possible since a≡3 mod 4 and the slope is 4 times odd. Write b* for the resulting b. Inverse R can now be followed forever, keeping a=−5 and decreasing b by 1. Put J=ceil(4(K−1)/3). Choose D uniformly from the 2^(J+2) consecutive integers beginning at J+1. For each L from 0 to J take i=D−1−L copies of R. With C=b*−i there are the following ways to leave the recurrent path.
 
-    D ≡ b* + 1 + J  mod 2^(J+2).
+* If C≡0 mod 4, take the low predecessor (C−5,−4), of weight 2.
+* If C≡2 mod 4, take the low predecessor (C−3,−5), of weight 1.
+* If C is odd, count no exit at this time.
 
-It is enough to take D≤1+J+2^(J+2). The same congruence with every smaller chosen length in place of J holds by nesting. Putting i=D−1−L gives K continuations of total length D with different first departures from the R path.
+For each fixed L, C runs uniformly modulo 2^(L+2). Conditioned on either specified residue mod 4, the first coordinate of the exit pair varies by multiples of 4 with a uniform free parameter mod 2^L. Its second coordinate is constant. These are exactly the slope conditions of Section 2, including zero slope for the second coordinate. Hence the average weight after the remaining L steps equals the exit weight. The unconditional contribution for this L is (2+1)/4. Histories at different L differ in the time of their first low step. Including the all-R path of weight at least 1, the average total at depth D is at least 1+3(J+1)/4≥K. We may take H_447(K)=J+2^(J+2).
 
-**32.** If k=0 first choose a digit giving a k=1 predecessor, possible by the counts. From k=1 fix the remaining digits to make m=−12, possible since the m slope is twice odd. Let b* be the resulting b. Inverse L with r=0, j=1, q=−4 keeps m=−12, k=1 and decreases b by 2. After i such steps leave this path in one of two ways.
+**32.** If k=0 first choose a digit giving a k=1 predecessor, possible by the counts. From k=1 fix the remaining digits to make m=−12, possible since the m slope is twice odd. Write b* for the resulting b. Inverse L with r=0, j=1, q=−4 keeps m=−12, k=1 and decreases b by 2. After i such steps leave this path in one of two ways.
 
 * For b* even, choose r=1, j=0, q=−4. The new state is (−11,0,b*−2i−2). Set ℓ=1.
 * For b* odd, choose r=2, j=1, q=−4 reaching (−10,1,b*−2i−2). Then r=0, j=0, q=−3 reaches (−9,0,b*−2i−3). Set ℓ=2.
 
-The exits have k=0 and even last count v=b*−2i−ℓ−1. From there L more inverse R steps with j=0 pass if v≡−2/3 mod 2·4^L. Indeed v↦(v−2)/4 fixes −2/3 and divides the error by 4. Before every such step v≡2 mod 8, which is exactly the j=0 test with even predecessor count.
+In each case the exit has k=0 and even last count v=b*−2i−ℓ−1. Choose D uniformly from the 4^K consecutive integers beginning at ℓ+K. For each L from 0 to K choose i=D−ℓ−L. Then v varies uniformly over even residues modulo 2·4^L, with constant first coordinate. By the slope conditions in Section 2, the average weight of all continuations after L more inverse steps is 1. These exits have different first departure times. Their contributions alone give average at least K+1. Including at most one initial digit to get k=1, the maximum required length is at most 4^K+K+2.
 
-Choose K lengths starting at 0, each next length L+4^L. For the largest J choose D≥ℓ+J with
-
-    D ≡ (b*+ℓ−1)/2 + J + 1/3  mod 4^J.
-
-The halved term is integral at 2 by the parity choice. One can take D≤ℓ+J+4^J. By nesting, with i=D−ℓ−L the required v congruence holds for each length. Again the histories differ at their first departure. Include at most one initial digit to get k=1.
+In each case at least one of these lengths realizes weight at least K. All choices at that length depend on just that many digits of the original parameter. For 447, J≤2K−1 and J+2^(J+2)≤4^(K+1). For 32, 4^K+K+2≤4^(K+1). This proves the common bound.
 
 ## 4. A finite counting argument
 
@@ -86,4 +84,4 @@ Of the remaining residues with positive W, at least a fraction B^(−H(K)) of th
 
 Take d arbitrarily large, then K arbitrarily large. The fraction tends to zero. For fixed d, apart from n<B^d, all candidates in the theorem lie in the surviving residue classes mod B^d. The fraction in an arbitrary interval of length N is at most their periodic density plus 2B^d/N. Let N tend to infinity and then d tend to infinity. This proves the theorem.
 
-The displayed general rate is extremely weak. The accompanying finite computation is much sharper at moderate depths. The claim and the counting argument apply to the enlarged inverse trees with all Euclidean guards discarded. They do not require calling a negative modular representative a reachable tape or assuming that different branches see independent digits.
+For instance, choose K=floor(log_4(log_B d)/2) for sufficiently large d. Then H=4^(K+1)≤4√(log_B d), so the second term is at most exp(−floor(d/H) B^(−H)), eventually smaller than 1/K. This gives a surviving fraction O(1/log log d). The asymptotic rate is weak. The accompanying finite computation is much sharper at moderate depths. The claim and the counting argument apply to the enlarged inverse trees with all Euclidean guards discarded. They do not require calling a negative modular representative a reachable tape or assuming that different branches see independent digits.

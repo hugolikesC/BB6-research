@@ -1,0 +1,33 @@
+Two six-state machines and a test for an exceptionally long reverse history
+
+Two entries in the 29 November 2026 list of 515 six-state holdouts turn out to share one arithmetic problem. They start at different points, so a solution for one need not decide the other. Both remain open here.
+
+Line 446 starts at (1,9) and has table
+1RB1RC_1LC1LC_1RE0LD_1LB1RF_---1RA_0RD1RD
+
+Line 468 starts at (4,2) and has table
+1RB1RB_1LC0RE_---1LD_0RA1LB_1RA1LF_0LE1LE
+
+Write the current pair as (m,n). If m exceeds n, subtract n from m and triple n. Call this move A. If n exceeds m by at least two, replace m by 3m+1 and n by n−m, using the old values. Call this B. Either machine halts exactly when its pair reaches (t,t+d), with d equal to 0 or 1. The proof starts from the blank tape and accounts for the sweeps between checkpoints. One arithmetic move can stand for many machine steps.
+
+Our strongest verified obstruction asks how far one can go backwards from a possible stopping point. From (x,y), A can be undone only when 3 divides y. Its predecessor is (x+y/3,y/3). B can be undone only when 3 divides x−1. Set u=(x−1)/3 and take (u,y+u). Sometimes both choices work. We allow even predecessors outside the machine’s usual range, making the test more generous. The coordinate sum falls at every step. Let D be the greatest length of any such integer reverse history from (t,t+d).
+
+A halt from either start would require t at least 2, D at least 180 and
+
+t^83 < 3^(20D).
+
+Equivalently, D must exceed 4.15 times the base-3 logarithm of t. Proving the opposite inequality for all remaining candidates would settle both machines at once. An exception alone would still need a legal path back to an assigned start.
+
+The key is to control forward growth and reverse divisibility together. Take 33 times the larger counter plus 43 times the smaller, then add 109. This quantity grows by a factor of at most 43/33 per move. Apply the bound after 64 checked moves and use 43^83 < 33^83 times 3^20. A hit after k moves then has t^83 < 3^(20k). And k cannot exceed D.
+
+Each prescribed reverse letter fixes one more base-3 digit of t, starting with the units digit. After j letters there is just one possible remainder modulo 3^j for that word and diagonal. So the last 20k/83 letters, rounded up, determine the whole terminal integer. Every further digit demanded by the rest of the reverse word must be zero.
+
+This gives a finite search that branches over words instead of scanning every integer. Both diagonals passed the stronger test 3^D < t^4 for every t from 2 through 22,876,792,454,960. The largest depth found was 76. At t=2187 on the equal diagonal the depth is 27, so the coefficient 27/7 in a logarithmic upper bound would be tight there.
+
+Two separate acceptance checks also verified 67,108,864 arithmetic moves from both starts and tested the endpoints. A later hit needs t greater than 10 raised to the power 6,190,027 and D greater than 4.15 times the base-3 logarithm of t plus 13,264,131.
+
+The Lean kernel checked the raw implications and the inverse replay criterion. The long computations and finite search used exact integers outside Lean. A general quadratic upper bound on D in the digit length still leaves a gap to the required linear bound.
+
+A separate written argument in teams/B/automatic.md and teams/B/automatic-bases.md rules out a broad way of proving safety. Suppose a finite automaton reads two positive counters digit by digit in the same fixed base, matching place values. No nonempty set it recognizes can both avoid the two stopping diagonals and contain the next pair for every pair it accepts. This obstruction concerns the form of a proof. Both starts still need a decision. It has finite stress tests and awaits independent review.
+
+See deciders/ternary/obstruction.md, teams/B/Depth.lean, teams/B/Digits.lean and teams/B/Blocks.lean. Run sh verify.sh lean from teams/B to check all four local proof files. Proofs, test commands and source credits are in teams/B/RESULT.md.

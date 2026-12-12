@@ -38,7 +38,7 @@ def baseMod : Nat := 2^3072
 
 {defs}
 
-theorem mass_checked : totalMod 3072 = massLow := by decide +kernel
+theorem mass_checked : totalModFor 3072 code = massLow := by decide +kernel
 
 theorem fib_checked : fibPair baseMod 840 (hitLevel+1) = (fibLow1,fibLow2) := by
   decide +kernel

@@ -22,7 +22,7 @@ MODULES = [
     )
 ] + [ROOT / 'dynamics' / 'Antihydra.lean'] + [
     HERE / (name + '.lean') for name in (
-        'Snapshot', 'Raw', 'Samples', 'Gaps', 'Checkpoints',
+        'Snapshot', 'Raw', 'Samples', 'Gaps', 'Checkpoints', 'Literal',
     )
 ]
 REQUIRED = {
@@ -35,6 +35,10 @@ REQUIRED = {
     'RawReview.Printed.matches468', 'RawReview.start33', 'RawReview.exact33',
     'RawReview.start446', 'RawReview.start468', 'RawReview.stop446',
     'RawReview.stop468', 'RawReview.sampled446', 'RawReview.sampled468',
+    'RawReview.Printed.trace', 'RawReview.Printed.line33', 'RawReview.Printed.first33',
+    'RawReview.Printed.line446', 'RawReview.Printed.line468',
+    'RawReview.Printed.outside446', 'RawReview.Printed.outside468',
+    'RawReview.Printed.noInvariant446', 'RawReview.Printed.noInvariant468',
     'GapReview.no_thin', 'GapReview.gaps', 'GapReview.miss446', 'GapReview.miss468',
 }
 STANDARD = {'propext', 'Quot.sound', 'Classical.choice'}

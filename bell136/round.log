@@ -1,0 +1,3 @@
+'Bell136.cancel' depends on axioms: [propext, Quot.sound]
+'Bell136.batch' depends on axioms: [propext, Quot.sound]
+'Bell136.no_early_halt' depends on axioms: [propext, Quot.sound]

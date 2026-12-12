@@ -1,0 +1,25 @@
+The search for late halts and a limit on nonhalting proofs
+
+A six-state Turing machine can run for an enormous time before reaching the one transition that stops it. Two entries in the 29 November 2026 bbchallenge list of 515 machines remain open. For each, we verified a shortcut to the exact stopping test and proved a restriction on what an infinite run could look like.
+
+Line 32
+1RB0LE_1LC1RA_1RA1LD_0LC0LA_0RE1RF_0RC---
+
+Line 447
+1RB1RF_0LC0RF_1RD1LC_---0LE_0RC1LF_1RA0LE
+
+At certain points the entire tape can be described by a few nonnegative integers. On 447 the head in state A sees a block of b+1 ones, with a ones to its left. Seven transitions from blank give a=1 and b=0. The machine stops during the next return exactly when b=a+2. On 32 the head in state C has m ones and k copies of 10 to its left and b ones starting at the head. Two transitions from blank give m=k=0 and b=2. A repeated sweep consumes three left ones and one right one while adding two copies of 10. Grouping those sweeps with the following turn gives a single return. It halts exactly when m=2, k=0 and b≥2.
+
+The untimed reductions were known from Google DeepMind’s cryptids project. Our standalone Lean 4.19 proofs verify the raw moves, the exact transition costs including the final halt, and both directions of the equivalence between a blank-tape halt and reaching a stopping test. The proof files are teams/C/Timed.lean and teams/C/Bridge.lean. A separate interpreter checked 9,684 tape configurations including 73 deliberate halting examples.
+
+The search combines several returns at a time. A table predicts the effect of a sequence of branches. Exact integer inequalities guarantee the sequence stays clear of all exceptional cases. If the check fails, the program takes one complete return directly. This lets a single processor search trillions of returns. On 32 two implementations agreed every ten billion returns through 70 billion.
+
+We have seen no halt through 1,020,000,000,000 returns on 32 and 1,600,000,000,000 on 447. Bounds on the growth of the tape and the cost of long sweeps put these prefixes beyond 10^32 and 10^33 raw transitions respectively. These finite searches run in C++ outside Lean. Neither gives a lower bound for BB(6) without a proof that the machine eventually halts.
+
+We also ran the rules backwards. Even allowing many different starting configurations, the fraction of possible stopping parameters with a sufficiently long finite history tends to zero uniformly over long intervals. At modulus 2^24 the necessary filters leave 1,167,028 residue classes on 32 and 1,932,878 on 447 out of 16,777,216 each. The argument in teams/C/INVERSE.md counts histories with integer weights whose average is preserved as each new digit is revealed. A sparse set can still contain the actual answer.
+
+The strongest structural result concerns safety proofs. Every open range of tape proportions contains arbitrarily large configurations that halt, even after fixing compatible integer remainders. A safe region defined by finitely many polynomial comparisons and congruences could therefore approach only finitely many directions at large sizes. We proved that an infinite orbit on either machine must approach infinitely many directions.
+
+For 447 a parity argument rules out a cycle of directions. For 32 a finite set of directions would force the tape counts to repeat a pattern with fixed increases. We ruled out every such pattern. A direct test covers 1,465,018 short branch patterns. For larger periods, the number of possible integer offsets and their total growth must satisfy incompatible bounds. A separate checker verified 62,615 thresholds over 214 denominator intervals. This is a computer-assisted mathematical proof.
+
+The remaining question is whether either blank start ever reaches its stopping test. See teams/C/RESULT.md for the rules, sources and commands, teams/C/CHECKS.md for verification, and teams/C/OBSTRUCTION.md and teams/C/PACKING.md for the two safety proofs.

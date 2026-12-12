@@ -1,0 +1,41 @@
+The shift-overflow counter on line 400 never halts
+
+Start this six-state machine on a tape of zeros, in A at cell zero.
+
+1RB0LC_1RC0RA_1LD1LA_1RE1LD_---1RF_0RD1RA
+
+This is line 400 of the 29 November 2026 list of 515 BB(6) holdouts. The only halt occurs if E reads 0. Lean has checked that this never happens, even between the checkpoints used in the proof.
+
+The machine behaves like a binary counter interrupted by shifts. An extra bit can move the counter out of alignment. The challenge is to show that the machine always restores alignment in time and leaves a counter that can survive the next shift. Two integer calculations control this process.
+
+Reading to the right, write a = 01, d = 0111, e = 1111, Z = aa and S_k = a^(2k+2)d for k ≥ 0. Exponents on words mean repetition. A normal word W consists of d, e and separator blocks S_k, ending in one or more Z blocks. Unwritten cells are zero. Define a numerical value A(W), distinct from the state A.
+
+A(Z) = 1 and A(Z^l) = 0 for l ≥ 2
+A(dW) = 2A(W) + 1
+A(eW) = 2A(W)
+A(S_k W) = floor(A(W)/2^k)
+
+An ordinary carry adds exactly one. The proof starts with short runs of the actual table. At a separator S_k, one carry produces 2^k carries on the suffix. Dividing by 2^k in the value formula cancels this multiplication, even with rounding. Induction handles any finite nesting of separators.
+
+At a checkpoint the head is in C on a zero, everything to the left is blank, and the right word is a^(2h)dW. Put b = 2^(h−1) for h ≥ 1. The invariant is
+
+b−1 ≤ A(W) < 3b.
+
+At value zero, W must begin with at most two e blocks followed by a separator or a terminal run of at least two Z blocks. This extra condition prevents a long string of e blocks from delaying realignment. After 2,727 raw steps the blank machine reaches h = 4, W = S_1 d^4 Z, b = 8 and A(W) = 15. The head is then at position −15.
+
+The shift first clears leading separators. The result has right word a^m d M, where M contains a displaced bit. Extend the digit rules to a marked value F by assigning 1T the value 2A(T) and 0T the value 2A(T)+1 at the extra bit. With K = ceil(m/2) and B = 2^K, the scan proves F ≥ 8 and 8F < 11B. Either 2F ≤ B, or m is even and 8(F+1) ≥ 9B.
+
+Let j count successful shifted carries before the next excursion restores alignment. Let p be the value of the aligned word it returns. An induction tracking both a word and its next carry gives a power of two r with
+
+r ≤ j+1 < 2r,   r divides F+j+1,   3r < 2F,
+4pr² ≤ F+j+1+3r.
+
+Since 3r < 2F < 11B/4, the power of two r is smaller than B, so r ≤ B/2. If r < B/2 then j < B/2. In the tight case r = B/2, the small branch 2F ≤ B is impossible. The multiple F+j+1 of B/2 is less than 5B/2, hence at most 2B. Subtracting F+1 ≥ 9B/8 proves 8j ≤ 7B. Thus the realignment fits inside the available B attempts. The same estimates control how large the returned counter can be.
+
+The return path reads the K binary digits of j from low to high. A one doubles the current value. A zero reduces it to at most half rounded up. Tracking the last one and the zeros above it restores the checkpoint bounds. The estimate on j also limits the leading run of ones in its K-bit expansion to three, which restores the special zero condition. The proof treats j = 0 separately.
+
+Each cycle takes a positive finite number of steps. Hence nonhalting checkpoints occur arbitrarily late. A halt would be permanent, contradicting those later checkpoints.
+
+Lean 4.19.0 checks the complete argument with Std. From the repository root run sh teams/D/check400.sh. Safe400.lean and Potential400.lean in teams/D prove the transition rules and recurrence. Audit400.lean separately encodes the table, proves it prints as the identifier above and verifies each step on a tape indexed by all integers. The final theorem is Audit400.classification. Its axiom report lists only propext, Classical.choice and Quot.sound. See teams/D/Classification400.md for the derivation.
+
+This resolves one machine. It leaves the exact value of BB(6) open.

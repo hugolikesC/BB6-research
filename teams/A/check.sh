@@ -22,6 +22,8 @@ if [ "${1-}" != --lean-only ]; then
     python3 -B test_words.py
     python3 -B test_classes.py
     python3 -B scale_check.py
+    python3 -B check_entropy.py
+    python3 -B test_entropy.py
     python3 -B test_pairs.py
     python3 -B test_phases.py
     python3 -B test_raw.py

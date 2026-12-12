@@ -1,0 +1,19 @@
+{
+  "automata": {
+    "graphs": 4096,
+    "distinct_closures": 256,
+    "empty_subset_reached": 1104,
+    "longest_shortest_absent": 3,
+    "charging_tests": 27795
+  },
+  "variable_credit_exits": 384,
+  "carry_checks": 89040,
+  "composed_steps": 4800,
+  "reset_clock": {
+    "reset_steps": 94054,
+    "nonzero_lookahead": 54600,
+    "arrival_columns": 824,
+    "hits_one_per_row_and_column": 67213,
+    "distinct_leading_occurrences": 11760
+  }
+}

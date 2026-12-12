@@ -1,8 +1,8 @@
 # Six-state Busy Beaver research
 
-**Two halting results on the 515-machine list, a verified reconstruction of the record holder, and work on the remaining cases.** The exact values of both BB(6) and Σ(6) remain open in this investigation.
+**Two halting results and one nonhalting proof on the 515-machine list, a verified reconstruction of the record holder, and work on the remaining cases.** The exact values of both BB(6) and Σ(6) remain open in this investigation.
 
-[Mathematical report](REPORT.md) · [Proof package for line 295](certificates/BB6-295-proof.zip) · [Machine ledger](frontier/ledger.csv) · [Research index](INDEX.md)
+[Thirteen summaries](summaries/README.md) · [Mathematical report](REPORT.md) · [Proof package for line 295](certificates/BB6-295-proof.zip) · [Machine ledger](frontier/ledger.csv) · [Research index](INDEX.md)
 
 The main case study uses a queue of integers encoded in repeating tape words. One part of the computation writes entries. Another consumes them in order. We prove which entries can be skipped without changing the first successful halt test, then connect that test to the literal six-state transition table. The [joint derivation](review/family/README.md) explains why a different blank start on the same graph needs a different calculation.
 
@@ -10,6 +10,7 @@ The main case study uses a queue of integers encoded in repeating tape words. On
 |---|---|---|
 | [Line 295](proof295/Solved295.lean) | Halts. Lean 4.19 verifies the first halt and [bounds the final population](proof295/score/Result295.lean). | [Verification instructions](review/readme295.md) and [first-halt build log](review/Solved295.log) |
 | [Line 125](proof295/variants/PROOF.md) | Halts by two computer-assisted arithmetic arguments. The full formal replay is in progress. | [Arithmetic cross-check](review/family/crosscheck.py) |
+| [Line 400](teams/D/Classification400.md) | Never halts. The proof covers every natural step count on a blank integer tape. | [Lean package](certificates/BB6-400-proof.zip) and [fresh verification](review/clean400.log) |
 | [Line 135](proof295/variants/phase135/SUPER.md) | Finite prefix longer than $2^{2^{2^{1048576}}}$ transitions. Ultimate behavior unknown. | [Integer verifier](proof295/variants/phase135/super_prefix.py) |
 | [mxdys record holder](champion/PROOF.md) | Exact runtime and score, including tower bounds. | [Lean proof](champion/Champion.lean) |
 | [Antihydra](dynamics/README.md) | Exact equivalence to a parity balance condition. The sign in a proposed acceleration needed correction. | [Lean reduction](dynamics/Antihydra.lean) |

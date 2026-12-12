@@ -76,12 +76,13 @@ def long(t):
     return s+3*z-t
 
 
-print('Lower bounds in millionths of m')
-for t in s,Q(1):
-    v = short(t)
-    print('single',t,int(v*10**6))
-    assert v>Q('.3')
-for t in Q(1),Q('1.645'):
-    v = long(t)
-    print('overlap',t,int(v*10**6))
-    assert v>Q('.00015')
+if __name__ == '__main__':
+    print('Lower bounds in millionths of m')
+    for t in s,Q(1):
+        v = short(t)
+        print('single',t,int(v*10**6))
+        assert v>Q('.3')
+    for t in Q(1),Q('1.645'):
+        v = long(t)
+        print('overlap',t,int(v*10**6))
+        assert v>Q('.00015')

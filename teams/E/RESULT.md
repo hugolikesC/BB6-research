@@ -116,9 +116,21 @@ use this to prove two additional restrictions.
    prefixes. Approximation to the logarithmic rotation then counts
    possible hits. An elementary logarithmic saving also follows.
 
-The relations need not be inductive. These bounds rule out even a
-finite family of such safe tests used at checkpoints with bounded gaps.
-The context-free digit result in item 1 requires an odd base for \(x\).
+3. [Theorem R](asynchronous.md) treats **asynchronous** finite-state
+   relations. The tapes can pause separately and the auxiliary
+   word may name credit by any fixed function. With \(O(\log(t+2))\)
+   auxiliary symbols these cannot cover the seed at checkpoints
+   of bounded spacing. In binary the sum of required lengths plus
+   one, each capped at \(N\), is \(\Omega(N^{\log_2 3})\) over any
+   \(N\) consecutive states. A digit word missing from all paths
+   silent on the auxiliary tape charges every occurrence in the
+   counter to a bounded number of auxiliary symbols. A clock
+   started separately for each digit band gives a uniform bound
+   for every base.
+
+The relations need not be inductive. The context-free digit result
+in item 1 requires an odd base for \(x\). The asynchronous result
+assumes that every pair accepted by the graph is safe.
 
 ## Machine connection and remaining gap
 
@@ -175,6 +187,7 @@ Without that optional file it warns and skips only that lookup.
 | Bad lifts, six matrix examples, pumped identities and leading-word counts | [check_certificates.py](check_certificates.py) and [output](certificate-output.json). A second seed matching 65,536 tests fails at 98,248 by the exact lift calculation. |
 | Graph decomposition, periodic endpoints on cuts, joint heights, shift spaces and both rank cases | [check_effective.py](check_effective.py) and [output](effective-output.json). 1,861 words and 3,319 cuts. |
 | Triangle counts and geometry including threshold ties and a clipped final piece, orbit maps and trigram witnesses | [check_packing.py](check_packing.py) and [output](packing-output.json). 260,960 strip cells, 92,388 inputs with binary witnesses and 3,864 map checks in six bases. |
+| Silent paths, variable-credit refinements, predecessor carries and translated clocks | [check_asynchronous.py](check_asynchronous.py) and [output](asynchronous-output.json). All 4,096 two-state binary graphs with empty moves, 89,040 carry checks and 94,054 reset steps. |
 
 Only the stated Lean portions are kernel-checked. The asymptotic
 arguments are written proofs. The finite scripts test identities,

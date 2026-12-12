@@ -1,0 +1,27 @@
+04. A verified run beyond an enormous finite threshold
+
+Line 135 of the 515-machine snapshot starts on a blank tape and executes strictly more than
+
+2^(2^(2^1048576))
+
+ordinary Turing machine transitions before it can possibly halt. This is an unconditional finite result about the machine
+
+1RB1LC_1LA1LD_1LD0LC_0LE0RD_1RA1LF_1RC---.
+
+The six groups give the actions for states A through F on zero and one. The final three dashes denote the halting action. There is no assumption here that the machine ever reaches it. A long computation by itself supplies no Busy Beaver lower bound. That would also require a proof that the machine eventually stops.
+
+To appreciate the scale, imagine recording only the number of binary digits needed to write the duration. Then record only the number of binary digits needed to write that first count. Even the second count exceeds 2^1048576, an integer with more than 315,000 decimal digits.
+
+The first simplification is a symmetry. Reflect the tape, rename the states and start the shared machine of line 295 in D. This reproduces line 135 one transition at a time. After 60,454 steps the tape can be read as a queue of four positive integers, oldest first, with values 3, 6, 12 and 28. Its level is 1 and its working register is 5. Lean verifies both the reflection and this exact starting point.
+
+The queue is useful because the machine produces data much faster than it consumes it. Each update writes new entries at the back. A reader can follow the oldest entries and ignore subsequent writes while a known prefix remains available. Its two control numbers are a level and a delay counting pending tests. The tested thresholds are given by Fibonacci numbers. Starting with F(0) = 0 and F(1) = 1, each new Fibonacci number is the sum of the preceding two. The basic threshold at level r is F(r+3)−2.
+
+A newly written entry is close to 1, 3 or 7 times the current sum of the queue. The next sum is correspondingly close to 2, 4 or 8 times the previous sum. Factoring out powers of two therefore leaves a small, explicitly bounded error. Entries of multiplier 7 need special attention because they can reach a halting comparison. The initial calculation checks all twelve such entries written through level 1,200. The next one is written at level 588,414,656. Counting how many entries must already have been produced by then gives a very long interval with only multipliers 1 and 3.
+
+There is a catch. The ordinary queue rules omit a handful of exact equalities close to Fibonacci thresholds. Even a very accurate decimal approximation could miss one equality in a sufficiently long run. The proof handles all possible positions together. It computes a new reference sum at entry count 750,001. This integer has 1,124,985 binary digits. The question then reduces to how close two families of logarithms can come to integers.
+
+A continued fraction suggests one integer multiplier for both families. The verifier checks the resulting inequalities directly, with integer square roots and arithmetic-geometric means bounding the logarithms at 2,097,440 bits of precision. The smaller of the two distances exceeds the required error allowance by a factor of more than 106,432. That excludes every omitted equality through the first 2^1048586 original entries. The ordinary halting threshold is also unreachable there.
+
+Finally, an exact count of register changes bounds the growth of the live queue. At the last certified checkpoint the tape holds more ones than the displayed duration threshold. Each raw transition can add at most one marked cell, so reaching this checkpoint from blank proves the stated time bound.
+
+See proof295/variants/phase135/SUPER.md for the entire argument. In that directory run python3 -B super_prefix.py with assertions enabled. With gmpy2 installed, set BB6_USE_GMP=1 to speed up the same integer operations. The final inference combines a paper proof and executable arithmetic with Lean verification of the underlying machine rules.

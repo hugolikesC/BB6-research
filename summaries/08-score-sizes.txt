@@ -1,0 +1,21 @@
+08. Counting the ones on two enormous tapes
+
+Imagine writing a number, counting its digits, then counting the digits of that count. For 12,345 the two counts are 5 and 1. For the number of ones left by the six-state machine on line 295 of the holdout list, even the second count is a 251-digit number. For line 125 it is a 3,890-digit number. The two counts describe the scores of specific machines running from a blank tape. Each score includes the one written on the final transition into the halt state.
+
+The second decimal count for line 295 begins 12972003207440276355 and ends 42671663326252571618. For line 125 it begins 64019742799640659753 and ends 01057825807356261876. The complete integers appear in proof295/score/scales.json and proof125/score/scales.json. Both files also give the corresponding counts in base two. Written in decimal, these second binary counts have 251 and 3,891 digits respectively.
+
+The proof starts by grouping tape patterns into a queue of numbers. A queue works like a line at a shop. New entries join the back and the oldest entry is served first. A machine may change that first entry before removing it. Once the machine reaches the condition that forces a halt, the unread entries are exactly the untouched end of the original list. This distinction matters because many numbers were added to the queue but never used to make a decision.
+
+Each group of tape operations adds one, two or four numbers to the queue. Give those groups weights 1, 3 and 6 respectively, and call the total weight w. Two accounting identities turn the final queue level, the number of entries read and their original sum into an exact value of w. The score has exactly w + 10 binary digits for line 295 and w + 11 for line 125. In these formulas each machine has its own w.
+
+Why can we identify actual digits so early? Every further group roughly multiplies the queue sum by two raised to its weight. We can bound the accumulated error by tracking where the entries sit in the queue. Older entries get more weight because they may leave sooner. The estimate covers every later operation through the final tape count. Once the upper and lower estimates agree on a string of initial binary digits, no allowed continuation to the halt can change those digits.
+
+For line 295 the first 3,072 generated entries already determine the first 3,048 score bits. For line 125 a checkpoint after 20,480 generated entries fixes the first 20,439 bits. The file proof125/score/leading125.hex stores this prefix in hexadecimal. The calculation also checks that rounding near a power of two cannot change the predicted length.
+
+The decimal conversion uses exact comparisons of integer powers. A small error in an ordinary floating-point logarithm would lose thousands of digits of the answer. Lean checks an upper and a lower bound for a large power of ten against powers of two, then proves that both bounds force the same digit count. The separate script proof295/score/verify_scales.py checks both sets of numerals using repeated integer squaring.
+
+For line 295 the proof in proof295/score/Result295.lean connects the exact counts to the first halt on the actual tape. The leading bits are certified in teams/G/gscore/Digits.lean. For line 125 the corresponding calculation in proof125/score/Details125.lean takes the exact stopping point as input. Its independent replay is the remaining step in the Lean assembly.
+
+A separate calculation for line 125 works from the other end of the number. It recovers the last 3,072 score bits by keeping remainders after division by 2^3072. The script proof125/score/low125.py checks the result in two ways. One uses 55,462 groups of tape operations.
+
+These scores give lower bounds on running time too. One step adds at most one marked cell. The scores exceed 2^(2^(10^250)) and 2^(2^(10^3890)), respectively. This says nothing about whether another machine can run longer or leave more ones. The maxima over all six-state machines remain separate questions.

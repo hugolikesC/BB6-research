@@ -54,7 +54,7 @@ if '--extract' in sys.argv:extract()
 data=json.loads((src/'evidence.json').read_text())
 assert hashlib.sha256((src/'515.txt').read_bytes()).hexdigest()==data['inputs']['515.txt']
 E=data['evidence']
-targets={53:'sweep and gap countdown',316:'sweep and gap countdown',512:'sweep and gap countdown',446:'two positive counters',468:'two positive counters',33:'3/2 map plus credit',
+targets={400:'shift-overflow counter with bounded checkpoint valuation',136:'two-stack integer sweeps, A start',472:'two-stack integer sweeps, D start',481:'two-stack integer sweeps, C start',53:'sweep and gap countdown',316:'sweep and gap countdown',512:'sweep and gap countdown',446:'two positive counters',468:'two positive counters',33:'3/2 map plus credit',
      125:'Fibonacci queue, reflected C start',295:'Fibonacci queue, A start',135:'Fibonacci queue, reflected D start'}
 obs=list(csv.reader((base/'tested.tsv').open(),delimiter='\t'))
 assert [p[0] for p in obs]==H
@@ -86,6 +86,16 @@ for i,m in enumerate(H,1):
         verdict='halts, kernel-checked first halt'
         evidence+=' proof295/Solved295.lean review/Solved295.log'
         note='Check upper bound on raw time and exact score'
+    if i==400:
+        assert not flags and m=='1RB0LC_1RC0RA_1LD1LA_1RE1LD_---1RF_0RD1RA'
+        verdict='never halts, kernel-checked on integer tape'
+        note='Closed recurrence from the blank tape. Independent fresh replay passed.'
+        evidence='teams/D/Classification400.md teams/D/Audit400.lean review/clean400.log certificates/BB6-400-proof.zip'
+    if i in (136,472,481):
+        note='Prove perpetual avoidance of D scanning 0010 or find first encounter'
+        evidence='bell136/README.md bell136/Round136.lean'
+    if i==135:
+        evidence='proof295/variants/phase135/SUPER.md'
     if i==135:note='Determine whether a multiplier-7 output reaches the gate or prove avoidance'
     raw=obs[i-1]
     assert raw[1]=='10000000' and raw[2]!='Z'

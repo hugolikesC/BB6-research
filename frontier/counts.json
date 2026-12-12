@@ -41,9 +41,10 @@
     478
   ],
   "local_verdicts": {
-    "unresolved here": 513,
+    "unresolved here": 512,
     "halts, computer-assisted proof": 1,
-    "halts, kernel-checked first halt": 1
+    "halts, kernel-checked first halt": 1,
+    "never halts, kernel-checked on integer tape": 1
   },
-  "without_external_or_local_verdict": 483
+  "without_external_or_local_verdict": 482
 }

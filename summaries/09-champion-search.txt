@@ -1,0 +1,23 @@
+How far must a new six-state Busy Beaver be from the record?
+
+Changing any one, two, three or four instructions of the mxdys machine cannot improve its running time or its final number of ones. The search accounts for every one of 167,308,704 changed tables in these four shells. Exactly 31,781,426 halt and 135,527,278 run forever. This is a finite exclusion theorem around one particular machine. The global values of BB(6) and Σ(6) remain open.
+
+The centre of the search is
+1RB1RA_1RC1RZ_1LD0RF_1RA0LE_0LD1RC_1RA0RE
+
+Each group gives the instructions for reading 0 and 1 in one state, from A through F. For example, 1RB writes 1, moves right and enters B. We start in A on a two-way infinite blank tape and count the last move into Z. A change replaces one whole instruction. All four immediate halts have the same timing, and writing 1 maximizes the final score. We therefore write 1RZ for every halt. This leaves 25 possible instructions per slot. To change k slots, choose them among the twelve and choose one of 24 replacements for each. The count includes machines with several halts or none.
+
+At distance one, 83 of 288 tables halt. The longest run takes 6,225 steps and the highest score is 66. At distance two, 8,493 of 38,016 halt. One table wins both measures with 1,191,389,403,578 steps and 135 ones. A checker verifies that run by reusing earlier pieces only after matching every cell read in the piece and the incoming state. At distance three, 615,099 of 3,041,280 halt. Different machines attain the maxima of 49,389 steps and 98 ones.
+
+Distance four accounts for 164,229,120 tables. Exactly 31,157,751 halt. The unique winner for both measures is
+1RB0LF_1RC1RZ_1LD0RF_1RA0LE_0LD1LD_0RD0RB
+
+Dahoas had already proved this machine halts in BusyCoq pull request 19. Our calculation gives exact expressions for time and score. It groups tape digits into tokens, computes the cost of all carries through a counter, then follows the overflow into the next round. After nine rounds and one last saturation, a suffix takes 897 steps. The score exceeds 2 to the power 1,535. Both time and score are below a tower of 24 twos, far below the record. Direct simulation agrees through the first round at step 52,171,735.
+
+How can so many tables be checked? The fourth-shell search branches on a new instruction only when the head first needs it. A successful proof that never reads an unfilled slot applies to every allowed filling. The program counts those fillings exactly. Some infinite runs repeat a configuration. Others repeat a segment farther along the tape, with every cell that could affect the next copy still matching. A more general check builds a finite set of possible tape descriptions, proves that it contains the start and is closed under every move, and verifies that none can halt.
+
+The first pass leaves 214,347 tables unresolved after 4,096 steps and the initial proofs. Replacing every unused instruction by a halt makes avoiding a halt harder. Proofs for these stricter machines settle 214,132 tables. The remaining 215 are checked individually, including 44 halters. A timeout never counts as a proof of an infinite run.
+
+The ranking has a further check. The runner-up in the fourth shell takes 28,733,857,691 steps and leaves 235,447 ones. A fast proof treats lengths of identical runs of bits as variables and verifies a whole range of lengths at once. A second implementation also executed all 28,733,857,691 individual moves. Both time and final score agree exactly. Such cross-checks help catch mistakes in how an accelerated calculation counts steps, including the very last move.
+
+For the full argument, table identifiers and rerun commands, start at teams/F/RESULT.md. The main checks are teams/F/proof.py, teams/F/audit.cpp and teams/F/shellfour.py. The two extra induction proofs are in teams/F/Returns.lean and the digit counter is in teams/F/Decimal.lean. The huge winner's derivation and exact integers are in teams/F/OVERFLOW.md and teams/F/overflow.expr.

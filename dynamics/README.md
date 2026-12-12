@@ -1,6 +1,6 @@
 # Antihydra from the transition table
 
-**The proposed odd-run formula in the brief is false already at the starting seed.** The correct acceleration subtracts 1 before removing powers of 2, then adds 1 afterward. The [Lean file](Antihydra.lean) proves the counterexample, the corrected paired runs, the exact Turing machine reduction, and both directions of its halting criterion. It leaves the sign of the balance over the infinite orbit of 8 open. A separate [finite-window theorem](horizon.md) concerns ensembles of seeds.
+**The proposed odd-run formula in the brief is false already at the starting seed.** The correct acceleration subtracts 1 before removing powers of 2, then adds 1 afterward. The [Lean file](Antihydra.lean) proves the counterexample, the corrected paired runs, the exact Turing machine reduction, and both directions of its halting criterion. It leaves the sign of the balance over the infinite orbit of 8 open. A separate [finite-window theorem](fourier.md) concerns ensembles of seeds.
 
 The transition table and the target arithmetic reduction are documented by the [Busy Beaver Challenge](https://bbchallenge.org/antihydra) and its [Antihydra wiki page](https://wiki.bbchallenge.org/wiki/Antihydra). The following derivation and code check this reduction from single-cell rules. For the undefined F0 entry we take 1RZ, counting that final transition. Any halting action has the same runtime.
 
@@ -84,6 +84,8 @@ lean Antihydra.lean
 python3 verify_reduction.py > reproduced.json
 diff -u reduction_results.json reproduced.json
 python3 check_horizon.py
+python3 -B check_overlap.py
+python3 -B check_fourier.py
 ```
 
 The Lean check here succeeded. [lean-check.txt](lean-check.txt) gives the exact axiom report. The proof uses two infinite stacks around a moving cut, so absolute displacements and final tape counts above are separately derived and tested. The kernel checks the table, startup, round times and configurations in relative coordinates, the first halt time conditional on a failing prefix, the exact reduction, and the paired-run lemma under the displayed odd-factor decompositions. It does not prove the inequality along the whole infinite orbit or the separate Subspace Theorem argument in [horizon.md](horizon.md).
@@ -95,8 +97,11 @@ For a separate finite prefix check, the divide-and-conquer implementation follow
 
 ### Further results
 
-[Weighted overlapping windows](overlap.md) improve the typical-seed
-horizon to 2.645 times the initial bit scale. [Rotation tests](rotations.md)
+[Fourier projections](fourier.md) improve the typical-seed horizon
+from [2.645](overlap.md) to 2.942 times the initial bit scale.
+The proof uses two separate projections to estimate the number of
+seeds sharing a later parity word. [The rational certificate](fourier.log)
+checks the final numerical bounds. [Rotation tests](rotations.md)
 exclude bounded-gap safety invariants allowing two arbitrary irrational
 slopes and finitely many slopes of finite irrationality measure.
 [The extension](arbitrary.md) treats any finite list of irrational slopes

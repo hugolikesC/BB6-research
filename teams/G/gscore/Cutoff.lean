@@ -90,10 +90,11 @@ private theorem prev_width (n : Nat) : fib (n+4) ≤ 3*fibB (n-1)+6 := by
   · decide
   · decide
   change fib (n+2+4) ≤ 3*fibB (n+1)+6
-  rw [show n+2+4=n+2+1+3 by omega,←B_fib]
+  rw [show n+2+4=n+3+3 by omega,←B_fib]
+  change fibB (n+3)+2 ≤ 3*fibB (n+1)+6
   have a := fibB_succ_gt n
   have b : fibB (n+2) = fibB (n+1)+fibB n+2 := rfl
-  have c : fibB (n+2+1) = fibB (n+2)+fibB (n+1)+2 := rfl
+  have c : fibB (n+3) = fibB (n+2)+fibB (n+1)+2 := rfl
   omega
 
 private theorem half_upper {q m e : Nat} (lo : 1 ≤ e)

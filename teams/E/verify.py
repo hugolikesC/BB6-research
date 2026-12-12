@@ -17,6 +17,7 @@ CHECKS = [
     ("check_certificates.py", "certificate-output.json"),
     ("check_effective.py", "effective-output.json"),
     ("check_packing.py", "packing-output.json"),
+    ("check_asynchronous.py", "asynchronous-output.json"),
 ]
 
 

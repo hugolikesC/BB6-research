@@ -1,6 +1,6 @@
 # Line 32 and translated orbits
 
-This result narrows the form a nonhalting certificate could take. It does **not** determine the blank-tape orbit. Write C(m,k,b) as in [the report](RESULT.md), k=0 or 1, and put S=m+b+2k, X=2b+k. The interior maps, with Δ(r)=2+2[r=1]−r, are
+This note reduces a class of nonhalting certificates to a finite question about translated orbits. [PACKING.md](PACKING.md) now excludes every such orbit. The blank-tape classification remains open. Write C(m,k,b) as in [the report](RESULT.md), k=0 or 1, and put S=m+b+2k, X=2b+k. The interior maps, with Δ(r)=2+2[r=1]−r, are
 
     R    X' = 4X+4,             S'= S+3
     L    X' = (4X−2S+2r)/3−3, S'= S+Δ(r),     r = (S−2X) mod 3 = m mod 3.
@@ -33,7 +33,7 @@ As on 447, any infinite sequence in a safe set of the form in (1), with S tendin
 
 ## The offset dynamics
 
-First S tends to infinity on any infinite orbit. Its only drop is −2 from C(2,1,b), b positive. The next return from C(0,1,b) compensates the loss and gives m=4 or 5, with a strictly positive gain on the very next step. Group these three steps. All other steps have nonnegative gain, and an infinite tail of zero gains would require regular L with r=2 forever. That strictly increases m for m≥3, impossible at bounded S. In all cases S increases by at most five per step. This also justifies ignoring the isolated all-zero input when taking limits.
+First S tends to infinity on any infinite orbit. After at most two returns the domain parities of [INVERSE.md](INVERSE.md) hold. In fact, the only way to output k=0 with odd b is to apply the m=1,k=0 exceptional rule to an odd positive b. This gives m=0 and b≥3, and the next return enters the domain. Every k=1 output has even m. In this domain the only drop in S is −2 from C(2,1,b), b positive. The next return from C(0,1,b) compensates the loss and gives m=4 or 5, with a strictly positive gain on the very next step. Group these three steps. All other steps have nonnegative gain, and an infinite tail of zero gains would require regular L with r=2 forever. That strictly increases m for m≥3, impossible at bounded S. In all cases S increases by at most five per step. This also justifies ignoring the isolated all-zero input when taking limits.
 
 Suppose the limit set is finite. Label each large term by its nearest limit point. Away from the cut, every step differs from the normalized homogeneous map by O(1/S), also at the small-m exceptions near 1. At the cut the only possible limiting images are 0 or 1, including the near-cut exceptional rows. A label 0 or 1, if present, must eventually repeat forever by separation and continuity there. Label 0 forever is impossible since X'=4X+4 would hold eventually. Near label 1, where b is large and 3b−m tends to infinity, the exceptional small m values either halt or reach k=1, m≥3 in boundedly many steps. Then the repeated L rules give m'≥4m/3, impossible for linear S. Thus neither endpoint nor the cut belongs to the limit set. The labels eventually follow a periodic orbit of least period h, with an unambiguous R,L word. Both letters occur.
 
@@ -51,7 +51,7 @@ Because E≡q(X+S)≡qr mod 3, the phase and the integer E alone determine the n
 
 The ray union and the finite prefix in (3) are semilinear and safe, proving (4). For (4)→(1) one can either use Presburger elimination or directly use (4)→(2) as in the last paragraph of the 447 proof. Condition (3) also gives (1) directly, since an arithmetic ray has a linear equation, coordinate bounds and fixed congruences.
 
-The next two sections test small periods exhaustively and give a finite general bound. Neither establishes that this start enters such a pattern.
+The next two sections test small periods exhaustively and give an intermediate finite bound used in the [full exclusion](PACKING.md).
 
 ## Exhaustion of short normalized periods
 
@@ -63,7 +63,7 @@ For h≤24 all computations fit signed 64-bit integers. In particular q≤4^24, 
 
 ## Finite bound for every translated family
 
-**Theorem.** If there is any translated nonhalting family of the above kind, its least normalized period h satisfies h < 10^73. More structurally the common direction denominator satisfies q≤3·4^300. These effective bounds are much too large for exhaustive testing. The argument uses both the 2-adic constraints on directions and the integer offsets. It makes no frequency assumption.
+**Theorem.** If there is any translated nonhalting family of the above kind, its least normalized period h satisfies h < 10^73. More structurally the common direction denominator satisfies q≤3·4^300. The bound on n will let us split the remaining proof into finite checks. The argument uses both the 2-adic constraints on directions and the integer offsets. It makes no frequency assumption.
 
 Take the eventual minimal cycle of the pair (phase,E), of length hK. At each phase exactly K distinct offsets occur. The length gain over hK steps is positive, divisible by q and at most 3hK. Therefore
 
@@ -95,4 +95,4 @@ By Pascal's identity A(n+1,k)=A(n,k)+3A(n,k−1) for k>0, taking absent upper en
 
 Conversely a cycle of the displayed phase and offset system lifts to an actual translated family. Indeed solve qX−2pS=E by Bézout and add multiples of (2p,q) in (X,S). The parities just proved give k=X mod 2 and the required regular input parity. With b=(X−k)/2 and m=S−b−2k the residue r is as in the formulas. All cycle directions are interior to their strict branches. Thus large enough lifts realize the entire period. Its positive length gain is a multiple of q by the integral return, so each succeeding traversal starts farther along the same ray. This proves finite decidability of *existence of any such family*, not of whether this particular start enters one.
 
-**Checked finite range.** [rays24.txt](rays24.txt) gives zero cycles through h=24, over 1,465,018 primitive mixed words up to rotation and 93,451,391 offset trials. The remaining interval is 25≤h<10^73. The bounded enumeration uses signed integers only in the tested range, and the general bound uses Python arbitrary-precision integers.
+**Checked finite range.** [rays24.txt](rays24.txt) gives zero cycles through h=24, over 1,465,018 primitive mixed words up to rotation and 93,451,391 offset trials. The bounded enumeration uses signed integers only in the tested range, and the general bound uses Python arbitrary-precision integers. [The weighted sum in PACKING.md](PACKING.md) handles the entire remaining interval 25≤h<10^73.

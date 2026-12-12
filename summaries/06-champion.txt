@@ -1,0 +1,33 @@
+06. Counting the six-state champion exactly
+
+The June 2025 machine found by mxdys halts after exactly T transitions and leaves exactly N ones. Both integers are specified below by a finite calculation. The transition into the halt state counts. Starting on a two-way infinite blank tape in A, the machine has table
+
+1RB1RA_1RC1RZ_1LD0RF_1RA0LE_0LD1RC_1RA0RE
+
+Each group gives the actions on 0 and 1 in that order. For instance, 1RB writes a one, moves right and enters B. Z means halt. This witness proves S(6) ≥ T and Σ(6) ≥ N. No part of the proof requires that it hold the record forever, and no upper bound on either maximum follows.
+
+The original discovery and the counter interpretation belong to mxdys. The reconstruction adds transition costs, exact sum identities, sharp growth brackets, very long blocks of known binary digits and a Lean proof from the literal table. It is possible to know the answer exactly even when writing out its digits would be hopeless. The key is that the tape encodes a binary counter, with 100 representing a one and 111 representing a zero. A much faster growing counter operates inside each decrement of the outer one.
+
+Here is the full prescription. Write g(b) = 2^b − 1 and K(b) = 6g(b)^2 + 54g(b) − 12b. At step t = 27,965 take width L = 3, value n = 7, number of one bits p = 3 and seed s = 6. Perform three phases. At the start of each phase set h = 3s + 2 and b = g(s). Repeat the following update exactly n times, using old values on every right-hand side.
+
+t ← t + 75 + 4h + 3b + K(b)
+h ← h + 3b + 5
+b ← g(b)
+
+Subtract 12p from t and put a = floor(h/3). After phases one and two, add 12L + 12a + 3b + 97 + K(b) to t. Then replace (L,n,p,s) simultaneously by (L+a+2, (2^(L+2)−1)2^a−1, L+a+1, b). After phase three the answers are
+
+T = t + 12L + 12a + 60
+N = L + a + 3b + 16.
+
+Why does this work? The first 821 transitions expose the inner counter. Running it down takes another 27,144 moves. The resulting configuration is the starting point above. In a decrement of a positive outer value r, the number of trailing zero bits controls the cost of borrowing. There are 12 extra transitions for each such bit. Summed over r from 1 to n, the numbers of trailing zero bits total n−p. This accounts for the 12 included in the constant 75 and the single subtraction of 12p. The inner counter starts at g(b), whose binary representation has b ones. The same borrowing argument gives K(b).
+
+At zero, the remainder of h on division by three selects the next action. The three successive remainders are 1, 1 and 0. The first two turns rebuild the counter and shift its header two cells left. The last turn reaches B reading a one and enters Z. The final head is 3(L+a)+4 cells to the right of the origin. This proves the termination of the finite prescription. The proof also shows that no shortcut crosses an earlier halt.
+
+Let D(k) be a tower of k tens, with D(0) = 1. Both N and T lie strictly between D(D(D(8))) and D(D(D(9))). The sharper result places them between consecutive tower heights D(J) and D(J+1), with J defined exactly in champion/PROOF.md. More concretely, with m = 2^(2^63−1), the remainders of T and 3N modulo m are
+
+T mod m = 510423550381407696163515975017403811025
+3N mod m = 27670116110564327702.
+
+Every bit of T from position 129 through position 2^63−2 is therefore zero, numbering from the units bit at zero. The calculation works because repeated applications of g stabilize at −1 modulo m. Three integer evaluators also agree on the last 20 decimal digits of T, namely 30729390191074641105.
+
+To check the work, run ./check.sh from champion with Lean 4.19.0 and Python 3. The theorem Champion.exactResult in Champion.lean verifies the terminal state, score and first halt. ChampionBits.lean and ChampionDecimal.lean prove the residue and tower claims. An independent simulator compares all marked cells and the absolute head position on 2,950 small instances of the complete updates. Ruling out a greater six-state halter remains open.
