@@ -10,8 +10,8 @@ titles=[
 'A halting proof for line 135','Canceling whole tape sweeps','The record holder’s exact clock',
 'Antihydra and the parity balance','Counting the final ones','Searching near the record holder',
 'Two-counter machines','Trillion-return searches','Accounting for the machine space',
-'The hidden binary countdown','Reusing tape calculations']
-tags=['Halting proof','Halting proof','Nonhalting proof','Computer-assisted proof','Acceleration','Record analysis','Arithmetic','Score analysis','Enumeration','Obstruction','Finite searches','Coverage','Acceleration','Acceleration']
+'The hidden binary countdown','Reusing tape calculations','Repeated sweeps on 88 machines']
+tags=['Halting proof','Halting proof','Nonhalting proof','Computer-assisted proof','Acceleration','Record analysis','Arithmetic','Score analysis','Enumeration','Obstruction','Finite searches','Coverage','Acceleration','Acceleration','Acceleration']
 assert len(paths)==len(titles)==len(tags)
 rows=[];digest=[]
 for i,(p,title,tag) in enumerate(zip(paths,titles,tags),1):

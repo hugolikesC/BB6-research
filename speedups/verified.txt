@@ -1,0 +1,56 @@
+Linked implementation and evidence files present: 75
+All saved tile samples agree with the raw ledger. Clocks sum to 5150000000
+All three countdown receipts exceed 10^115 transitions.
+All 43 packed Lean imports present. Use the proof archive for kernel verification.
++ ./build-cxx tiles/tiles.cpp -o .tools/tiles
++ ./build-cxx tiles/flat.cpp -o .tools/flat
++ ./build-cxx bell136/literal.cpp -o .tools/literal136
++ ./build-cxx bell136/fast.cpp -o .tools/fast136
++ ./build-cxx frontier/run.cpp -o .tools/run-ref
++ python3 -B tiles/test_tiles.py --whole
+Full literal matches 5561 depth None
+Full literal matches 5561 depth 0
+Full literal matches 5561 depth 1
+Full literal matches 5561 depth 2
+Full literal matches 5561 depth 3
+Matched records BB(1) through BB(5) and both 3-state objectives
+2^60-step cycle, one-way writes and resource cutoffs passed
+Raw interpreter seconds 64.993
+Raw full-output SHA256 27341d2e4daa69b35f3eb0ca7ea66e3223785bc7bddd23da6dbadbf21c915d41
+Matched whole tapes 515 cells 2315080 depth 3 seconds 7.0856
+Matched whole tapes 515 cells 2315080 depth 2 seconds 4.9171
+Matched whole tapes 515 cells 2315080 depth 1 seconds 9.4174
+Matched whole tapes 515 cells 2315080 depth 0 seconds 18.3351
++ python3 -B tiles/study.py --flat 3 --output .tools/new.csv
+Groups 334 requests 515 completed 515 matched against raw ledger 515 seconds 6.2947
+Counters {'calls': 114929861, 'literal_ticks': 637796, 'cache_hits': 94365817, 'cached_steps': 5149362204, 'cycle_steps': 0, 'cross_hits': 26390796, 'cross_steps': 1464772541}
+Resource cutoff 0 []
++ python3 -B bell136/benchmark.py 20000
+136 PASS turns=20000 steps=197934560 head=-13922 marks=8358 raw_seconds=2.58344 fast_seconds= 0.00890342 ratio= 290.2
+472 PASS turns=20000 steps=187712899 head=-11329 marks=7957 raw_seconds=2.2107 fast_seconds= 0.00889338 ratio= 248.6
+481 PASS turns=20000 steps=191483465 head=-8291 marks=8836 raw_seconds=2.54585 fast_seconds= 0.00889829 ratio= 286.1
+Elapsed seconds 0.58073
+Elapsed seconds 0.521794
+Elapsed seconds 0.559883
+Matched million-turn checkpoints on all three tables.
++ python3 -B experiment/e1/timed.py verify experiment/e1/run.json
+Replayed 10000 events on all three tables.
++ python3 -B proof295/variants/phase135/phase_report.py proof295/variants/phase135/evaluation.log
+Checking the supplied C output and the terminal window.
+seed 135 clock 60454 state E position -288 word length 307 reader 4 2 via ['up', 'pair', 'up']
+Representative count 64 window pairs 320
+Working margin floor in millionths -715202 t 1
+Minimum cut separation times 10^12 floor 86577474
+Conditional on the phase input, this gate is forced
+PASS terminal window and transcript
+Early large tests [(74, 154), (91, 190), (97, 203), (105, 220), (111, 233), (119, 250), (141, 296), (143, 301), (147, 309), (544, 1165), (550, 1178), (558, 1195)]
+D mod M 438306794241439670133467739759623716993792252038611216975618368212521111615354773627253266940024439648977158336756102466346980780182697522547333676341162 F mod M 190917537050796242884573451805610489308496521609498225876491939717675739582470980705289931345633889584414823651486516114004668892359700378821119523840472
+E-4599 mod 2^256 0x80067db9d210c806fdc53f1660f73b7fe76df365d4de61bcd294ca657cfc9e60
+Prefix direct 406 skipped items 272331296 fractional clearance > 176009982 /10^10
+Large tests [(272334763, 588414656), (272334769, 588414669), (272334777, 588414686)] last three inputs [(272334775, 588414681, 0, 1, 3, 1092507), (272334776, 588414684, 0, 1, 1, 1211667), (272334777, 588414686, 1, 1, 3, 1771247)]
+Damping and adjacent-ratio checks passed.
+Independent modular comparison with formula.py passed.
+Phase 0x2dc1ebf412c4d52eecb891b4b248a6444 initial possibilities 95 delay 1
+Minimum cut guard floor x 10^12 2068321772 gate floor x 10^12 -715201182558
+Gate forced at this phase? True
+PASS replay. Both phase checks took the supplied high-precision result as input.

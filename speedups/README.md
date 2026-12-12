@@ -14,10 +14,13 @@ python3 -B speedups/check.py --whole
 
 The first command checks the index, saved clocks, sample comparisons, three large countdown receipts and the list of proof packs. The second compiles the simulators, runs 5,561 different cases in each mode, regenerates the 64-bit CSV, times the three sweep machines against literal execution, repeats the countdown calculation and checks two implementations of the final line 135 calculation at the supplied phase. The third adds 5.15 billion individual transitions of direct simulation and checks every visited cell for the 515 inputs at all four literal tile sizes. For the much larger phase calculation and formal proofs, use the separate instructions below.
 
+[Earlier complete replay](verified.txt) records the tests above. It predates the extra index entries for the repeated sweep engine and the compound-operation search. The [repeated sweep check](../review/strips/README.md) has its own short verification command.
+
 ## Tape simulation
 
 | Technique | What it skips | Results and checks |
 |---|---|---|
+| [Repeated sweeps](../teams/I/strips.cpp) | A [linear change in run lengths](../teams/I/affine.hpp) preserves control through a checked interval of repetitions. The head position can be quadratic in the copy number. | [88 complete tapes](../review/strips/checked.tsv) at exactly $2^{60}$ steps each. [Certificates](../review/strips/prefixes.cert), [independent verifier](../teams/I/verify.py), [driver](../review/strips/check.py), [replay](../review/strips/replay.txt), [literal tests](../review/strips/literal.txt). |
 | [Word cache](../tiles/flat.cpp) | Reuses a previously completed visit to a word of 8, 16, 32 or 64 cells. A miss descends to smaller words. | [515 complete tape comparisons per width](../tiles/verification.txt). At width 64, [637,796 literal steps](../tiles/flat64.csv) and 114,929,861 interval calls cover 5.15 billion steps. |
 | [Recursive intervals](../tiles/tiles.cpp) | Uses an ordered pair of exact words to stand for a twice-longer interval. A repeated local state allows whole cycles to be skipped. | [Tests](../tiles/test_tiles.py) include a straight 2^60-step write and a confined cycle. The [default memory and work limits](../tiles/bench.txt) stop 190 of 515 irregular prefixes. |
 | [Common transition graphs](../frontier/graphs.py) | Shares completed visits across starts after checking all twelve instructions under reflection and renaming. | [334 groups](../frontier/graphs.csv). In the [64-cell experiment](../tiles/README.md) 1,464,772,541 steps were covered by work from earlier starts. Each start was tested separately. |

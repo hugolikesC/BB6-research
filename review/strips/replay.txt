@@ -1,0 +1,10 @@
+Width 3 confirmed on 1 distinct rows.
+Width 6 confirmed on 5 distinct rows.
+Width 8 confirmed on 2 distinct rows.
+Width 10 confirmed on 1 distinct rows.
+Width 12 confirmed on 79 distinct rows.
+Line 431 rejected six corrupt transcripts.
+Verified 88 distinct blank starts at 1152921504606846976 transitions each.
+Sum of individual clocks 101457092405402533888
+All endpoint fields and compressed final tape runs matched.
+No inference beyond the checked prefix.

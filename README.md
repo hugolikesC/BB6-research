@@ -19,6 +19,8 @@ Numbers refer to one-based rows of the [29 November 2026 holdout list](sources/5
 
 ## Accelerated simulator
 
+An [accelerated sweep calculation](review/strips/README.md) reached $2^{60}$ transitions on each of 88 distinct holdouts. [Replay the certificates](review/strips/check.py) with Python to verify the complete compressed tapes directly from their transition tables. These are finite runs.
+
 The [cached tape simulator](tiles/README.md) reproduces all 515 ten-million-step prefixes at four block sizes. Each matched the complete final tape of a separate ordinary interpreter.
 
 On [three further starts](bell136/README.md) the same list of positive integers represents words on both sides of the head. Passing a long list from one side to the other takes a single splice. The time for all the skipped steps follows from the length and sum of the labels. A second shortcut batches whole round trips. [Direct measurements](bell136/timing.txt) compare the full resulting tapes on roughly 190 million literal steps per case. The simulator has reached over 479 billion transitions on each machine without deciding whether any of the three eventually halt.
