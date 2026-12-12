@@ -26,16 +26,26 @@ TARGETS = {
     'rows': ('gtime.Time', 'gtime.Examples'),
     'clock': ('gtime.Exact', 'gtime.Examples'),
     'estimate': ('gtime.Telescope',),
-    'all': ('Solved295', 'gscore.Final', 'gscore.FullScore', 'gtime.Exact', 'gtime.Examples', 'gtime.Telescope'),
+    'parity': ('gtime.Parity',),
+    'top': ('gtime.Place',),
+    'division': ('gtime.Division', 'gtime.LastResidue'),
+    'forms': ('gtime.Forms', 'gtime.Defects'),
+    'climb': ('gtime.Climb',),
+    'suffix': ('gtime.LastPairs',),
+    'ratio': ('gtime.Ratio',),
+    'profile': ('gtime.Profile', 'gtime.Parity', 'gtime.Examples'),
+    'all': ('Solved295', 'gscore.Final', 'gscore.FullScore', 'gtime.Examples',
+            'gtime.Parity', 'gtime.Profile', 'gtime.Ratio', 'gtime.Climb', 'gtime.LastPairs',
+            'gtime.Division', 'gtime.LastResidue', 'gtime.Forms', 'gtime.Defects'),
 }
 
 
 def order(target):
     """The distributed sources use one simple, unqualified import per line."""
-    if target in ('rows', 'clock', 'estimate', 'all'):
+    if target in ('forms', 'rows', 'clock', 'estimate', 'parity', 'top', 'profile', 'ratio', 'all'):
         import time_port
         time_port.generate()
-    if target in ('estimate', 'all'):
+    if target in ('estimate', 'top', 'profile', 'ratio', 'all'):
         import time_bounds
         time_bounds.generate()
     seen, active = set(), set()

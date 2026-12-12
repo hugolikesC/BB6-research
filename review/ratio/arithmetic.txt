@@ -1,0 +1,4 @@
+125 n mod 48 31 J mod 784 94 score parity 1 6T/N prefix 11 000010100111001011110
+295 n mod 48 40 J mod 784 94 score parity 1 6T/N prefix 11 000010100111001011110
+PASS 351 artificial terminal blocks, maximum live sum width 3408
+PASS literal clock and tape checks through 46444647 steps

@@ -153,4 +153,37 @@ theorem Witness.residue {s : Queue} {E past vs : List Nat} (w : Witness s E past
     (by decide +kernel) (by decide +kernel)
 
 #print axioms Witness.residue
+private theorem spare_gap {a b e n : Nat}
+    (h : 1890*(a*2^e) ≤ 1000*fib (n+4))
+    (lo : 1 ≤ e) (thin : 1900*(a+b) ≤ 2000*a)
+    (big : 1000*(n+100) ≤ a) (base : 32*2^4598 ≤ a) :
+    (a+b)*2^(e-1)+n+4+2*2^(e+4598) ≤ fibB (n-1)+2 := by
+  have u := half_upper lo thin
+  have v := prev_width n
+  have pos : 1 ≤ (2:Nat)^e := Nat.pow_pos (by decide)
+  have scale := Nat.mul_le_mul_left a pos
+  rw [Nat.mul_one] at scale
+  have extra : 32*(2:Nat)^(e+4598) ≤ a*2^e := by
+    rw [Nat.add_comm e 4598,Nat.pow_add,←Nat.mul_assoc]
+    exact Nat.mul_le_mul_right _ base
+  omega
+
+theorem Witness.spare {s : Queue} {E past vs : List Nat} (w : Witness s E past vs) :
+    ∃ P : Nat, (∀ v ∈ past, v ≤ P) ∧
+      P+s.n+4+2*2^(hitExponent+4598) ≤ fibB (s.n-1)+2 := by
+  have early := warm_path.emission_bound
+  rw [warm_count,anchor_sum] at early
+  have a : baseSum = q := by decide +kernel
+  have m := w.marks
+  rw [a] at m early
+  have first := initial_bound (early:=seed.Q) (a:=q) (b:=q+margin) (e:=hitExponent)
+    rfl early (by decide +kernel) (by decide +kernel)
+  have all := packet_bound end_mark first m
+  rw [← w.prior] at all
+  refine ⟨_,all,?_⟩
+  rw [w.level]
+  exact spare_gap Scale295.fib_bound.1 (by decide +kernel) (by decide +kernel)
+    (by decide +kernel) (by decide +kernel)
+
+#print axioms Witness.spare
 end Check295.Exact

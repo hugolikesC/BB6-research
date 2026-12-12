@@ -1,0 +1,21 @@
+Eighteen. How a short file checks a very long computation
+
+At exactly 1,152,921,504,606,846,976 steps, the machine on line 67 is in state A with its head two squares left of the starting point. Its tape contains 122 ones. The first sits at −211, the last at 293. We know the position of every mark between them. Two calculations starting with a blank tape agree down to the last bit, even though they divide the computation into pieces in quite different ways.
+
+This was one of 112 distinct tables checked at the same stopping time, two to the sixtieth power. The earlier sweep method accounts for 88 of them. It follows changes in the lengths of repeating tape patterns. Another 24 machines yielded to a search for shorter ways to describe their instruction histories. A small program can now check the results without running that search or taking a leap of faith about how the machine behaves.
+
+The idea is to build a dictionary. Its first twelve entries are the twelve instructions of a six-state binary machine. Each later entry says to play two earlier entries in order. The same entry may occur as often as necessary, including twice in one pair. Twenty doublings turn one step into more than a million. Actual histories are less regular, so finding combinations that work together is the hard part.
+
+Checking a pair takes much less ingenuity. Imagine placing two strips of paper over the tape. The first shows which bits a piece of computation needs at the start and what it leaves behind. The second has to be placed where the first leaves the head. The two states must agree at the join. Wherever the strips overlap, each bit left by the first must equal the bit required by the second. Anything outside a strip stays put during its part of the run.
+
+This gives the starting requirements and final bits for the combined strip. The number of steps and the distance moved by the head add, with leftward motion counted as negative. Repeat that check down the list. At the end, require the starting state A, all incoming bits zero, the exact requested time and a live final state. There is no way to put a halt in the middle because no instruction starts from the halt state.
+
+The 24 new histories needed 372,441 such joins altogether. Line 223 needed just 5,852. A wrong guess during the search can cost time, but the evidence will still have to pass all those local checks. The verifier reads the original list of machines, checks its fingerprint and ensures the 24 new rows are distinct from each other and the 88 earlier ones.
+
+Lines 67 and 237 also admit a second shortcut. They use different starting states once we turn one tape around and rename the states. On either side of a recurring head position the machine behaves like a counter. A digit is a short string of tape symbols. The two counters use different spellings, and some digits have spacers between them. By following the raw instructions through each proposed spelling we can check what crosses it, what changes and how much time that costs.
+
+Suppose a digit starts at one and receives seven visits. It ends at zero and passes four carries to the next digit. For a general count we add the starting bit, divide by two and pass on the quotient. The remainder is the new bit. This lets one pass along the digits account for a huge number of returns. The checker still follows the ordinary machine through the irregular stretches between batches.
+
+That second calculation reached two to the ninety-sixth power on both machines. Line 67 then had 216 marks and line 237 had 228. Each answer includes the full written tape. The first 112 clocks alone sum to 129,127,208,515,966,861,312 steps. Adding clocks measures the amount of history covered across separate runs. Neither that sum nor any of these endpoints tells us whether one of these machines will eventually halt.
+
+The archive BB6-112-prefixes.zip includes the original tables, the instructions for replay and every witness needed to repeat the check offline with Python.

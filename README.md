@@ -19,6 +19,8 @@ Numbers refer to one-based rows of the [29 November 2026 holdout list](sources/5
 
 [Three low bits of two clocks](review/jump/README.md) can be checked without expanding either time. Line 125 ends in 011 and line 295 in 110 in base two. The residue evaluation uses an ordered product of small updates. The Lean proof of the new shortcut checks the reader on line 125.
 
+For lines 125 and 295, write $T$ for the time and $N$ for the number of ones at first halt. The [last-block analysis](review/ratio/README.md) gives $6T<25N^2$ and matching fractional digits of $6T/N$ on both machines. After two leading ones the same 21-bit pattern repeats for a proved finite range.
+
 ## Accelerated simulator
 
 [112 distinct tables](review/prefixes/README.md) reached $2^{60}$ transitions each. For lines 67 and 237 two separate replays agree on every marked cell, and the [paired-carry method](teams/S/infer/README.md) continues through $2^{96}$ transitions. [Download the verifier and evidence](certificates/BB6-112-prefixes.zip) or run `python3 -B review/prefixes/verify.py` in the repository. These are finite runs.

@@ -1,0 +1,29 @@
+Nineteen. Matching digits in the time per marked cell
+
+Two six-state Turing machines halt after very different runs. One of their timing measurements nevertheless begins with exactly the same long pattern of binary digits. The machines are lines 125 and 295 of the 515-machine Busy Beaver snapshot.
+
+Let T count all transitions from a blank tape, including the one that halts the machine. Let N count the ones on the tape after that last transition, using the convention that it writes a one. Form 6T/N, six times the average number of transitions per final one. Drop the integer part. For both machines, the fractional bits begin
+
+11 000010100111001011110 000010100111001011110 ...
+
+The two initial ones are followed by copies of a 21-bit block. This is the beginning of the binary expansion of 149/196. For 3T/N the result is the same with a single zero put in front. These are statements about finite prefixes. The dots do not promise that the pattern continues forever.
+
+How long does it last? In the notation of review/family/README.md, take the reference queue sum q and the exponent e at the decisive output, separately on each machine. Put Q = q times 2^e. The proof gives at least the integer part of Q/100 matching binary places. On line 295 the exponent e itself has 251 decimal digits. On line 125 it has 3,891.
+
+The proof uses an exact description of the tape as a queue of positive integers. A register and a level tell us which row of rules to apply next. One typical row adds two entries, raises the register by two and changes the queue sum from x to eight times x plus a small offset. The offset depends only on the register and two numbers obtained from the Fibonacci sequence.
+
+Just before the last increase of level, both machines make a run of k such pairs. The preceding entry is smaller than 0.501Q, and the width to cross is greater than 0.524Q minus two. This gives k greater than Q/100. The final increase leads directly to the test that halts the machine.
+
+The exact clock charges the tape sweeps and turns inside each row. Its largest terms are squares. Subtracting a fixed multiple of the change in the squared queue sum cancels those terms from every completed row. One can control the next largest terms too. Track the weighted sum of entries, multiplying each value by the number of newer entries. Its difference from five sevenths of the live queue sum changes only by a small amount during each pair.
+
+Read the final block backwards. The queue sums decrease by factors close to eight. The register decreases by exactly two per pair. The remaining clock terms therefore give two geometric series, one with an extra factor counting the distance from the end. Their sums supply the correction to the timing estimate.
+
+Write X for the queue sum just before the halting test. Set Z = N − 16X. For terminal level n let a and b be Fibonacci numbers F(n+2) and F(n+3), each reduced by two, using F(0) = 0 and F(1) = 1. Define J = 56000a + 204400b + 135838. The resulting formula places 6T/N within 2^(−k)/392 of
+
+25N − 50Z − J/392.
+
+The terminal levels have different remainders on division by 48, namely 31 and 40. Yet both give J equal to 94 modulo 784, and both scores are odd. The displayed approximation therefore has an even integer part and fractional part 149/196. Its denominator has a factor of seven. After any of the first k binary shifts it stays farther from an integer than the error allows. This proves every claimed digit at once.
+
+This calculation never needs to print the complete binary expansion of either clock or either final score.
+
+The same calculation shows that 6T is strictly smaller than 25N^2. See proof295/variants/COMMON_RATIO.md and LAST_BLOCK.md beside it for the proof. Run common_ratio.py to check the endpoint arithmetic and phase135/second.py for 351 artificial final blocks. This is a mathematical refinement of the row clock. It uses the two verified halts and does not depend on the separate stopping-point calculation for line 135.
